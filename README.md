@@ -104,6 +104,19 @@ cargo run -- open
 cargo run -- stats
 ```
 
+## Aplicación web
+
+La web estática se ejecuta con Astro y usa los refranes españoles de categoría `refran` incluidos en `data/seed.json`. No lee la base de datos SQLite de cada instalación del CLI; los cambios a la semilla aparecen después de reconstruir el sitio. Desde la raíz del repo, instala las dependencias con `pnpm install`.
+
+```sh
+just web-dev
+just web-check
+just web-test
+just web-build
+```
+
+Las comprobaciones de la web también forman parte de `just ci`. Antes de publicar en un dominio, configura `PUBLIC_SITE_URL` durante el build para generar la URL absoluta de la imagen social.
+
 ### Run the Docker image
 
 ```sh

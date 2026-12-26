@@ -45,8 +45,21 @@ release-check:
     node --check scripts/prepare-release-tarball.mjs
     node --test tests/release-tarball.test.mjs
 
+# Run the Astro web app checks
+web-dev:
+    pnpm --filter refranero-web dev
+
+web-check:
+    pnpm --filter refranero-web check
+
+web-test:
+    pnpm --filter refranero-web test
+
+web-build:
+    pnpm --filter refranero-web build
+
 # Run every local quality gate
-ci: fmt-check clippy test lint-md npm-check release-check
+ci: fmt-check clippy test lint-md npm-check release-check web-check web-test web-build
 
 # Install the JavaScript tooling and the git hooks
 install-hooks:
