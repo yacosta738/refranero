@@ -535,8 +535,11 @@ const socialPreview = Astro.site
           const firstNew = shown;
           shown += COLLECTION_PAGE_SIZE;
           renderCollection();
-          sayingList.children[firstNew]?.focus({ preventScroll: true });
-          sayingList.children[firstNew]?.scrollIntoView({
+          const firstNewItem = sayingList.children[firstNew];
+          if (firstNewItem instanceof HTMLElement) {
+            firstNewItem.focus({ preventScroll: true });
+          }
+          firstNewItem?.scrollIntoView({
             behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
             block: "center",
           });

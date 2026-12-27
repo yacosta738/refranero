@@ -117,7 +117,16 @@ test("la búsqueda filtra sobre todo el catálogo sin acentos y por términos", 
   const catalog = combineCatalogs(seed, wiktionary, cervantesvirtual);
   const corazon = filterSayings(catalog, "corazon contento");
   assert.ok(corazon.length >= 1);
-  assert.ok(corazon.every((entry) => sayingSearchText(entry).includes("corazon")));
+  assert.ok(
+    corazon.every((entry) => {
+      const text = sayingSearchText(entry);
+      return text.includes("corazon") && text.includes("contento");
+    }),
+  );
+  const beyondFirstBatch = catalog.slice(COLLECTION_PAGE_SIZE).find((entry) => entry.text);
+  assert.ok(beyondFirstBatch);
+  const beyondQuery = sayingSearchText(beyondFirstBatch).split(" ").slice(0, 3).join(" ");
+  assert.ok(filterSayings(catalog, beyondQuery).includes(beyondFirstBatch));
   assert.deepEqual(filterSayings(catalog, "  "), catalog);
   assert.deepEqual(filterSayings(catalog, "zzzqqq"), []);
 });
