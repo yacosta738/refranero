@@ -115,7 +115,7 @@ just web-test
 just web-build
 ```
 
-Las comprobaciones de la web también forman parte de `just ci`. Antes de publicar en un dominio, configura `PUBLIC_SITE_URL` durante el build para generar la URL absoluta de la imagen social.
+Las comprobaciones de la web también forman parte de `just ci`. El workflow `.github/workflows/deploy-pages.yml` compila y publica la web en cada push a `main`. Para activar la publicación, abre `Settings > Pages > Build and deployment > Source` y selecciona `GitHub Actions`. El workflow usa la URL y el prefijo que reporta Pages; para compilar manualmente, configura `PUBLIC_SITE_URL` y `ASTRO_BASE` según el dominio y la ruta de publicación.
 
 ### Run the Docker image
 
