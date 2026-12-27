@@ -1,0 +1,121 @@
+---
+import seed from "../../../data/seed.json";
+import wiktionary from "../../../data/wiktionary.json";
+import { chooseRandom, combineCatalogs, sourceLabel } from "../lib/catalog.js";
+import "@fontsource-variable/reddit-sans";
+import "../styles/site.css";
+import "../styles/refran.css";
+
+const sayings = combineCatalogs(seed, wiktionary);
+const initialSaying = chooseRandom(sayings, null);
+
+if (initialSaying === null) {
+  throw new Error("No hay refranes españoles con fuente HTTPS en los catálogos estáticos");
+}
+
+const socialPreview = Astro.site
+  ? new URL(`${import.meta.env.BASE_URL}assets/refranero-preview.jpg`, Astro.site).href
+  : undefined;
+---
+
+<!doctype html>
+<html lang="es" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Una selección aleatoria de refranes españoles, con enlace a su fuente." />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta property="og:title" content="Un refrán al azar | Refranero" />
+    <meta property="og:description" content="Lee un refrán español y pide otro cuando quieras." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Refranero" />
+    {socialPreview && <meta property="og:image" content={socialPreview} />}
+    {socialPreview && <meta property="og:image:alt" content="Libros antiguos y un globo terráqueo ilustran el Refranero." />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f0e7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d0e" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link rel="stylesheet" href={`${import.meta.env.BASE_URL}assets/system.css`} />
+    <link rel="stylesheet" href={`${import.meta.env.BASE_URL}assets/motion/motion.css`} />
+    <title>Un refrán al azar | Refranero</title>
+  </head>
+  <body class="bg-paper">
+    <header class="site-header quote-header">
+      <div class="wrap site-header__inner">
+        <a class="skip-link" href="#contenido">Saltar al refrán</a>
+        <a class="nav__logo" href={import.meta.env.BASE_URL}>Refranero</a>
+        <a class="link quote-home" href={import.meta.env.BASE_URL}>Volver al catálogo</a>
+      </div>
+    </header>
+
+    <main
+      id="contenido"
+      class="quote-main"
+      tabindex="-1"
+      data-refranero
+      data-catalog={JSON.stringify(sayings)}
+    >
+      <div class="quote-stage">
+        <div class="quote-feature">
+          <p id="quote-label" class="quote-kicker">
+            <span class="quote-kicker__rule" aria-hidden="true"></span>
+            Un refrán al azar
+            <span class="quote-kicker__rule" aria-hidden="true"></span>
+          </p>
+          <blockquote class="quote-block" cite={initialSaying.source_url}>
+            <h1 class="quote-text" data-quote aria-live="polite" aria-atomic="true">{initialSaying.text}</h1>
+          </blockquote>
+          <a
+            class="link quote-source"
+            data-current-source
+            href={initialSaying.source_url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Consultar {sourceLabel(initialSaying.source)}
+          </a>
+          <button class="btn btn--primary btn--pill quote-next" data-next type="button" hidden>
+            <span>Leer otro refrán</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      import { bindRandomSayingButton, parseCatalog, sourceLabel } from "../lib/catalog.js";
+
+      const root = document.querySelector<HTMLElement>("[data-refranero]");
+      const quote = root?.querySelector<HTMLHeadingElement>("[data-quote]");
+      const blockquote = root?.querySelector<HTMLQuoteElement>(".quote-block");
+      const source = root?.querySelector<HTMLAnchorElement>("[data-current-source]");
+      const button = root?.querySelector<HTMLButtonElement>("[data-next]");
+
+      if (root && quote && blockquote && source && button) {
+        let serialized: unknown;
+
+        try {
+          serialized = JSON.parse(root.dataset.catalog ?? "null");
+        } catch {
+          serialized = null;
+        }
+
+        const catalog = parseCatalog(serialized);
+
+        bindRandomSayingButton(
+          button,
+          catalog,
+          () => quote.textContent,
+          (saying) => {
+            quote.textContent = saying.text;
+            blockquote.setAttribute("cite", saying.source_url);
+            source.href = saying.source_url;
+            source.textContent = `Consultar ${sourceLabel(saying.source)}`;
+          },
+        );
+      }
+    </script>
+  </body>
+</html>

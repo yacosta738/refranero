@@ -69,3 +69,23 @@ export function chooseRandom(entries, currentText, random = Math.random) {
   const index = Math.min(pool.length - 1, Math.floor(random() * pool.length));
   return pool[index] ?? null;
 }
+
+/**
+ * @param {{ hidden: boolean | string, addEventListener: (type: "click", listener: (event: Event) => void) => void }} button
+ * @param {readonly Saying[]} entries
+ * @param {() => string | null} getCurrentText
+ * @param {(saying: Saying) => void} onChange
+ * @param {() => number} [random=Math.random]
+ */
+export function bindRandomSayingButton(button, entries, getCurrentText, onChange, random = Math.random) {
+  if (entries.length === 0) {
+    button.hidden = true;
+    return;
+  }
+
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    const next = chooseRandom(entries, getCurrentText(), random);
+    if (next !== null) onChange(next);
+  });
+}
