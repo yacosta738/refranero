@@ -106,7 +106,7 @@ cargo run -- stats
 
 ## Aplicación web
 
-La web estática se ejecuta con Astro y usa los refranes españoles de categoría `refran` incluidos en `data/seed.json`. No lee la base de datos SQLite de cada instalación del CLI; los cambios a la semilla aparecen después de reconstruir el sitio. Desde la raíz del repo, instala las dependencias con `pnpm install`.
+La web estática se ejecuta con Astro y combina los refranes españoles de categoría `refran` de `data/seed.json` con la instantánea de Wiktionary en `data/wiktionary.json`. No lee la base de datos SQLite de cada instalación del CLI; los cambios a los datos aparecen después de reconstruir el sitio. `data/wiktionary.json` contiene 247 títulos de la categoría de refranes españoles de Wiktionary, obtenidos mediante la API de MediaWiki el 27 de diciembre de 2026. Para actualizar la instantánea, ejecuta `node scripts/import-wiktionary.mjs` desde la raíz; el sitio no consulta la red durante el build. La atribución y la licencia de esos datos están documentadas en [`data/wiktionary-attribution.md`](data/wiktionary-attribution.md). Desde la raíz del repo, instala las dependencias con `pnpm install`.
 
 ```sh
 just web-dev
@@ -676,13 +676,18 @@ to Docker Hub and GHCR. The publish steps are drawn in the
 - [Idiomingo — He that would learn to pray, let him go to sea](https://idiomingo.com/proverbs/he-that-would-learn-to-pray-let-him-go-to-sea)
 - [PCCD — Si vols a Déu pregar, fica't en la mar](https://pccd.dites.cat/p/Si_vols_a_D%C3%A9u_pregar%2C_fica%27t_en_la_mar)
 - [Wayback Machine availability API](https://archive.org/wayback/available)
+- [Wiktionary — Spanish proverbs](https://en.wiktionary.org/wiki/Category:Spanish_proverbs) — 247 article titles captured on 2026-12-27 through the MediaWiki API. Each record links to its original article for attribution.
+- [Wiktionary copyright policy](https://en.wiktionary.org/wiki/Wiktionary:Copyrights) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The source code is MIT licensed. That license does **not** cover third-party
 page content or compilations. The Biblioteca Virtual Miguel de Cervantes's
 terms distinguish personal storage from redistribution and claim protection
 of its databases. Historical availability on archive.org does not remove the
-original copyright or database rights. **Do not distribute a bulk-harvested
-database in an npm package or Git repository without the rightsholder's
-authorization.** Refranero includes source references and a small starter
-catalog of common sayings. Users are responsible for ensuring that their
-private imports comply with applicable terms.
+original copyright or database rights. **Do not distribute data from a source
+without the rightsholder's authorization.** The separate `data/wiktionary.json`
+collection is shared under CC BY-SA 4.0; its records contain the article titles
+and links, without definitions or other page content. Its distinct licensing is
+documented in [`data/wiktionary-attribution.md`](data/wiktionary-attribution.md).
+Other imported data may have different rights and is not covered by the MIT
+software license or Wiktionary's license. Users are responsible for ensuring
+that their private imports comply with applicable terms.
