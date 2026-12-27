@@ -19,6 +19,6 @@
     "@fontsource-variable/reddit-sans": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@types/node": "^26.6.12",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.0"
   }
 }
