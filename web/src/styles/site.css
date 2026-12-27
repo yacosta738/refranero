@@ -1078,3 +1078,33 @@ body.bg-paper {
     inline-size: 100%;
   }
 }
+/* Colección por tandas: «Mostrar más» en vez de la lista entera */
+.collection-more {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding-block-start: 1.25rem;
+}
+.collection-more .btn {
+  min-block-size: 2.75rem;
+  padding-inline: 1.5rem;
+}
+.collection-more__hint,
+.collection-noscript {
+  color: var(--p-muted);
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.collection-noscript {
+  padding-block-start: 1rem;
+}
+.saying-list__item:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 2px;
+}
+@media (width <= 40rem) {
+  .collection-more .btn {
+    inline-size: 100%;
+  }
+}
