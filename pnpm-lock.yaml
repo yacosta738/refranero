@@ -212,11 +212,11 @@ importers:
         specifier: ^0.9.12
         version: 0.9.12(prettier@3.10.3)(typescript@7.1.2)
       '@fontsource-variable/reddit-sans':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/jetbrains-mono':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -567,11 +567,11 @@ packages:
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
-  '@fontsource-variable/reddit-sans@5.3.1':
-    resolution: {integrity: sha512-RxZVR5U1C7D5GOWgE9V1X1EfzFudSEzOg7Oo/2CPxo3nlYAUSddH9S3CTB1EwofBcozrbesVPlV5eTXPo6xVew==}
+  '@fontsource-variable/reddit-sans@6.0.0':
+    resolution: {integrity: sha512-0OY8S1L5knDCaol35caUQucYe5rjvdYClTA5P9qtR7YHxozVWSGvKoIV4kg7rXPWVpJMN/ilbLRVSKtp6sJYxw==}
 
-  '@fontsource/jetbrains-mono@5.3.1':
-    resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
+  '@fontsource/jetbrains-mono@6.0.0':
+    resolution: {integrity: sha512-S4DbTHiYD4Vt6i84EbC9TJPpk2WdanSxkNYrMvNhV0HW/mR3MWftWpsMNe2/7zwutbDrcsRuOfsl5ZSgnE/Olw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2964,9 +2964,9 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@fontsource-variable/reddit-sans@5.3.1': {}
+  '@fontsource-variable/reddit-sans@6.0.0': {}
 
-  '@fontsource/jetbrains-mono@5.3.1': {}
+  '@fontsource/jetbrains-mono@6.0.0': {}
 
   '@img/colour@1.1.0':
     optional: true
