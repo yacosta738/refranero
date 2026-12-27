@@ -2,7 +2,7 @@
 import cervantesvirtual from "../../../data/cervantesvirtual.json";
 import seed from "../../../data/seed.json";
 import wiktionary from "../../../data/wiktionary.json";
-import { chooseRandom, combineCatalogs, sourceLabel } from "../lib/catalog.js";
+import { chooseRandom, combineCatalogs, formatCount, sayingSearchText, sourceLabel } from "../lib/catalog.js";
 import "@fontsource-variable/reddit-sans";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
@@ -156,7 +156,7 @@ const socialPreview = Astro.site
       <section id="top" class="hero hero--centred section--hero bg-topglow" style="--h: 1; --hm: 1" data-enter aria-labelledby="hero-h">
         <div class="wrap">
           <div class="hero__text">
-            <p class="pill"><span>Español</span><span class="muted">{sayings.length} refranes</span></p>
+            <p class="pill"><span>Español</span><span class="muted">{formatCount(sayings.length)} refranes</span></p>
             <h1 id="hero-h">Refranes al azar</h1>
             <p class="hero__lead">Cada refrán conserva su fuente consultable.</p>
             <div class="btn-row">
@@ -183,6 +183,8 @@ const socialPreview = Astro.site
                     <div class="d-tool" data-step>Elección aleatoria del catálogo local</div>
                     <blockquote class="d-msg d-msg--bot d-quote" cite={initialSaying.source_url} data-step tabindex="-1" aria-live="polite" aria-atomic="true">
                       <span data-quote>{initialSaying.text}</span>
+                      <small class="d-quote__meaning" data-quote-meaning hidden={!initialSaying.meaning}>{initialSaying.meaning}</small>
+                      <small data-quote-collection hidden={!initialSaying.collection}>{[initialSaying.collection, initialSaying.section].filter(Boolean).join(" · ")}</small>
                       <small data-current-source-label>{sourceLabel(initialSaying.source)}</small>
                     </blockquote>
                     <div class="acts" data-step>
@@ -211,11 +213,38 @@ const socialPreview = Astro.site
           </div>
           <div class="grid collection-layout">
             <div class="span-7 frame frame--lit demo-lit collection-frame" data-visual role="group" aria-label="Lista completa de refranes">
-              <ul class="saying-list">
+              <form class="collection-search" role="search" data-collection-search>
+                <label for="collection-search-input">Buscar en la colección</label>
+                <div class="collection-search__row">
+                  <input
+                    id="collection-search-input"
+                    type="search"
+                    name="q"
+                    placeholder="Busca por texto, colección o significado"
+                    autocomplete="off"
+                    data-collection-search-input
+                  />
+                  <button class="btn btn--secondary btn--pill" type="button" data-collection-search-clear hidden>Limpiar</button>
+                </div>
+                <p class="collection-search__count" data-collection-search-count aria-live="polite">
+                  {formatCount(sayings.length)} de {formatCount(sayings.length)} refranes
+                </p>
+              </form>
+              <p class="collection-empty" data-collection-empty hidden>
+                Ningún refrán coincide con esa búsqueda.
+                <button class="link" type="button" data-collection-search-clear>Limpiar la búsqueda</button>
+              </p>
+              <ul class="saying-list" data-saying-list>
                 {sayings.map((saying) => (
-                  <li class="saying-list__item">
-                    <p>{saying.text}</p>
-                    <a class="link" href={saying.source_url}>Consultar {sourceLabel(saying.source)}</a>
+                  <li class="saying-list__item" data-search={sayingSearchText(saying)}>
+                    <div class="saying-list__body">
+                      <p>{saying.text}</p>
+                      {saying.meaning && <p class="saying-list__meaning">{saying.meaning}</p>}
+                      {saying.collection && (
+                        <p class="saying-list__meta">{[saying.collection, saying.section].filter(Boolean).join(" · ")}</p>
+                      )}
+                    </div>
+                    <a class="link" href={saying.source_url} aria-label={`Consultar ${sourceLabel(saying.source)} sobre «${saying.text}»`}>Consultar {sourceLabel(saying.source)}</a>
                   </li>
                 ))}
               </ul>
@@ -270,7 +299,7 @@ const socialPreview = Astro.site
             >
               <title id="source-chart-title">Refranes por fuente</title>
               <desc id="source-chart-description">
-                {sayings.length} refranes en total. {sourceStats.map(({ label, count }) => `${count} de ${label}`).join("; ")}.
+                {formatCount(sayings.length)} refranes en total. {sourceStats.map(({ label, count }) => `${formatCount(count)} de ${label}`).join("; ")}.
               </desc>
               {sourceStats.map(({ label, count }, index) => {
                 const y = index * 64;
@@ -279,7 +308,7 @@ const socialPreview = Astro.site
                 return (
                   <g transform={`translate(0 ${y})`}>
                     <text class="source-chart__label" x="0" y="15">{label}</text>
-                    <text class="source-chart__count" text-anchor="end" x="332" y="15">{count}</text>
+                    <text class="source-chart__count" text-anchor="end" x="332" y="15">{formatCount(count)}</text>
                     <rect class="source-chart__track" x="0" y="25" width="296" height="10" rx="5" />
                     <rect class="source-chart__bar" x="0" y="25" width={width} height="10" rx="5" />
                   </g>
@@ -329,13 +358,15 @@ const socialPreview = Astro.site
     <script type="module" src={`${import.meta.env.BASE_URL}assets/motion/motion.js`}></script>
 
     <script>
-      import { chooseRandom, parseCatalog, sourceLabel } from "../lib/catalog.js";
+      import { chooseRandom, formatCount, normalizeSearchText, parseCatalog, sourceLabel } from "../lib/catalog.js";
 
       const root = document.querySelector<HTMLElement>("[data-refranero]");
       const quote = root?.querySelector<HTMLElement>("[data-quote]");
       const blockquote = root?.querySelector<HTMLQuoteElement>(".d-quote");
       const source = root?.querySelector<HTMLAnchorElement>("[data-current-source]");
       const sourceLabels = document.querySelectorAll<HTMLElement>("[data-current-source-label]");
+      const quoteMeaning = root?.querySelector<HTMLElement>("[data-quote-meaning]");
+      const quoteCollection = root?.querySelector<HTMLElement>("[data-quote-collection]");
       const buttons = document.querySelectorAll<HTMLButtonElement>("[data-next]");
 
       if (root && quote && blockquote && source && sourceLabels && buttons.length > 0) {
@@ -356,6 +387,14 @@ const socialPreview = Astro.site
             if (next === null) return;
 
             quote.textContent = next.text;
+            if (quoteMeaning) {
+              quoteMeaning.textContent = next.meaning ?? "";
+              quoteMeaning.hidden = !next.meaning;
+            }
+            if (quoteCollection) {
+              quoteCollection.textContent = [next.collection, next.section].filter(Boolean).join(" · ");
+              quoteCollection.hidden = !next.collection;
+            }
             blockquote.setAttribute("cite", next.source_url);
             source.href = next.source_url;
             source.textContent = `Consultar ${sourceLabel(next.source)}`;
@@ -388,6 +427,41 @@ const socialPreview = Astro.site
             });
           }
           updateSaying();
+        }
+      }
+
+      const searchInput = document.querySelector<HTMLInputElement>("[data-collection-search-input]");
+      const searchCount = document.querySelector<HTMLElement>("[data-collection-search-count]");
+      const searchEmpty = document.querySelector<HTMLElement>("[data-collection-empty]");
+      const searchItems = Array.from(document.querySelectorAll<HTMLElement>("[data-saying-list] .saying-list__item"));
+      const clearButtons = document.querySelectorAll<HTMLButtonElement>("[data-collection-search-clear]");
+
+      if (searchInput && searchCount && searchEmpty && searchItems.length > 0) {
+        const total = searchItems.length;
+        const applySearch = () => {
+          const query = normalizeSearchText(searchInput.value);
+          const terms = query.split(" ").filter(Boolean);
+          let visible = 0;
+          for (const item of searchItems) {
+            const haystack = item.dataset.search ?? "";
+            const matches = terms.every((term) => haystack.includes(term));
+            item.hidden = !matches;
+            if (matches) visible += 1;
+          }
+          searchCount.textContent = `${formatCount(visible)} de ${formatCount(total)} refranes`;
+          searchEmpty.hidden = visible !== 0;
+          for (const button of clearButtons) {
+            if (button.closest("[data-collection-search]")) button.hidden = query.length === 0;
+          }
+        };
+        searchInput.addEventListener("input", applySearch);
+        document.querySelector("[data-collection-search]")?.addEventListener("submit", (event) => event.preventDefault());
+        for (const button of clearButtons) {
+          button.addEventListener("click", () => {
+            searchInput.value = "";
+            applySearch();
+            searchInput.focus();
+          });
         }
       }
 

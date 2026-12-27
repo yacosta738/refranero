@@ -1,4 +1,4 @@
-/** @typedef {{ text: string, category: string, language: string, source: string, source_url: string }} Saying */
+/** @typedef {{ text: string, category: string, language: string, source: string, source_url: string, collection?: string, section?: string, meaning?: string }} Saying */
 
 /** @param {unknown} value @returns {value is Saying} */
 function isSaying(value) {
@@ -14,7 +14,10 @@ function isSaying(value) {
     !("source" in value) ||
     typeof value.source !== "string" ||
     !("source_url" in value) ||
-    typeof value.source_url !== "string"
+    typeof value.source_url !== "string" ||
+    ("collection" in value && typeof value.collection !== "string") ||
+    ("section" in value && typeof value.section !== "string") ||
+    ("meaning" in value && typeof value.meaning !== "string")
   ) {
     return false;
   }
@@ -88,4 +91,25 @@ export function bindRandomSayingButton(button, entries, getCurrentText, onChange
     const next = chooseRandom(entries, getCurrentText(), random);
     if (next !== null) onChange(next);
   });
+}
+/** @param {string} value @returns {string} */
+export function normalizeSearchText(value) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** @param {Saying} saying @returns {string} */
+export function sayingSearchText(saying) {
+  return normalizeSearchText(
+    [saying.text, saying.collection, saying.section, saying.meaning].filter(Boolean).join(" "),
+  );
+}
+
+/** @param {number} value @returns {string} */
+export function formatCount(value) {
+  return value.toLocaleString("es-ES", { useGrouping: "always" });
 }

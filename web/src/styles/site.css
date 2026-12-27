@@ -997,3 +997,84 @@ body.bg-paper {
   }
 
 }
+/* Quick wins UI/UX: búsqueda, glosas y metadatos de colección */
+.d-msg--bot .d-quote__meaning {
+  color: var(--p-ink);
+  font-size: 0.9375rem;
+}
+.collection-search {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-end: 1rem;
+}
+.collection-search label {
+  color: var(--p-ink);
+  font-weight: 600;
+}
+.collection-search__row {
+  display: flex;
+  gap: 0.5rem;
+}
+.collection-search input[type="search"] {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid color-mix(in oklab, var(--p-ink) 28%, transparent);
+  border-radius: 999px;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font: inherit;
+}
+.collection-search input[type="search"]::placeholder {
+  color: var(--p-muted);
+}
+.collection-search input[type="search"]:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 2px;
+}
+.collection-search__count {
+  color: var(--p-muted);
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+}
+.collection-empty {
+  padding-block: 1.5rem;
+  color: var(--p-muted);
+  text-align: center;
+}
+.collection-empty .link {
+  color: var(--p-accent);
+  font: inherit;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.saying-list__body {
+  display: grid;
+  gap: 0.3rem;
+  min-inline-size: 0;
+}
+.saying-list__item .saying-list__meaning {
+  color: var(--p-muted);
+  font-size: var(--t-small);
+}
+.saying-list__item .saying-list__meta {
+  color: var(--p-muted);
+  font-size: 0.8125rem;
+}
+.saying-list__item[hidden] {
+  display: none;
+}
+.saying-list__item .link {
+  padding-block: 0.35rem;
+}
+@media (width <= 40rem) {
+  .collection-search__row {
+    flex-direction: column;
+  }
+  .collection-search__row .btn {
+    inline-size: 100%;
+  }
+}

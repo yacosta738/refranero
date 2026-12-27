@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { chooseRandom, combineCatalogs, filterSpanishRefranes, parseCatalog, sourceLabel } from "../src/lib/catalog.js";
+import { chooseRandom, combineCatalogs, filterSpanishRefranes, formatCount, normalizeSearchText, parseCatalog, sayingSearchText, sourceLabel } from "../src/lib/catalog.js";
 import cervantesvirtual from "../../data/cervantesvirtual.json" with { type: "json" };
 import seed from "../../data/seed.json" with { type: "json" };
 import wiktionary from "../../data/wiktionary.json" with { type: "json" };
@@ -93,4 +93,22 @@ test("el sorteo devuelve null cuando el catálogo está vacío", () => {
 
 test("el sorteo conserva la única entrada disponible", () => {
   assert.equal(chooseRandom([spanish], spanish.text, () => 0), spanish);
+});
+test("la búsqueda normaliza acentos y mayúsculas", () => {
+  assert.equal(normalizeSearchText("  Corazón   CONTENTÓ "), "corazon contento");
+  assert.equal(
+    sayingSearchText({ ...spanish, collection: "Meteorología", section: "Lluvia", meaning: "Aviso de tormenta" }),
+    "refran espanol meteorologia lluvia aviso de tormenta",
+  );
+});
+
+test("el catálogo conserva colección, sección y glosa y descarta tipos inválidos", () => {
+  const rich = { ...spanish, collection: "Enseñanza", section: "Maestro", meaning: "Glosa" };
+  assert.deepEqual(parseCatalog([rich]), [rich]);
+  assert.deepEqual(parseCatalog([{ ...spanish, meaning: 42 }]), []);
+});
+
+test("los conteos se formatean en es-ES", () => {
+  assert.equal(formatCount(1428), "1.428");
+  assert.equal(formatCount(254), "254");
 });
