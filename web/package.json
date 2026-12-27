@@ -18,7 +18,7 @@
     "@astrojs/check": "^0.9.12",
     "@fontsource-variable/reddit-sans": "^6.0.0",
     "@fontsource/jetbrains-mono": "^6.0.0",
-    "@types/node": "^26.6.12",
-    "typescript": "^7.0.0"
+    "@types/node": "26.6.12",
+    "typescript": "^6.0.3"
   }
 }
