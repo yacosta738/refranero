@@ -1,0 +1,156 @@
+:root {
+  color-scheme: light dark;
+  --p-bg: #0b0d0e;
+  --p-surface: #191a1a;
+  --p-ink: #f2e9da;
+  --p-muted: #b8ad9e;
+  --p-accent: #b58d66;
+  --p-accent-ink: #0b0d0e;
+  --p-action: #b58d66;
+  --p-action-ink: #0b0d0e;
+  --p-inv-bg: #f2e9da;
+  --p-inv-surface: #dfd7ca;
+  --p-inv-ink: #0b0d0e;
+  --p-inv-muted: #575652;
+  --p-inv-accent: #0b0d0e;
+  --p-inv-accent-ink: #f2e9da;
+  --p-inv-action: #0b0d0e;
+  --p-inv-action-ink: #f2e9da;
+  --font-display: "Reddit Sans Variable", system-ui, sans-serif;
+  --font-text: "Reddit Sans Variable", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --p-bg: #f5f0e7;
+    --p-surface: #fffdf9;
+    --p-ink: #29251f;
+    --p-muted: #62594f;
+    --p-accent: #755334;
+    --p-accent-ink: #f5f0e7;
+    --p-action: #755334;
+    --p-action-ink: #f5f0e7;
+    --p-inv-bg: #0b0d0e;
+    --p-inv-surface: #191a1a;
+    --p-inv-ink: #f2e9da;
+    --p-inv-muted: #b8ad9e;
+    --p-inv-accent: #b58d66;
+    --p-inv-accent-ink: #0b0d0e;
+    --p-inv-action: #b58d66;
+    --p-inv-action-ink: #0b0d0e;
+  }
+}
+
+body.bg-paper {
+  min-block-size: 100svh;
+}
+
+.quote-header .site-header__inner {
+  flex-wrap: nowrap;
+}
+
+.quote-home {
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--p-ink);
+  font-size: 0.9375rem;
+}
+
+.quote-main {
+  min-block-size: 100svh;
+  padding-block-start: var(--site-header-height, 4.5rem);
+}
+
+.quote-stage {
+  display: grid;
+  min-block-size: calc(100svh - var(--site-header-height, 4.5rem));
+  place-items: center;
+  padding: clamp(2.5rem, 7vh, 5rem) 1.5rem clamp(3rem, 8vh, 6rem);
+}
+
+.quote-feature {
+  display: grid;
+  justify-items: center;
+  inline-size: min(100%, 68rem);
+  text-align: center;
+}
+
+.quote-kicker {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--p-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.quote-kicker__rule {
+  inline-size: clamp(1.5rem, 4vw, 3rem);
+  block-size: 1px;
+  background: color-mix(in oklab, var(--p-accent) 65%, transparent);
+}
+
+.quote-block {
+  inline-size: 100%;
+  margin-block: clamp(2rem, 5vh, 3.75rem) 1.25rem;
+}
+
+.quote-text {
+  max-inline-size: 20ch;
+  margin-inline: auto;
+  color: var(--p-ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: clamp(2.5rem, 7.2vw, 7rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+.quote-source {
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--p-muted);
+  font-size: 0.9375rem;
+}
+
+.quote-next {
+  min-block-size: 52px;
+  margin-block-start: clamp(1.75rem, 4vh, 2.75rem);
+  padding-inline: 1.5rem;
+  gap: 0.75rem;
+}
+
+.quote-next svg {
+  flex: none;
+}
+
+@media (width <= 40rem) {
+  .quote-header .site-header__inner {
+    gap: 0.75rem;
+  }
+
+  .quote-home {
+    font-size: 0.875rem;
+  }
+
+  .quote-stage {
+    padding-inline: 1.25rem;
+  }
+
+  .quote-text {
+    max-inline-size: 16ch;
+    font-size: clamp(2.5rem, 10.5vw, 4rem);
+  }
+
+  .quote-next {
+    inline-size: min(100%, 22rem);
+  }
+}
