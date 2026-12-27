@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { chooseRandom, combineCatalogs, filterSpanishRefranes, parseCatalog, sourceLabel } from "../src/lib/catalog.js";
+import cervantesvirtual from "../../data/cervantesvirtual.json" with { type: "json" };
 import seed from "../../data/seed.json" with { type: "json" };
 import wiktionary from "../../data/wiktionary.json" with { type: "json" };
 
@@ -37,12 +38,23 @@ test("la web incluye todas las entradas españolas de categoría refran de la se
   assert.deepEqual(filterSpanishRefranes(parseCatalog(seed)), expected);
 });
 
-test("la colección web combina la semilla con las entradas de Wiktionary", () => {
+test("la colección web combina la semilla, Wiktionary y Cervantes Virtual", () => {
   const expectedSeed = seed.filter((entry) => entry.language === "es" && entry.category === "refran");
-  const catalog = combineCatalogs(seed, wiktionary);
+  const catalog = combineCatalogs(seed, wiktionary, cervantesvirtual);
 
-  assert.equal(catalog.length, expectedSeed.length + wiktionary.length);
-  assert.deepEqual(catalog.slice(-wiktionary.length), wiktionary);
+  assert.equal(catalog.length, expectedSeed.length + wiktionary.length + cervantesvirtual.length);
+  assert.deepEqual(catalog.slice(-cervantesvirtual.length), cervantesvirtual);
+});
+
+test("el catálogo de Cervantes Virtual conserva sus entradas únicas y sus fuentes", () => {
+  assert.equal(cervantesvirtual.length, 1174);
+  assert.equal(new Set(cervantesvirtual.map((entry) => entry.text)).size, cervantesvirtual.length);
+  assert.ok(cervantesvirtual.every((entry) => entry.source === "cervantes_virtual"));
+  assert.ok(
+    cervantesvirtual.every((entry) =>
+      entry.source_url.startsWith("https://www.cervantesvirtual.com/obra-visor/"),
+    ),
+  );
 });
 
 test("la instantánea de Wiktionary conserva sus 247 títulos únicos y sus enlaces", () => {
