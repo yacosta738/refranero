@@ -36,6 +36,11 @@ export function filterSpanishRefranes(entries) {
   return entries.filter((entry) => entry.language === "es" && entry.category === "refran");
 }
 
+/** @param {...unknown} catalogs @returns {Saying[]} */
+export function combineCatalogs(...catalogs) {
+  return filterSpanishRefranes(catalogs.flatMap((catalog) => parseCatalog(catalog)));
+}
+
 /** @param {string} source @returns {string} */
 export function sourceLabel(source) {
   switch (source) {
@@ -43,6 +48,8 @@ export function sourceLabel(source) {
       return "Cervantes Virtual";
     case "cvc":
       return "CVC / Wayback";
+    case "wiktionary":
+      return "Wiktionary";
     default:
       return "Fuente registrada";
   }

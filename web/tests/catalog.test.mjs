@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { chooseRandom, filterSpanishRefranes, parseCatalog, sourceLabel } from "../src/lib/catalog.js";
+import { chooseRandom, combineCatalogs, filterSpanishRefranes, parseCatalog, sourceLabel } from "../src/lib/catalog.js";
 import seed from "../../data/seed.json" with { type: "json" };
+import wiktionary from "../../data/wiktionary.json" with { type: "json" };
 
 const spanish = {
   text: "Refrán español",
@@ -36,6 +37,21 @@ test("la web incluye todas las entradas españolas de categoría refran de la se
   assert.deepEqual(filterSpanishRefranes(parseCatalog(seed)), expected);
 });
 
+test("la colección web combina la semilla con las entradas de Wiktionary", () => {
+  const expectedSeed = seed.filter((entry) => entry.language === "es" && entry.category === "refran");
+  const catalog = combineCatalogs(seed, wiktionary);
+
+  assert.equal(catalog.length, expectedSeed.length + wiktionary.length);
+  assert.deepEqual(catalog.slice(-wiktionary.length), wiktionary);
+});
+
+test("la instantánea de Wiktionary conserva sus 247 títulos únicos y sus enlaces", () => {
+  assert.equal(wiktionary.length, 247);
+  assert.equal(new Set(wiktionary.map((entry) => entry.text)).size, wiktionary.length);
+  assert.ok(wiktionary.every((entry) => entry.source === "wiktionary"));
+  assert.ok(wiktionary.every((entry) => entry.source_url.startsWith("https://en.wiktionary.org/wiki/")));
+});
+
 test("el catálogo descarta entradas con fuentes que no usan HTTPS", () => {
   const invalid = { ...spanish, source_url: "javascript:alert(1)" };
 
@@ -49,6 +65,7 @@ test("el catálogo queda vacío cuando el dato no es una lista", () => {
 test("las fuentes conocidas tienen un nombre legible y la fuente desconocida conserva su categoría", () => {
   assert.equal(sourceLabel("cervantes_virtual"), "Cervantes Virtual");
   assert.equal(sourceLabel("cvc"), "CVC / Wayback");
+  assert.equal(sourceLabel("wiktionary"), "Wiktionary");
   assert.equal(sourceLabel("other"), "Fuente registrada");
 });
 
