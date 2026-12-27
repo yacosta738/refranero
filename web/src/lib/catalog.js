@@ -113,3 +113,31 @@ export function sayingSearchText(saying) {
 export function formatCount(value) {
   return value.toLocaleString("es-ES", { useGrouping: "always" });
 }
+
+/** Refranes visibles por tanda en la colección antes de pulsar «Mostrar más». */
+export const COLLECTION_PAGE_SIZE = 24;
+
+/**
+ * Filtra el catálogo por una búsqueda sin acentos: todos los términos deben
+ * aparecer en el texto, la colección, la sección o la glosa del refrán.
+ * @param {readonly Saying[]} entries @param {string} query @returns {Saying[]}
+ */
+export function filterSayings(entries, query) {
+  const terms = normalizeSearchText(query).split(" ").filter(Boolean);
+  if (terms.length === 0) return [...entries];
+  return entries.filter((entry) => {
+    const haystack = sayingSearchText(entry);
+    return terms.every((term) => haystack.includes(term));
+  });
+}
+
+/**
+ * Recorta una lista ya filtrada a las tandas visibles y dice si queda más.
+ * @param {readonly Saying[]} entries @param {number} shown
+ * @returns {{ visible: Saying[], remaining: number, hasMore: boolean }}
+ */
+export function paginateSayings(entries, shown) {
+  const visible = entries.slice(0, Math.max(0, shown));
+  const remaining = entries.length - visible.length;
+  return { visible, remaining, hasMore: remaining > 0 };
+}

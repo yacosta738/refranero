@@ -2,7 +2,7 @@
 import cervantesvirtual from "../../../data/cervantesvirtual.json";
 import seed from "../../../data/seed.json";
 import wiktionary from "../../../data/wiktionary.json";
-import { chooseRandom, combineCatalogs, formatCount, sayingSearchText, sourceLabel } from "../lib/catalog.js";
+import { COLLECTION_PAGE_SIZE, chooseRandom, combineCatalogs, formatCount, sourceLabel } from "../lib/catalog.js";
 import "@fontsource-variable/reddit-sans";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
@@ -13,6 +13,10 @@ const sayings = combineCatalogs(seed, wiktionary, cervantesvirtual);
 if (sayings.length === 0) {
   throw new Error("No hay refranes españoles con fuente HTTPS en los catálogos estáticos");
 }
+
+// Solo la primera tanda va en el HTML: el resto se pinta desde el catálogo
+// JSON ya presente en la página cuando el lector busca o pide «Mostrar más».
+const initialSayings = sayings.slice(0, COLLECTION_PAGE_SIZE);
 
 const initialSaying = chooseRandom(sayings, null);
 
@@ -212,7 +216,7 @@ const socialPreview = Astro.site
             <p class="section__lead">Cada entrada conserva un enlace para consultar su procedencia.</p>
           </div>
           <div class="grid collection-layout">
-            <div class="span-7 frame frame--lit demo-lit collection-frame" data-visual role="group" aria-label="Lista completa de refranes">
+            <div class="span-7 frame frame--lit demo-lit collection-frame" data-visual role="group" aria-label="Colección de refranes">
               <form class="collection-search" role="search" data-collection-search>
                 <label for="collection-search-input">Buscar en la colección</label>
                 <div class="collection-search__row">
@@ -227,7 +231,7 @@ const socialPreview = Astro.site
                   <button class="btn btn--secondary btn--pill" type="button" data-collection-search-clear hidden>Limpiar</button>
                 </div>
                 <p class="collection-search__count" data-collection-search-count aria-live="polite">
-                  {formatCount(sayings.length)} de {formatCount(sayings.length)} refranes
+                  Mostrando {formatCount(initialSayings.length)} de {formatCount(sayings.length)} refranes
                 </p>
               </form>
               <p class="collection-empty" data-collection-empty hidden>
@@ -235,8 +239,8 @@ const socialPreview = Astro.site
                 <button class="link" type="button" data-collection-search-clear>Limpiar la búsqueda</button>
               </p>
               <ul class="saying-list" data-saying-list>
-                {sayings.map((saying) => (
-                  <li class="saying-list__item" data-search={sayingSearchText(saying)}>
+                {initialSayings.map((saying) => (
+                  <li class="saying-list__item">
                     <div class="saying-list__body">
                       <p>{saying.text}</p>
                       {saying.meaning && <p class="saying-list__meaning">{saying.meaning}</p>}
@@ -248,6 +252,18 @@ const socialPreview = Astro.site
                   </li>
                 ))}
               </ul>
+              <div class="collection-more">
+                <button class="btn btn--secondary btn--pill" type="button" data-collection-more hidden>
+                  Mostrar más refranes
+                </button>
+                <p class="collection-more__hint" data-collection-more-hint></p>
+              </div>
+              <noscript>
+                <p class="collection-noscript">
+                  Sin JavaScript se muestran los primeros {formatCount(initialSayings.length)} refranes; actívalo para
+                  buscar entre los {formatCount(sayings.length)} y ver el resto de la colección.
+                </p>
+              </noscript>
             </div>
             <figure class="span-5 start-8 frame frame--lit collection-visual" data-visual>
               <img
@@ -358,7 +374,7 @@ const socialPreview = Astro.site
     <script type="module" src={`${import.meta.env.BASE_URL}assets/motion/motion.js`}></script>
 
     <script>
-      import { chooseRandom, formatCount, normalizeSearchText, parseCatalog, sourceLabel } from "../lib/catalog.js";
+      import { COLLECTION_PAGE_SIZE, chooseRandom, filterSayings, formatCount, paginateSayings, parseCatalog, sourceLabel } from "../lib/catalog.js";
 
       const root = document.querySelector<HTMLElement>("[data-refranero]");
       const quote = root?.querySelector<HTMLElement>("[data-quote]");
@@ -369,17 +385,17 @@ const socialPreview = Astro.site
       const quoteCollection = root?.querySelector<HTMLElement>("[data-quote-collection]");
       const buttons = document.querySelectorAll<HTMLButtonElement>("[data-next]");
 
+      let serialized: unknown;
+
+      try {
+        serialized = JSON.parse(root?.dataset.catalog ?? "null");
+      } catch {
+        serialized = null;
+      }
+
+      const catalog = parseCatalog(serialized);
+
       if (root && quote && blockquote && source && sourceLabels && buttons.length > 0) {
-        let serialized: unknown;
-
-        try {
-          serialized = JSON.parse(root.dataset.catalog ?? "null");
-        } catch {
-          serialized = null;
-        }
-
-        const catalog = parseCatalog(serialized);
-
         if (catalog.length > 0) {
           const updateSaying = () => {
             const next = chooseRandom(catalog, quote.textContent ?? "");
@@ -433,27 +449,79 @@ const socialPreview = Astro.site
       const searchInput = document.querySelector<HTMLInputElement>("[data-collection-search-input]");
       const searchCount = document.querySelector<HTMLElement>("[data-collection-search-count]");
       const searchEmpty = document.querySelector<HTMLElement>("[data-collection-empty]");
-      const searchItems = Array.from(document.querySelectorAll<HTMLElement>("[data-saying-list] .saying-list__item"));
+      const sayingList = document.querySelector<HTMLUListElement>("[data-saying-list]");
+      const moreButton = document.querySelector<HTMLButtonElement>("[data-collection-more]");
+      const moreHint = document.querySelector<HTMLElement>("[data-collection-more-hint]");
       const clearButtons = document.querySelectorAll<HTMLButtonElement>("[data-collection-search-clear]");
 
-      if (searchInput && searchCount && searchEmpty && searchItems.length > 0) {
-        const total = searchItems.length;
-        const applySearch = () => {
-          const query = normalizeSearchText(searchInput.value);
-          const terms = query.split(" ").filter(Boolean);
-          let visible = 0;
-          for (const item of searchItems) {
-            const haystack = item.dataset.search ?? "";
-            const matches = terms.every((term) => haystack.includes(term));
-            item.hidden = !matches;
-            if (matches) visible += 1;
+      if (searchInput && searchCount && searchEmpty && sayingList && moreButton && catalog.length > 0) {
+        const total = catalog.length;
+        let matches = catalog;
+        let shown = COLLECTION_PAGE_SIZE;
+
+        const renderSaying = (saying: (typeof catalog)[number]) => {
+          const item = document.createElement("li");
+          item.className = "saying-list__item";
+          item.tabIndex = -1;
+
+          const body = document.createElement("div");
+          body.className = "saying-list__body";
+
+          const text = document.createElement("p");
+          text.textContent = saying.text;
+          body.append(text);
+
+          if (saying.meaning) {
+            const meaning = document.createElement("p");
+            meaning.className = "saying-list__meaning";
+            meaning.textContent = saying.meaning;
+            body.append(meaning);
           }
-          searchCount.textContent = `${formatCount(visible)} de ${formatCount(total)} refranes`;
-          searchEmpty.hidden = visible !== 0;
+
+          if (saying.collection) {
+            const meta = document.createElement("p");
+            meta.className = "saying-list__meta";
+            meta.textContent = [saying.collection, saying.section].filter(Boolean).join(" · ");
+            body.append(meta);
+          }
+
+          const link = document.createElement("a");
+          link.className = "link";
+          link.href = saying.source_url;
+          link.setAttribute("aria-label", `Consultar ${sourceLabel(saying.source)} sobre «${saying.text}»`);
+          link.textContent = `Consultar ${sourceLabel(saying.source)}`;
+
+          item.append(body, link);
+          return item;
+        };
+
+        const renderCollection = () => {
+          const page = paginateSayings(matches, shown);
+          sayingList.replaceChildren(...page.visible.map(renderSaying));
+          searchCount.textContent =
+            matches.length === total
+              ? `Mostrando ${formatCount(page.visible.length)} de ${formatCount(total)} refranes`
+              : `${formatCount(matches.length)} de ${formatCount(total)} refranes · mostrando ${formatCount(page.visible.length)}`;
+          searchEmpty.hidden = matches.length !== 0;
+          moreButton.hidden = !page.hasMore;
+          if (moreHint) {
+            moreHint.textContent = page.hasMore
+              ? `Quedan ${formatCount(page.remaining)} por mostrar`
+              : matches.length > COLLECTION_PAGE_SIZE
+                ? "Ya estás viendo todos los refranes que coinciden."
+                : "";
+          }
           for (const button of clearButtons) {
-            if (button.closest("[data-collection-search]")) button.hidden = query.length === 0;
+            if (button.closest("[data-collection-search]")) button.hidden = searchInput.value.trim().length === 0;
           }
         };
+
+        const applySearch = () => {
+          matches = filterSayings(catalog, searchInput.value);
+          shown = COLLECTION_PAGE_SIZE;
+          renderCollection();
+        };
+
         searchInput.addEventListener("input", applySearch);
         document.querySelector("[data-collection-search]")?.addEventListener("submit", (event) => event.preventDefault());
         for (const button of clearButtons) {
@@ -463,6 +531,21 @@ const socialPreview = Astro.site
             searchInput.focus();
           });
         }
+        moreButton.addEventListener("click", () => {
+          const firstNew = shown;
+          shown += COLLECTION_PAGE_SIZE;
+          renderCollection();
+          const firstNewItem = sayingList.children[firstNew];
+          if (firstNewItem instanceof HTMLElement) {
+            firstNewItem.focus({ preventScroll: true });
+          }
+          firstNewItem?.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            block: "center",
+          });
+        });
+
+        renderCollection();
       }
 
       const localizePauseControl = (control: HTMLButtonElement) => {

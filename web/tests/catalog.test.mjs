@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { chooseRandom, combineCatalogs, filterSpanishRefranes, formatCount, normalizeSearchText, parseCatalog, sayingSearchText, sourceLabel } from "../src/lib/catalog.js";
+import { COLLECTION_PAGE_SIZE, chooseRandom, combineCatalogs, filterSayings, filterSpanishRefranes, formatCount, normalizeSearchText, paginateSayings, parseCatalog, sayingSearchText, sourceLabel } from "../src/lib/catalog.js";
 import cervantesvirtual from "../../data/cervantesvirtual.json" with { type: "json" };
 import seed from "../../data/seed.json" with { type: "json" };
 import wiktionary from "../../data/wiktionary.json" with { type: "json" };
@@ -111,4 +111,35 @@ test("el catálogo conserva colección, sección y glosa y descarta tipos invál
 test("los conteos se formatean en es-ES", () => {
   assert.equal(formatCount(1428), "1.428");
   assert.equal(formatCount(254), "254");
+});
+
+test("la búsqueda filtra sobre todo el catálogo sin acentos y por términos", () => {
+  const catalog = combineCatalogs(seed, wiktionary, cervantesvirtual);
+  const corazon = filterSayings(catalog, "corazon contento");
+  assert.ok(corazon.length >= 1);
+  assert.ok(
+    corazon.every((entry) => {
+      const text = sayingSearchText(entry);
+      return text.includes("corazon") && text.includes("contento");
+    }),
+  );
+  const beyondFirstBatch = catalog.slice(COLLECTION_PAGE_SIZE).find((entry) => entry.text);
+  assert.ok(beyondFirstBatch);
+  const beyondQuery = sayingSearchText(beyondFirstBatch).split(" ").slice(0, 3).join(" ");
+  assert.ok(filterSayings(catalog, beyondQuery).includes(beyondFirstBatch));
+  assert.deepEqual(filterSayings(catalog, "  "), catalog);
+  assert.deepEqual(filterSayings(catalog, "zzzqqq"), []);
+});
+
+test("la colección se muestra por tandas y sabe si queda más", () => {
+  const catalog = combineCatalogs(seed, wiktionary, cervantesvirtual);
+  const first = paginateSayings(catalog, COLLECTION_PAGE_SIZE);
+  assert.equal(first.visible.length, COLLECTION_PAGE_SIZE);
+  assert.equal(first.remaining, catalog.length - COLLECTION_PAGE_SIZE);
+  assert.equal(first.hasMore, true);
+
+  const all = paginateSayings(catalog, catalog.length + COLLECTION_PAGE_SIZE);
+  assert.equal(all.visible.length, catalog.length);
+  assert.equal(all.remaining, 0);
+  assert.equal(all.hasMore, false);
 });
