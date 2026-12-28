@@ -498,6 +498,16 @@
     "meaning": "Frase ponderativa del bajo o ínfimo precio a que se da indebidamente alguna cosa, especialmente entre los del mismo comercio u oficio."
   },
   {
+    "text": "¡Aire, bola!",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n489/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Apéndice: Aire",
+    "meaning": "Exclamación usada cuando se oye decir algo que es falso, dando a entender que dejamos correr la bola o mentira, pero que no nos la hemos tragado."
+  },
+  {
     "text": "¡Alabo la franqueza!",
     "category": "refran",
     "language": "es",
@@ -507,13 +517,14 @@
     "section": "Franqueza"
   },
   {
-    "text": "¡Alabo la llaneza! Moteja al que usa de familiaridad y confianza con las personas a quienes debía tratar con respeto y atención. La demasiada llaneza engendra menosprecio. Aconseja que no se use de familiaridad con las personas de categoría superior, pues se termina por perderles.",
+    "text": "¡Alabo la llaneza!",
     "category": "refran",
     "language": "es",
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n563/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Llamar"
+    "section": "Llaneza",
+    "meaning": "Moteja al que usa de familiaridad y confianza con las personas a quienes debía tratar con respeto y atención. La demasiada llaneza engendra menosprecio. Aconseja que no se use de familiaridad con las personas de categoría superior, pues se termina por perderles."
   },
   {
     "text": "¡Aleluya, aleluya!, el que la encuentre es suya.",
@@ -1327,6 +1338,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Viaje",
     "meaning": "Expresión despectiva con que se significa que da poco cuidado el que una cosa se pierda o uno se vaya."
+  },
+  {
+    "text": "¡Buena hipoteca!",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n477/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Hipoteca",
+    "meaning": "Denota lo poco que hay que fiar de alguna persona o cosa, o también lo molestas y enojosas que son."
   },
   {
     "text": "¡Buena hora! — ¡Para cobrar veinte mil duros!",
@@ -2826,7 +2847,7 @@
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n489/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Apéndice: Agua",
-    "meaning": "Indica la extrañeza que causa alguna cosa que se trata de rechazarnos, con el pretexto de que ya existe lo que pedíamos. APÉNDICE Ser bien venido, como agua por mayo. Expresión que indica la alegría con que se acoge a una persona. Un agua de mayo y tres de abril, valen más que los bueyes y el carril; una de abril y dos de mayo, valen más que los bueyes y el carro. - V. Más vale un agua entre mayo y junio, que los bueyes y el carro y el yugo. Coger las aguas. Equivale a dejar colocado el tejado en una casa en construcción. AGUDO. — Agudo como un pensamiento. Aplícase a la persona que sobresale por su viveza e ingenio. AGÜELO. — Mi agüelo es mi pariente, de ciento y otros veinte. Dícese para dar a entender el lejano parentesco que une a alguno con otra persona. AGUJA.— Coser, o trabajar, con aguja de plata. No hacer nada más que valiéndose del dinero para todo. AIRE. — ¡Aire, bola! Exclamación usada cuando se oye decir algo que es falso, dando a entender que dejamos correr la bola o mentira, pero que no nos la hemos tragado. Aire de Pallas, agua detrás. Expresa que cuando sopla el aire desde Pallas, llueve después. Aire del puerto, a los tres días muerto. Dícese en Benasque, en el Alto Aragón, para indicar que ese aire es muy perjudicial para la salud. Aire del puerto antes de San Miguel, el labrador torna a mirar al cielo. Indica que cuando sopla el aire del punto de Benasque antes del 29 de septiembre, el labrador no está seguro de que el tiempo le sea favorable para el campo. Cuando el aire es favorable, aprovecharle. Aconseja no perder las ocasiones que se nos presentan para conseguir algún beneficio. Hasta el aire quiere correspondencia. Al poner nuestro afecto en una persona, deseamos que ésta nos pague con igual cariño. — Suele emplearse con las mujeres a quienes se requiebra para inducirlas a que correspondan al amor que se les ofrece."
+    "meaning": "Indica la extrañeza que causa alguna cosa que se trata de rechazarnos, con el pretexto de que ya existe lo que pedíamos."
   },
   {
     "text": "¡Por vida de los sanios que no son de Dios!",
@@ -2896,6 +2917,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Decir",
     "meaning": "Chanza que emplea el sujeto que se propone tener a otro en expectación, haciéndole creer que va a decir alguna sentencia en corroboración de lo que iba sustentando, y al fin sale con esa humorada."
+  },
+  {
+    "text": "¡Qué bien huele! — Mejor sabe, o ¡Bien huele eso! —Mejor sabrá.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n169/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Oler",
+    "meaning": "Manera algo incorrecta de eludir el dar de lo que se está comiendo, y es objeto de la alabanza por parte de quien pretende que se le invite."
   },
   {
     "text": "¡Qué buen manjar, sino por el escotar!",
@@ -2974,7 +3005,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n156/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación",
+    "section": "Obra",
     "meaning": "Aplícase a aquellas cosas que se alaban exageradamente no valiendo la pena el hacerlo."
   },
   {
@@ -2996,16 +3027,6 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Yauli",
     "meaning": "Modo de dar a entender que no sucederá aquello que se manda, desea o augura. — Proviene este dicho de que en Yauli (Perú) no había campanas cuando se inventó."
-  },
-  {
-    "text": "¡Qué tal?",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n381/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Tal",
-    "meaning": "Pregunta dirigida a la persona o personas con quienes se habla, después de contado algún caso gracioso, sorprendente o inesperado."
   },
   {
     "text": "¡Qué... ni qué alforjas!",
@@ -3036,26 +3057,6 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Miedo",
     "meaning": "Expresión con que se anima a uno a acometer una empresa, exhortándole a que deponga todo temor o reparo."
-  },
-  {
-    "text": "¡Quién me compra un lio?",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n513/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Apéndice: Lio",
-    "meaning": "Cuando una situación se halla sumamente embrollada, sin que se entienda nadie y sin hallar fácil solución, se suele emplear esta frase."
-  },
-  {
-    "text": "¡Quién querrá la salud mejor que el enfermo?",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n333/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Salud",
-    "meaning": "Da a entender que el interesado es quien suele ver más claro, por lo que le importa, que los que le aconsejan."
   },
   {
     "text": "¡Quiera Dios que orégano sea, y no se nos vuelva alcaravea!",
@@ -3264,7 +3265,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar",
+    "section": "Querer",
     "meaning": "Indica que se estaba deseando aquello mismo que a uno le proponen y que por cortedad, respeto o lo que fuere, no se atrevía a decir."
   },
   {
@@ -3474,7 +3475,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n238/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego",
+    "section": "Cielo",
     "meaning": "Expresión con que se rechaza o desprecia lo dicho o propuesto por otro. — Modo irónico de despedir al que nos está molestando con tonterías y sandeces."
   },
   {
@@ -4009,7 +4010,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n153/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ñanga",
+    "section": "Ñiquiñaca",
     "meaning": "Garbanzos con espinacas. Expresión de uso muy corriente en Andalucía, con la cual se significa el poco aprecio con que se mira una cosa. Ser de ñiquiñaca. Aplícase a la persona o cosa de poca estimación.— La Academia trae en igual sentido la voz ñiquiñaque."
   },
   {
@@ -4061,6 +4062,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Cuerpo",
     "meaning": "Dicho en favor de los que no son escrupulosos en la comida y bebidaí atendiendo más a la cantidad que a la calidad."
+  },
+  {
+    "text": "¿Qué tal?",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n381/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Tal",
+    "meaning": "Pregunta dirigida a la persona o personas con quienes se habla, después de contado algún caso gracioso, sorprendente o inesperado."
   },
   {
     "text": "¿Qué tienen que hacer, o ver, las bragas con el alcabala de las habas?",
@@ -4142,6 +4153,16 @@
     "meaning": "Reprensión dirigida a los que hablan cuando no deben hablar."
   },
   {
+    "text": "¿Quién me compra un lio?",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n513/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Apéndice: Lio",
+    "meaning": "Cuando una situación se halla sumamente embrollada, sin que se entienda nadie y sin hallar fácil solución, se suele emplear esta frase."
+  },
+  {
     "text": "¿Quién me estará mentando?",
     "category": "refran",
     "language": "es",
@@ -4169,6 +4190,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Apéndice: Ermita",
     "meaning": "Dícese por los borrachos, que no pueden cruzar por delante de una taberna sin entrar a echar un trago."
+  },
+  {
+    "text": "¿Quién querrá la salud mejor que el enfermo?",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n333/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Salud",
+    "meaning": "Da a entender que el interesado es quien suele ver más claro, por lo que le importa, que los que le aconsejan."
   },
   {
     "text": "¿Quien te trasquiló, que las orejas te dejó?",
@@ -5026,7 +5057,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar"
+    "section": "Querer"
   },
   {
     "text": "( Come ñame usté?",
@@ -5076,42 +5107,6 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Mal",
     "meaning": "Por regla general los males nunca vienen solos."
-  },
-  {
-    "text": "(1) Carta de Paracuellos, Madrid, Ibarra, 1789.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n317/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Romería"
-  },
-  {
-    "text": "(1) Escrito esto hace más de cincuenta años,.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n240/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Perro"
-  },
-  {
-    "text": "(1) Esta es la única vez que recuerdo haber.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n42/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Marido"
-  },
-  {
-    "text": "(1) Esto es, año de 1247. senta algún reparo u objeción a aquello de que se está tratando, valiéndose al efecto de la partícula adversativa pero.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n235/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Pero"
   },
   {
     "text": "(Bretón de los Herreros: Don Frutos en.",
@@ -5322,6 +5317,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Mangarriega",
     "meaning": "Clamor o sonsonete en que prorrumpen los chicos en Madrid cuando los mangueros están regando las calles, para dar a entender que, colocados a cierta distancia, les alcanza el agua que despiden las mangas de riego."
+  },
+  {
+    "text": "/ Asi se escribe la Historia!",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n477/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Historia",
+    "meaning": "Contra las muchas falsedades que desgraciadamente se propalan, ya por escrito, ya de palabra, en detrimento de la verdad. — Es traducción del verso siguiente de Voltaire, que figura en el acto I, escena VII, de su desdichada comedia intitulada Charlot: *Et voilá justement cotnme on e'crit F Histoire. Antes de haberlo ingerido en dicha pieza dramática ya lo usaba su autor, aunque en prosa, pues escribiendo (el año anterior al en que hizo dicha composición) en 24 de septiembre de 1766 a Mme. Du Deffand, le dice, entre otras cosas: Et voilá comme on écritl'Histoire; puis fiez-vous á messieurs les savants.» Esto es: «Así se escribe la Historia, y vaya usted luego a hacer caso de lo que dicen los señores sabios."
   },
   {
     "text": "/ Como aquí todo es mentira!",
@@ -6505,7 +6510,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n156/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación",
+    "section": "Obra",
     "meaning": "Manifiesta la conveniencia de demostrar siempre agradecimiento a los favores recibidos, cada uno a la medida de sus fuerzas."
   },
   {
@@ -7621,7 +7626,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n500/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Hueste",
+    "section": "Huete",
     "meaning": "Dicho muy común entre los de Cuenca para indicar lo poco en que estiman cuanto se relaciona con la citada población."
   },
   {
@@ -7631,7 +7636,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n500/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Hueste",
+    "section": "Huete",
     "meaning": "Indica la- mala idea que tienen de esta localidad en los pueblos próximos a ella."
   },
   {
@@ -12197,6 +12202,16 @@
     "meaning": "Porque así solían terminar antiguamente los saínetes y demás piececillas teatrales de ese género."
   },
   {
+    "text": "Acabar la historia en palos, como villano entremés.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n477/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Historia",
+    "meaning": "Dícese de lo que termina de mala manera."
+  },
+  {
     "text": "Acabar, o salir, a capazos.",
     "category": "refran",
     "language": "es",
@@ -12244,6 +12259,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Prisa",
     "meaning": "Manera de disculpar el que no haya lo que se pide."
+  },
+  {
+    "text": "Acabóse la obra. Da a entender la terminación de una cosa, no sólo material sino moral.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n155/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Obra",
+    "meaning": "El que tu obra corrige, te ilustra y no te aflige; mas si a tu persona zurra, te aflige y se deslustra. Consejo dado a los críticos, a quienes enseña quejuzguen las obras, pero que no desciendan al terreno personal, por ser impropio de personas de buena educación: una cosa es la creación artística o literaria y otra la vida privada del que la produce. Es obra de misericordia perdonar las injurias. Empléase para aplacar al que está muy enojado contra el que le ha ofendido."
   },
   {
     "text": "Acabóse... la misa de doce.",
@@ -13990,6 +14015,16 @@
     "meaning": "Nótase irónicamente al que es rudo y de poco entendimiento."
   },
   {
+    "text": "Agudo como un pensamiento.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n489/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Apéndice: Agudo",
+    "meaning": "Aplícase a la persona que sobresale por su viveza e ingenio."
+  },
+  {
     "text": "Aguja delgada, presto es quebrada.",
     "category": "refran",
     "language": "es",
@@ -14222,7 +14257,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n564/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Llamar",
+    "section": "Ll Ave",
     "meaning": "Da a entender que uno deja el manejo de un negocio sin dar razón de su estado."
   },
   {
@@ -14473,6 +14508,16 @@
     "meaning": "Indica que, según dicen los de Aínsa, cuando sopla el aire de Monzón llueve en el terreno del primitivo reino aragonés."
   },
   {
+    "text": "Aire de Pallas, agua detrás.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n489/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Apéndice: Aire",
+    "meaning": "Expresa que cuando sopla el aire desde Pallas, llueve después."
+  },
+  {
     "text": "Aire de Pina, llena la badina.",
     "category": "refran",
     "language": "es",
@@ -14501,6 +14546,26 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Aire",
     "meaning": "Indica que cuando los aires vienen a la capital, de los montes toledanos, anuncian lluvia."
+  },
+  {
+    "text": "Aire del puerto antes de San Miguel, el labrador torna a mirar al cielo.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n489/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Apéndice: Aire",
+    "meaning": "Indica que cuando sopla el aire del punto de Benasque antes del 29 de septiembre, el labrador no está seguro de que el tiempo le sea favorable para el campo."
+  },
+  {
+    "text": "Aire del puerto, a los tres días muerto.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n489/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Apéndice: Aire",
+    "meaning": "Dícese en Benasque, en el Alto Aragón, para indicar que ese aire es muy perjudicial para la salud."
   },
   {
     "text": "Aire morellano, ni paja ni grano.",
@@ -15244,13 +15309,13 @@
     "meaning": "Indica que los resultados que se han vaticinado se tocarán a su debido tiempo, es decir, a la conclusión del asunto de que se trate."
   },
   {
-    "text": "Al Cielo rogando y con el mazo.",
+    "text": "Al Cielo rogando y con el mazo dando.",
     "category": "refran",
     "language": "es",
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n237/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego"
+    "section": "Cielo"
   },
   {
     "text": "Al clérigo hecho de fraile no le fies tu comadre.",
@@ -15898,7 +15963,7 @@
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n236/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Cesto",
-    "meaning": "Denota que lo más humilde de una cosa es su conclusión o remate, porque CIABOGA entonces es cuando se ve el buen o mal empleo."
+    "meaning": "Denota que lo más humilde de una cosa es su conclusión o remate, porque entonces es cuando se ve el buen o mal empleo."
   },
   {
     "text": "Al libro y a la mujer, hasta el culo se le ha de ver.",
@@ -16851,7 +16916,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n156/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación",
+    "section": "Obra",
     "meaning": "Es modestia el no dar importancia a lo creado por uno: si tiene mérito, los demás se encargarán de alabarlo."
   },
   {
@@ -17228,7 +17293,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n431/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Vaca"
+    "section": "Vado"
   },
   {
     "text": "Al viejo que buen ejemplo ha de dar, y se le ve retozar, como a un niño se debe azotar.",
@@ -17307,7 +17372,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n563/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Llamar"
+    "section": "Llana"
   },
   {
     "text": "Ala lumbre y al fraile, no hurgarle; porque la lumbre se apaga y el fraile se arde.",
@@ -21010,13 +21075,14 @@
     "meaning": "Zahiere al que manda a un mismo tiempo cosas contrarias."
   },
   {
-    "text": "Ándese la gaita por el lugar. Modo de expresar la indiferencia.",
+    "text": "Ándese la gaita por el lugar.",
     "category": "refran",
     "language": "es",
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n421/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Gachas"
+    "section": "Gaita",
+    "meaning": "Modo de expresar la indiferencia."
   },
   {
     "text": "Andew caliente y ríase la gente.",
@@ -21035,7 +21101,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n563/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Llamar"
+    "section": "Llanto"
   },
   {
     "text": "Angelitos de Dios, testigos del diablo.",
@@ -21134,7 +21200,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n491/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Apéndice: Amistad"
+    "section": "Apéndice: Amor"
   },
   {
     "text": "Antes barba blanca para tu hija, que muchacho de crencha partida.",
@@ -21983,6 +22049,16 @@
     "meaning": "Perseguir a una persona o cosa con insistencia y porfía."
   },
   {
+    "text": "Apunte usted un olivar, que ni se ha sembrado ni se sembrará.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n169/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Olivar",
+    "meaning": "Aplícase al oír ciertas promesas que tenemos por seguro que no se han de cumplir."
+  },
+  {
     "text": "Apunte usted, señor escribano, con la pítima en la mano.",
     "category": "refran",
     "language": "es",
@@ -22207,7 +22283,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n563/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Llamar"
+    "section": "Llano"
   },
   {
     "text": "Aquel va más sano, que anda por lo llano.",
@@ -22485,6 +22561,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Pecar",
     "meaning": "Denota familiarmente que una persona ejecuta alguna cosa con todo desahogo y libertad."
+  },
+  {
+    "text": "Ar tan senej antes (dos personas, o cosas, entre sí), que solamente pueden distinguirse por el olor, como las vinajeras.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n169/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Olor",
+    "meaning": "Dicho que el poeta Góngora aplicó a los hermanos José y Bernardo Aldrete, por ser éstos muy semejantes en todo. (Gómez Bravo, II, 563.)."
   },
   {
     "text": "Ara bien y hondo, y cocerás pan en ahondo.",
@@ -22941,7 +23027,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n481/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Zascandil",
+    "section": "Zipizape",
     "meaning": "Se dice de la riña ruidosa y con golpes, tomada de las de los gatos, que concluyen espantándolos con tales o semejantes palabras. Con zipi, parece que se indica la llamada de éstos que son de casa, para que se aparten de la contienda; y zape, para ahuyentar a los extraños."
   },
   {
@@ -23081,7 +23167,7 @@
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n240/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Perro",
-    "meaning": "No tener, ya sea por falta de voluntad, ya de medios, la esplendidez o el desahogo que se le supone. — Se atribuye el origen de dicha frase al siguiente sucedido: Sabido es la fama e importancia que."
+    "meaning": "No tener, ya sea por falta de voluntad, ya de medios, la esplendidez o el desahogo que se le supone. — Se atribuye el origen de dicha frase al siguiente sucedido: Sabido es la fama e importancia que desde tiempo inmemorial tiene la fabricación de embutidos del pueblo de Candelario (Salamanca). Existió en dicho pueblo a principios del siglo pasado una familia, cuyo jefe, llamado D. Constantino Rico, persona inteligente y de actividad, consiguió gran renombre y posición excepcional. En aquel tiempo era muy frecuente en dicho pueblo y sus alrededores se citase a dicho señor cuando se quería significar algún lujo. Tenía en la planta baja de su casa un gran salón donde trabajaban muchas obreras dedicadas a la operación de embutir, y como quiera que un día que estaban embutiendo longanizas un pequeño perro de la casa estaba jugando con las operarías, una de éstas, que era una joven de buen humor, cogió una tripa larga ya rellena y se la pasó por el cuello al perro, sujetándolo así a la pata de un tajo, asiento especial de corcho, que se usa en aquel país. En aquel momento entró el hijo de una de las operarías a dar un recado a su madre, y como viera al perro, atado con semejante cuerda, al salir a la calle contó a sus amigos los cordeles que usaban en casa del tío Constantino para atar a los perros, y con este motivo dio origen la frase, que se generalizó unida a la fama de rico que ya tenía el dueño de la casa."
   },
   {
     "text": "Aro hay mejor asilo que el que promete la casa del mismo enemigo.",
@@ -24828,6 +24914,16 @@
     "meaning": "Sursum corda (¡arriba los corazones!) es una excitación que hace en la misa el sacerdote a los fieles antes de recitar el prefacio, para que alcen sus corazones al Cielo y se preparen a contemplar debidamente la parte más augusta de aquel santo sacrificio, que es el canon. Sursum corda resulta, pues, un nombre substituido a Cielo, o a Dios, con lo que se evita la malsonancia en la dicción."
   },
   {
+    "text": "Aunque se suba al cielo.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n237/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Cielo",
+    "meaning": "Frase con que uno asegura que se vengará de otro, aunque éste tome los medios más exquisitos de ocultarse o ponerse a salvo."
+  },
+  {
     "text": "Aunque sea en la cabeza de un tinoso.",
     "category": "refran",
     "language": "es",
@@ -25297,7 +25393,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n107/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Bacalao"
+    "section": "Bachiller"
   },
   {
     "text": "Badajo de campana, si florece, no grana.",
@@ -25466,6 +25562,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Novia",
     "meaning": "Manifiesta que la que pretende casarse, debe irse acostumbrando a la obediencia, o sea a la pérdida de su voluntad."
+  },
+  {
+    "text": "Bajado del cielo.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n237/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Cielo",
+    "meaning": "Frase ponderativa de alguna cosa, como prodigiosa, excelente, peregrina y única en su clase."
   },
   {
     "text": "Bajar de ley.",
@@ -27192,7 +27298,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n143/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Bodegón"
+    "section": "Bofe"
   },
   {
     "text": "Bofetón en cara ajena.",
@@ -28542,7 +28648,7 @@
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n472/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Hijo",
-    "meaning": "Modo de dar a entender que el varón es la Providencia sensibilizada de cada familia. — Hoy, que la idiosincrasia de la mujer española ha variado notablemente por causa de su educación y tendencias varoniles, hombrunas o amachadas, por lo independientes, copia del natural extranjero, no resulta tan exacto el refrán como en los tiempos de antaño. Tan cierto es que antiguamente se reputaba por de mejor agüero el nacimiento de un varón que el de una hembra, que para comprobarlo basta recordar el refrán que dice: Mala noche, y parir hija. 29 HIJO."
+    "meaning": "Modo de dar a entender que el varón es la Providencia sensibilizada de cada familia. — Hoy, que la idiosincrasia de la mujer española ha variado notablemente por causa de su educación y tendencias varoniles, hombrunas o amachadas, por lo independientes, copia del natural extranjero, no resulta tan exacto el refrán como en los tiempos de antaño. Tan cierto es que antiguamente se reputaba por de mejor agüero el nacimiento de un varón que el de una hembra, que para comprobarlo basta recordar el refrán que dice: Mala noche, y parir hija. 29."
   },
   {
     "text": "Cada libro que un autor regala es un hurto que se hace a sí mismo.",
@@ -32281,7 +32387,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n156/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación",
+    "section": "Obra",
     "meaning": "Es achaque común a la naturaleza humana ver las faltas en los demás, pero no las propias."
   },
   {
@@ -32452,6 +32558,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Apéndice: Chancho",
     "meaning": "Aplícase a la persona que, habiendo cometido una villanía, quiere, para disculparse, culpar de ella a otros. — Es refrán chileno."
+  },
+  {
+    "text": "Chancho limpio nunca engorda. El que procede recta y honradamente en la administración de caudales, no se enriquece.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n303/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Chancho",
+    "meaning": "Quedar uno como un chancho. Comportarse de una manera baja y ruin. Hacer callar a un chancho a azotes. Poner medios inoportunos para conseguir un fin, como ocurre con el cerdo, que mientras más le pegan, másgrita."
   },
   {
     "text": "Chancho, chancho, que no da manteca.",
@@ -32692,6 +32808,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Cibera",
     "meaning": "Indica que cuando están las cosas preparadas, el que llega primero es el que se aprovecha de ellas."
+  },
+  {
+    "text": "Cielo aborregado, o empedrado, suelo mojado, o Cielo barrido, suelo llovido, o El cielo aborregado, antes de tres días bañado.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n237/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Cielo",
+    "meaning": "Cuando la atmósfera se cubre de celajes, a modo de copos o vedijas de algodón en rama, señal cierta de próxima lluvia."
   },
   {
     "text": "Cien años de guerra, y no un día de batalla.",
@@ -33304,7 +33430,7 @@
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n279/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Puerta",
-    "meaning": "Marcharse o irse de una parte. — También se usa el verbo tomar. — 275."
+    "meaning": "Marcharse o irse de una parte. — También se usa el verbo tomar."
   },
   {
     "text": "Coger la verbena.",
@@ -33315,6 +33441,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Apéndice: Verbena",
     "meaning": "En otro tiempo equivalía a madrugar para ir de paseo."
+  },
+  {
+    "text": "Coger las aguas.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n489/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Apéndice: Agua",
+    "meaning": "Equivale a dejar colocado el tejado en una casa en construcción."
   },
   {
     "text": "Coger las calles.",
@@ -35343,7 +35479,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n238/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego",
+    "section": "Cielo",
     "meaning": "Locución con que se denota la oportunidad en llegar una persona, u ocurrir alguna cosa, cuando más falta hacía."
   },
   {
@@ -35934,7 +36070,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar",
+    "section": "Querer",
     "meaning": "Se suele emplear esta frase jocosa cuando se maltrata a una persona, dándole a entender irónicamente que el daño que se le hace está en consonancia directa del cariño que se le profesa."
   },
   {
@@ -38208,7 +38344,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n263/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Consuelo",
+    "section": "Constipado",
     "meaning": "Refrán navarro que indica que si la primera enfermedad no se cura bien, degenera en la segunda citada."
   },
   {
@@ -39601,6 +39737,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Albarda",
     "meaning": "Refrán que se aplica irónicamente a los que, por no examinar bien las cosas, confunden materias muy diversas entre sí, teniéndolas por unas mismas sólo porque se parecen en alguna circunstancia accidental."
+  },
+  {
+    "text": "Coser, o trabajar, con aguja de plata.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n489/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Apéndice: Aguja",
+    "meaning": "No hacer nada más que valiéndose del dinero para todo."
   },
   {
     "text": "Coserse con la tierra.",
