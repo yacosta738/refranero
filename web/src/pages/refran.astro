@@ -1,13 +1,12 @@
 ---
-import seed from "../../../data/seed.json";
-import wiktionary from "../../../data/wiktionary.json";
-import { chooseRandom, combineCatalogs, sourceLabel } from "../lib/catalog.js";
+import { COLLECTION_PAGE_SIZE, chooseRandom, sourceLabel } from "../lib/catalog.js";
+import { sayings } from "../lib/catalog-data.js";
 import "@fontsource-variable/reddit-sans";
 import "../styles/site.css";
 import "../styles/refran.css";
 
-const sayings = combineCatalogs(seed, wiktionary);
 const initialSaying = chooseRandom(sayings, null);
+const fallbackSayings = sayings.slice(0, COLLECTION_PAGE_SIZE);
 
 if (initialSaying === null) {
   throw new Error("No hay refranes españoles con fuente HTTPS en los catálogos estáticos");
@@ -56,7 +55,8 @@ const socialPreview = Astro.site
       class="quote-main"
       tabindex="-1"
       data-refranero
-      data-catalog={JSON.stringify(sayings)}
+      data-catalog-manifest-url={`${import.meta.env.BASE_URL}catalog/manifest.json`}
+      data-fallback-catalog={JSON.stringify(fallbackSayings)}
     >
       <div class="quote-stage">
         <div class="quote-feature">
@@ -85,7 +85,7 @@ const socialPreview = Astro.site
     </main>
 
     <script>
-      import { bindRandomSayingButton, parseCatalog, sourceLabel } from "../lib/catalog.js";
+      import { chunkIndexFor, chooseRandomWithFallback, parseCatalog, pickWeightedIndex, sourceLabel } from "../lib/catalog.js";
 
       const root = document.querySelector<HTMLElement>("[data-refranero]");
       const quote = root?.querySelector<HTMLHeadingElement>("[data-quote]");
@@ -94,27 +94,106 @@ const socialPreview = Astro.site
       const button = root?.querySelector<HTMLButtonElement>("[data-next]");
 
       if (root && quote && blockquote && source && button) {
-        let serialized: unknown;
+        type Saying = ReturnType<typeof parseCatalog>[number];
+        type Manifest = {
+          total: number;
+          chunkSize: number;
+          chunks: number;
+          segments: { source: string; start: number; count: number }[];
+        };
 
-        try {
-          serialized = JSON.parse(root.dataset.catalog ?? "null");
-        } catch {
-          serialized = null;
-        }
+        const fallbackCatalog = (() => {
+          try {
+            return parseCatalog(JSON.parse(root.dataset.fallbackCatalog ?? "null"));
+          } catch {
+            return [];
+          }
+        })();
+        let catalogFailed = false;
+        const renderSaying = (saying: Saying) => {
+          quote.textContent = saying.text;
+          blockquote.setAttribute("cite", saying.source_url);
+          source.href = saying.source_url;
+          source.textContent = `Consultar ${sourceLabel(saying.source)}`;
+        };
+        const showFallbackSaying = () => {
+          catalogFailed = true;
+          const fallback = chooseRandomWithFallback([], fallbackCatalog, quote.textContent);
+          if (fallback) {
+            button.hidden = false;
+            renderSaying(fallback);
+          }
+        };
 
-        const catalog = parseCatalog(serialized);
+        const manifestUrl = root.dataset.catalogManifestUrl;
+        const manifestPromise: Promise<Manifest | null> = manifestUrl
+          ? fetch(manifestUrl)
+              .then((response) => (response.ok ? response.json() : null))
+              .catch(() => null)
+          : Promise.resolve(null);
+        const chunkCache = new Map<number, Promise<Saying[]>>();
 
-        bindRandomSayingButton(
-          button,
-          catalog,
-          () => quote.textContent,
-          (saying) => {
-            quote.textContent = saying.text;
-            blockquote.setAttribute("cite", saying.source_url);
-            source.href = saying.source_url;
-            source.textContent = `Consultar ${sourceLabel(saying.source)}`;
-          },
-        );
+        const loadChunk = (index: number): Promise<Saying[]> => {
+          let pending = chunkCache.get(index);
+          if (!pending) {
+            const url = manifestUrl?.replace(/manifest\.json$/, `chunk-${index}.json`);
+            pending = url
+              ? fetch(url)
+                  .then((response) => {
+                    if (!response.ok) throw new Error(`chunk ${index}: HTTP ${response.status}`);
+                    return response.json();
+                  })
+                  .then((serialized) => parseCatalog(serialized))
+              : Promise.reject(new Error("sin manifiesto de catálogo"));
+            pending.catch(() => {
+              if (chunkCache.get(index) === pending) chunkCache.delete(index);
+            });
+            chunkCache.set(index, pending);
+          }
+          return pending;
+        };
+
+        const updateSaying = async () => {
+          const manifest = await manifestPromise;
+          if (
+            catalogFailed ||
+            !manifest ||
+            manifest.total <= 0 ||
+            !Number.isInteger(manifest.chunkSize) ||
+            manifest.chunkSize <= 0 ||
+            !Array.isArray(manifest.segments) ||
+            manifest.segments.length === 0
+          ) {
+            showFallbackSaying();
+            return;
+          }
+          button.hidden = false;
+
+          for (let attempt = 0; attempt < 4; attempt += 1) {
+            const position = pickWeightedIndex(manifest.segments);
+            if (position < 0) {
+              showFallbackSaying();
+              return;
+            }
+            const chunkIndex = chunkIndexFor(position, manifest.chunkSize);
+            const chunk = await loadChunk(chunkIndex).catch(() => null);
+            const saying = chunk?.[position - chunkIndex * manifest.chunkSize];
+            if (!saying) {
+              showFallbackSaying();
+              return;
+            }
+            if (saying && saying.text !== quote.textContent) {
+              renderSaying(saying);
+              return;
+            }
+            if (saying && attempt === 3) {
+              renderSaying(saying);
+            }
+          }
+        };
+
+        button.addEventListener("click", () => void updateSaying());
+        void updateSaying();
       }
     </script>
   </body>

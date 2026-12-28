@@ -10,7 +10,7 @@ import wikiquote from "../../../data/wikiquote.json";
 import wiktionary from "../../../data/wiktionary.json";
 import { combineCatalogs } from "./catalog.js";
 
-/** Catálogo completo servido como JSON aparte (ver pages/catalog.json.ts). */
+/** Catálogo completo publicado por fragmentos (ver pages/catalog/). */
 const sbarbi = [...sbarbi1, ...sbarbi2, ...sbarbi3, ...sbarbi4, ...sbarbi5];
 
 export const sayings = combineCatalogs(seed, wiktionary, cervantesvirtual, wikiquote, wikcionario, sbarbi);

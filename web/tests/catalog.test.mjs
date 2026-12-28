@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { CATALOG_CHUNK_SIZE, COLLECTION_PAGE_SIZE, catalogSegments, chooseRandom, chunkIndexFor, combineCatalogs, filterSayingIndices, filterSayings, filterSpanishRefranes, formatCount, normalizeSearchText, paginateSayings, parseCatalog, pickWeightedIndex, planCatalogChunks, randomWeight, sayingSearchText, sourceLabel } from "../src/lib/catalog.js";
+import { CATALOG_CHUNK_SIZE, COLLECTION_PAGE_SIZE, catalogSegments, chooseRandom, chooseRandomWithFallback, chunkIndexFor, combineCatalogs, filterSayingIndices, filterSayings, filterSpanishRefranes, formatCount, normalizeSearchText, paginateSayings, parseCatalog, pickWeightedIndex, planCatalogChunks, randomWeight, sayingSearchText, sourceLabel } from "../src/lib/catalog.js";
 import cervantesvirtual from "../../data/cervantesvirtual.json" with { type: "json" };
 import sbarbi1 from "../../data/sbarbi-1.json" with { type: "json" };
 import sbarbi2 from "../../data/sbarbi-2.json" with { type: "json" };
@@ -134,6 +134,12 @@ test("el sorteo devuelve null cuando el catálogo está vacío", () => {
 test("el sorteo conserva la única entrada disponible", () => {
   assert.equal(chooseRandom([spanish], spanish.text, () => 0), spanish);
 });
+
+test("el sorteo usa el catálogo local cuando falla la fuente principal", () => {
+  assert.equal(chooseRandomWithFallback([], [spanish, paremia], spanish.text, () => 0), paremia);
+  assert.equal(chooseRandomWithFallback([], [], null, () => 0), null);
+});
+
 test("la búsqueda normaliza acentos y mayúsculas", () => {
   assert.equal(normalizeSearchText("  Corazón   CONTENTÓ "), "corazon contento");
   assert.equal(

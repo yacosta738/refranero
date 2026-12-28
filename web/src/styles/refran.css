@@ -66,9 +66,14 @@ body.bg-paper {
   padding-block-start: var(--site-header-height, 4.5rem);
 }
 
+.quote-hero {
+  min-block-size: 100svh;
+  padding-block-start: var(--site-header-current-height, var(--site-header-height, 4.5rem));
+}
+
 .quote-stage {
   display: grid;
-  min-block-size: calc(100svh - var(--site-header-height, 4.5rem));
+  min-block-size: calc(100svh - var(--site-header-current-height, var(--site-header-height, 4.5rem)));
   place-items: center;
   padding: clamp(2.5rem, 7vh, 5rem) 1.5rem clamp(3rem, 8vh, 6rem);
 }
@@ -98,6 +103,18 @@ body.bg-paper {
 .quote-block {
   inline-size: 100%;
   margin-block: clamp(2rem, 5vh, 3.75rem) 1.25rem;
+}
+
+.quote-detail {
+  max-inline-size: 52ch;
+  margin: 1rem auto 0;
+  color: var(--p-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.quote-detail--collection {
+  font-size: 0.8125rem;
 }
 
 .quote-text {
@@ -132,6 +149,26 @@ body.bg-paper {
   flex: none;
 }
 
+.quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block-start: clamp(1.75rem, 4vh, 2.75rem);
+}
+
+.quote-actions .quote-next {
+  margin-block-start: 0;
+}
+
+.quote-explore {
+  min-block-size: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.5rem;
+}
+
 @media (width <= 40rem) {
   .quote-header .site-header__inner {
     gap: 0.75rem;
@@ -152,5 +189,14 @@ body.bg-paper {
 
   .quote-next {
     inline-size: min(100%, 22rem);
+  }
+
+  .quote-actions {
+    inline-size: min(100%, 22rem);
+    display: grid;
+  }
+
+  .quote-actions .quote-explore {
+    inline-size: 100%;
   }
 }

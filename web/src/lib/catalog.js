@@ -98,6 +98,17 @@ export function chooseRandom(entries, currentText, random = Math.random) {
 }
 
 /**
+ * @param {readonly Saying[]} entries
+ * @param {readonly Saying[]} fallbackEntries
+ * @param {string | null} currentText
+ * @param {() => number} [random=Math.random]
+ * @returns {Saying | null}
+ */
+export function chooseRandomWithFallback(entries, fallbackEntries, currentText, random = Math.random) {
+  return chooseRandom(entries, currentText, random) ?? chooseRandom(fallbackEntries, currentText, random);
+}
+
+/**
  * Segmentos contiguos por fuente del catálogo combinado, en orden. El
  * manifiesto de trozos los publica para poder sortear sin descargar todo
  * el catálogo: se elige segmento ponderado y luego posición dentro de él.
@@ -144,23 +155,41 @@ export function pickWeightedIndex(segments, random = Math.random) {
 }
 
 /**
- * @param {{ hidden: boolean | string, addEventListener: (type: "click", listener: (event: Event) => void) => void }} button
+ * @typedef {{ hidden: boolean | string, addEventListener: (type: "click", listener: (event: Event) => void) => void }} RandomSayingButton
+ * @param {readonly RandomSayingButton[]} buttons
+ * @param {readonly Saying[]} entries
+ * @param {() => string | null} getCurrentText
+ * @param {(saying: Saying) => void} onChange
+ * @param {() => number} [random=Math.random]
+ */
+export function bindRandomSayingButtons(buttons, entries, getCurrentText, onChange, random = Math.random) {
+  if (entries.length === 0) {
+    for (const button of buttons) button.hidden = true;
+    return;
+  }
+
+  const updateSaying = () => {
+    const next = chooseRandom(entries, getCurrentText(), random);
+    if (next !== null) onChange(next);
+  };
+
+  for (const button of buttons) {
+    button.hidden = false;
+    button.addEventListener("click", updateSaying);
+  }
+
+  updateSaying();
+}
+
+/**
+ * @param {RandomSayingButton} button
  * @param {readonly Saying[]} entries
  * @param {() => string | null} getCurrentText
  * @param {(saying: Saying) => void} onChange
  * @param {() => number} [random=Math.random]
  */
 export function bindRandomSayingButton(button, entries, getCurrentText, onChange, random = Math.random) {
-  if (entries.length === 0) {
-    button.hidden = true;
-    return;
-  }
-
-  button.hidden = false;
-  button.addEventListener("click", () => {
-    const next = chooseRandom(entries, getCurrentText(), random);
-    if (next !== null) onChange(next);
-  });
+  bindRandomSayingButtons([button], entries, getCurrentText, onChange, random);
 }
 /** @param {string} value @returns {string} */
 export function normalizeSearchText(value) {
