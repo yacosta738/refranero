@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { COLLECTION_PAGE_SIZE, chooseRandom, combineCatalogs, filterSayings, filterSpanishRefranes, formatCount, normalizeSearchText, paginateSayings, parseCatalog, sayingSearchText, sourceLabel } from "../src/lib/catalog.js";
 import cervantesvirtual from "../../data/cervantesvirtual.json" with { type: "json" };
-import sbarbi from "../../data/sbarbi.json" with { type: "json" };
+import sbarbi1 from "../../data/sbarbi-1.json" with { type: "json" };
+import sbarbi2 from "../../data/sbarbi-2.json" with { type: "json" };
+import sbarbi3 from "../../data/sbarbi-3.json" with { type: "json" };
+import sbarbi4 from "../../data/sbarbi-4.json" with { type: "json" };
+import sbarbi5 from "../../data/sbarbi-5.json" with { type: "json" };
+
+const sbarbi = [...sbarbi1, ...sbarbi2, ...sbarbi3, ...sbarbi4, ...sbarbi5];
 import seed from "../../data/seed.json" with { type: "json" };
 import wikcionario from "../../data/wikcionario.json" with { type: "json" };
 import wikiquote from "../../data/wikiquote.json" with { type: "json" };

@@ -16,7 +16,13 @@ import { normalizeSayingText } from "./import-wikiquote.mjs";
 // su licencia aparente (CC BY-NC) y su base de datos estructurada no son
 // compatibles con la reutilización en bloque.
 const USER_AGENT = "Refranero catalog import (https://github.com/yacosta738/refranero)";
-const OUTPUT = fileURLToPath(new URL("../data/sbarbi.json", import.meta.url));
+// El catálogo se trocea en cinco archivos (data/sbarbi-1.json …
+// sbarbi-5.json) para que ningún archivo supere los límites de subida
+// de la herramienta de publicación; el contenido es el mismo conjunto
+// ordenado, partido en trozos consecutivos.
+export const OUTPUT_PARTS = 5;
+const outputPath = (part) =>
+  fileURLToPath(new URL(`../data/sbarbi-${part}.json`, import.meta.url));
 const EXISTING_CATALOGS = [
   "seed.json",
   "wiktionary.json",
@@ -483,7 +489,11 @@ async function main() {
       `Sbarbi extraction below sanity threshold: ${stats.raw} raw, ${entries.length} net entries`,
     );
   }
-  await writeFile(OUTPUT, `${JSON.stringify(entries, null, 2)}\n`, "utf8");
+  const chunkSize = Math.ceil(entries.length / OUTPUT_PARTS);
+  for (let part = 1; part <= OUTPUT_PARTS; part += 1) {
+    const chunk = entries.slice((part - 1) * chunkSize, part * chunkSize);
+    await writeFile(outputPath(part), `${JSON.stringify(chunk, null, 2)}\n`, "utf8");
+  }
   console.log(
     `Imported ${entries.length} Sbarbi entries (${stats.withGloss} with gloss) from ${stats.raw} raw; ` +
       `${stats.duplicatesExisting} duplicates against the catalog, ${stats.duplicatesInternal} internal, ` +
