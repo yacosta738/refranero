@@ -2,6 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { COLLECTION_PAGE_SIZE, chooseRandom, combineCatalogs, filterSayings, filterSpanishRefranes, formatCount, normalizeSearchText, paginateSayings, parseCatalog, sayingSearchText, sourceLabel } from "../src/lib/catalog.js";
 import cervantesvirtual from "../../data/cervantesvirtual.json" with { type: "json" };
+import sbarbi1 from "../../data/sbarbi-1.json" with { type: "json" };
+import sbarbi2 from "../../data/sbarbi-2.json" with { type: "json" };
+import sbarbi3 from "../../data/sbarbi-3.json" with { type: "json" };
+import sbarbi4 from "../../data/sbarbi-4.json" with { type: "json" };
+import sbarbi5 from "../../data/sbarbi-5.json" with { type: "json" };
+
+const sbarbi = [...sbarbi1, ...sbarbi2, ...sbarbi3, ...sbarbi4, ...sbarbi5];
 import seed from "../../data/seed.json" with { type: "json" };
 import wikcionario from "../../data/wikcionario.json" with { type: "json" };
 import wikiquote from "../../data/wikiquote.json" with { type: "json" };
@@ -40,16 +47,16 @@ test("la web incluye todas las entradas españolas de categoría refran de la se
   assert.deepEqual(filterSpanishRefranes(parseCatalog(seed)), expected);
 });
 
-test("la colección web combina la semilla, Wiktionary, Cervantes Virtual, Wikiquote y Wikcionario", () => {
+test("la colección web combina la semilla, Wiktionary, Cervantes Virtual, Wikiquote, Wikcionario y Sbarbi", () => {
   const expectedSeed = seed.filter((entry) => entry.language === "es" && entry.category === "refran");
-  const catalog = combineCatalogs(seed, wiktionary, cervantesvirtual, wikiquote, wikcionario);
+  const catalog = combineCatalogs(seed, wiktionary, cervantesvirtual, wikiquote, wikcionario, sbarbi);
 
   assert.equal(
     catalog.length,
-    expectedSeed.length + wiktionary.length + cervantesvirtual.length + wikiquote.length + wikcionario.length,
+    expectedSeed.length + wiktionary.length + cervantesvirtual.length + wikiquote.length + wikcionario.length + sbarbi.length,
   );
-  assert.equal(catalog.length, 7829);
-  assert.deepEqual(catalog.slice(-wikcionario.length), wikcionario);
+  assert.equal(catalog.length, 28076);
+  assert.deepEqual(catalog.slice(-sbarbi.length), sbarbi);
 });
 
 test("los catálogos de Wikiquote y Wikcionario conservan entradas únicas y sus fuentes", () => {
@@ -61,6 +68,19 @@ test("los catálogos de Wikiquote y Wikcionario conservan entradas únicas y sus
   assert.equal(new Set(wikcionario.map((entry) => entry.text)).size, wikcionario.length);
   assert.ok(wikcionario.every((entry) => entry.source === "wikcionario"));
   assert.ok(wikcionario.every((entry) => entry.source_url.startsWith("https://es.wiktionary.org/wiki/")));
+});
+
+test("el catálogo de Sbarbi conserva sus entradas únicas, glosas y enlaces al escaneo", () => {
+  assert.equal(sbarbi.length, 20247);
+  assert.equal(new Set(sbarbi.map((entry) => entry.text)).size, sbarbi.length);
+  assert.ok(sbarbi.every((entry) => entry.source === "sbarbi"));
+  assert.ok(
+    sbarbi.every((entry) =>
+      /^https:\/\/archive\.org\/details\/diccionarioderef0[12]sbaruoft\/page\/n\d+\/mode\/1up$/.test(entry.source_url),
+    ),
+  );
+  assert.equal(sbarbi.filter((entry) => entry.meaning).length, 17609);
+  assert.ok(sbarbi.every((entry) => entry.collection === "Diccionario de refranes (Sbarbi, 1922)"));
 });
 
 test("el catálogo de Cervantes Virtual conserva sus entradas únicas y sus fuentes", () => {
@@ -97,6 +117,7 @@ test("las fuentes conocidas tienen un nombre legible y la fuente desconocida con
   assert.equal(sourceLabel("wiktionary"), "Wiktionary");
   assert.equal(sourceLabel("wikiquote"), "Wikiquote");
   assert.equal(sourceLabel("wikcionario"), "Wikcionario");
+  assert.equal(sourceLabel("sbarbi"), "Sbarbi (1922)");
   assert.equal(sourceLabel("other"), "Fuente registrada");
 });
 
