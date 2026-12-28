@@ -1,6 +1,6 @@
 # Atribución del catálogo de Sbarbi
 
-`data/sbarbi-1.json` … `data/sbarbi-5.json` contienen 20.247 entradas (17.609 con glosa) extraídas el
+`data/sbarbi-1.json` … `data/sbarbi-5.json` contienen 20.317 entradas (17.682 con glosa) extraídas el
 28 de diciembre de 2026 del *Diccionario de refranes, adagios, proverbios,
 modismos, locuciones y frases proverbiales de la lengua española* de
 José María Sbarbi y Osuna (Madrid, Librería de los Sucesores de Hernando,
@@ -53,7 +53,7 @@ conservadoras y documentadas en el propio script.
   anómala): 737.
 - Duplicadas contra el resto del catálogo (7.829 entradas) con
   normalización sin acentos: 815; duplicadas internas: 153.
-- Netas en `data/sbarbi-*.json`: 20.247, de ellas 17.609 con glosa.
+- Netas en `data/sbarbi-*.json`: 20.317, de ellas 17.682 con glosa.
 
 La calidad es la del OCR de Internet Archive (confianza global
 declarada del 76 % en el tomo I y del 73 % en el II): en un muestreo
