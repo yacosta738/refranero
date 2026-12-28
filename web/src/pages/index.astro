@@ -619,6 +619,14 @@ const socialPreview = Astro.site
             );
             if (token !== renderToken) return;
             const visible = entries.filter((entry): entry is Saying => entry !== null);
+            if (visible.length < visiblePositions.length && sayingList.children.length > 0) {
+              // Descarga incompleta: se conserva lo ya mostrado (p. ej. la
+              // primera tanda renderizada en servidor) en vez de vaciar la
+              // lista, y se avisa de que se puede reintentar.
+              searchCount.textContent =
+                "No se pudo cargar toda la colección; inténtalo de nuevo.";
+              return;
+            }
             const page = paginateSayings(
               Array.from({ length: matchCount }),
               shown,
@@ -652,6 +660,10 @@ const socialPreview = Astro.site
               await renderCollection();
               return;
             }
+            // Invalida cualquier render de colección pendiente: si termina
+            // después de esta búsqueda no debe sobrescribir su resultado
+            // ni el aviso de error de descarga.
+            renderToken += 1;
             if (!fullCatalog) {
               searchCount.textContent = "Cargando la colección para buscar…";
             }
