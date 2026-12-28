@@ -541,11 +541,13 @@ body.bg-paper {
 }
 
 @media (min-width: 80rem) {
+  main > .collection-section,
   main > .source-section {
     block-size: auto;
     min-block-size: 100svh;
   }
 
+  main > .collection-section > .wrap,
   main > .source-section > .wrap {
     block-size: auto;
   }
