@@ -1,12 +1,10 @@
 ---
-import seed from "../../../data/seed.json";
-import wiktionary from "../../../data/wiktionary.json";
-import { chooseRandom, combineCatalogs, sourceLabel } from "../lib/catalog.js";
+import { chooseRandom, sourceLabel } from "../lib/catalog.js";
+import { sayings } from "../lib/catalog-data.js";
 import "@fontsource-variable/reddit-sans";
 import "../styles/site.css";
 import "../styles/refran.css";
 
-const sayings = combineCatalogs(seed, wiktionary);
 const initialSaying = chooseRandom(sayings, null);
 
 if (initialSaying === null) {
@@ -56,7 +54,7 @@ const socialPreview = Astro.site
       class="quote-main"
       tabindex="-1"
       data-refranero
-      data-catalog={JSON.stringify(sayings)}
+      data-catalog-url={`${import.meta.env.BASE_URL}catalog.json`}
     >
       <div class="quote-stage">
         <div class="quote-feature">
@@ -94,27 +92,27 @@ const socialPreview = Astro.site
       const button = root?.querySelector<HTMLButtonElement>("[data-next]");
 
       if (root && quote && blockquote && source && button) {
-        let serialized: unknown;
+        const catalogUrl = root.dataset.catalogUrl;
+        const catalogPromise = catalogUrl
+          ? fetch(catalogUrl)
+              .then((response) => (response.ok ? response.json() : null))
+              .then((serialized) => parseCatalog(serialized))
+              .catch(() => [])
+          : Promise.resolve([]);
 
-        try {
-          serialized = JSON.parse(root.dataset.catalog ?? "null");
-        } catch {
-          serialized = null;
-        }
-
-        const catalog = parseCatalog(serialized);
-
-        bindRandomSayingButton(
-          button,
-          catalog,
-          () => quote.textContent,
-          (saying) => {
-            quote.textContent = saying.text;
-            blockquote.setAttribute("cite", saying.source_url);
-            source.href = saying.source_url;
-            source.textContent = `Consultar ${sourceLabel(saying.source)}`;
-          },
-        );
+        catalogPromise.then((catalog) => {
+          bindRandomSayingButton(
+            button,
+            catalog,
+            () => quote.textContent,
+            (saying) => {
+              quote.textContent = saying.text;
+              blockquote.setAttribute("cite", saying.source_url);
+              source.href = saying.source_url;
+              source.textContent = `Consultar ${sourceLabel(saying.source)}`;
+            },
+          );
+        });
       }
     </script>
   </body>

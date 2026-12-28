@@ -5,6 +5,7 @@ import "@fontsource-variable/reddit-sans";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
 import "../styles/site.css";
+import "../styles/refran.css";
 
 if (sayings.length === 0) {
   throw new Error("No hay refranes españoles con fuente HTTPS en los catálogos estáticos");
@@ -153,54 +154,30 @@ const socialPreview = Astro.site
     </header>
 
     <main id="contenido" tabindex="-1" data-refranero data-catalog-url={`${import.meta.env.BASE_URL}catalog.json`}>
-      <section id="top" class="hero hero--centred section--hero bg-topglow" style="--h: 1; --hm: 1" data-enter aria-labelledby="hero-h">
-        <div class="wrap">
-          <div class="hero__text">
-            <p class="pill"><span>Español</span><span class="muted">{formatCount(sayings.length)} refranes</span></p>
-            <h1 id="hero-h">Refranes al azar</h1>
-            <p class="hero__lead">Cada refrán conserva su fuente consultable.</p>
-            <div class="btn-row">
-              <button class="btn btn--primary btn--pill" data-next type="button" hidden>Leer otro refrán</button>
-              <a class="btn btn--secondary btn--pill" href="#coleccion">Ver la colección</a>
+      <section id="top" class="quote-hero" data-enter aria-labelledby="hero-h">
+        <div class="wrap quote-stage">
+          <div class="quote-feature">
+            <p id="quote-label" class="quote-kicker">
+              <span class="quote-kicker__rule" aria-hidden="true"></span>
+              Un refrán al azar
+              <span class="quote-kicker__rule" aria-hidden="true"></span>
+            </p>
+            <blockquote class="quote-block" cite={initialSaying.source_url} tabindex="-1">
+              <h1 id="hero-h" class="quote-text" data-quote aria-live="polite" aria-atomic="true">{initialSaying.text}</h1>
+              <p class="quote-detail" data-quote-meaning hidden={!initialSaying.meaning}>{initialSaying.meaning}</p>
+              <p class="quote-detail quote-detail--collection" data-quote-collection hidden={!initialSaying.collection}>
+                {[initialSaying.collection, initialSaying.section].filter(Boolean).join(" · ")}
+              </p>
+            </blockquote>
+            <a class="link quote-source" data-current-source href={initialSaying.source_url}>
+              Consultar {sourceLabel(initialSaying.source)}
+            </a>
+            <div class="quote-actions">
+              <button class="btn btn--primary btn--pill quote-next" data-next type="button" hidden>
+                <span>Leer otro refrán</span>
+              </button>
+              <a class="btn btn--secondary btn--pill quote-explore" href="#coleccion">Explorar la colección</a>
             </div>
-          </div>
-
-          <p id="reader-heading" class="hero__window-heading">Refrán seleccionado</p>
-          <div class="frame frame--hero demo-lit hero__window" role="group" aria-labelledby="reader-heading"
-            data-visual data-fx="fluted-glass" data-fx-seed="2716"
-            data-fx-params='{"ribWidth":36,"angle":0,"distortion":0.08,"highlight":0.12,"shadow":0.1,"background":0,"blur":0.12,"speed":0.02,"clear":0,"calm":0.96,"calmX":0.5,"calmY":0.55}'
-          >
-            <div class="ly-piece ly-piece--main d-win d-win--dark">
-              <div class="d-win__bar" aria-hidden="true">
-                <i></i><i></i><i></i><span class="sp"></span><b>Refranero</b><span>Lectura aleatoria</span>
-              </div>
-              <div class="d-win__body">
-                <div class="d-win__side" aria-hidden="true">
-                  <span class="on">Al azar</span>
-                </div>
-                <div class="d-win__main">
-                  <div class="d-chat" data-ly-steps="900">
-                    <div class="d-tool" data-step>Elección aleatoria del catálogo local</div>
-                    <blockquote class="d-msg d-msg--bot d-quote" cite={initialSaying.source_url} data-step tabindex="-1" aria-live="polite" aria-atomic="true">
-                      <span data-quote>{initialSaying.text}</span>
-                      <small class="d-quote__meaning" data-quote-meaning hidden={!initialSaying.meaning}>{initialSaying.meaning}</small>
-                      <small data-quote-collection hidden={!initialSaying.collection}>{[initialSaying.collection, initialSaying.section].filter(Boolean).join(" · ")}</small>
-                      <small data-current-source-label>{sourceLabel(initialSaying.source)}</small>
-                    </blockquote>
-                    <div class="acts" data-step>
-                      <a class="link d-source" data-current-source href={initialSaying.source_url}>
-                        Consultar fuente
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-              <aside class="ly-piece ly-piece--note card d-pane m-nolift" aria-hidden="true">
-                <div class="d-card__row"><p class="d-card__title">Así funciona</p></div>
-                <div class="d-row"><span>Selección</span><b>Al azar</b></div>
-                <div class="d-row"><span>Procedencia</span><b data-current-source-label>{sourceLabel(initialSaying.source)}</b></div>
-              </aside>
           </div>
         </div>
       </section>
@@ -372,13 +349,12 @@ const socialPreview = Astro.site
     <script type="module" src={`${import.meta.env.BASE_URL}assets/motion/motion.js`}></script>
 
     <script>
-      import { COLLECTION_PAGE_SIZE, chooseRandom, filterSayings, formatCount, paginateSayings, parseCatalog, sourceLabel } from "../lib/catalog.js";
+      import { COLLECTION_PAGE_SIZE, bindRandomSayingButtons, filterSayings, formatCount, paginateSayings, parseCatalog, sourceLabel } from "../lib/catalog.js";
 
       const root = document.querySelector<HTMLElement>("[data-refranero]");
       const quote = root?.querySelector<HTMLElement>("[data-quote]");
-      const blockquote = root?.querySelector<HTMLQuoteElement>(".d-quote");
+      const blockquote = root?.querySelector<HTMLQuoteElement>(".quote-block");
       const source = root?.querySelector<HTMLAnchorElement>("[data-current-source]");
-      const sourceLabels = document.querySelectorAll<HTMLElement>("[data-current-source-label]");
       const quoteMeaning = root?.querySelector<HTMLElement>("[data-quote-meaning]");
       const quoteCollection = root?.querySelector<HTMLElement>("[data-quote-collection]");
       const buttons = document.querySelectorAll<HTMLButtonElement>("[data-next]");
@@ -394,30 +370,23 @@ const socialPreview = Astro.site
         : Promise.resolve([]);
 
       catalogPromise.then((catalog) => {
-      if (root && quote && blockquote && source && sourceLabels && buttons.length > 0) {
-        if (catalog.length > 0) {
-          const updateSaying = () => {
-            const next = chooseRandom(catalog, quote.textContent ?? "");
-
-            if (next === null) return;
-
-            quote.textContent = next.text;
+        if (root && quote && blockquote && source && buttons.length > 0 && catalog.length > 0) {
+          let isInitialSaying = true;
+          const renderSaying = (saying: (typeof catalog)[number]) => {
+            quote.textContent = saying.text;
             if (quoteMeaning) {
-              quoteMeaning.textContent = next.meaning ?? "";
-              quoteMeaning.hidden = !next.meaning;
+              quoteMeaning.textContent = saying.meaning ?? "";
+              quoteMeaning.hidden = !saying.meaning;
             }
             if (quoteCollection) {
-              quoteCollection.textContent = [next.collection, next.section].filter(Boolean).join(" · ");
-              quoteCollection.hidden = !next.collection;
+              quoteCollection.textContent = [saying.collection, saying.section].filter(Boolean).join(" · ");
+              quoteCollection.hidden = !saying.collection;
             }
-            blockquote.setAttribute("cite", next.source_url);
-            source.href = next.source_url;
-            source.textContent = `Consultar ${sourceLabel(next.source)}`;
-            for (const label of sourceLabels) {
-              label.textContent = sourceLabel(next.source);
-            }
+            blockquote.setAttribute("cite", saying.source_url);
+            source.href = saying.source_url;
+            source.textContent = `Consultar ${sourceLabel(saying.source)}`;
 
-            if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+            if (!isInitialSaying && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
               blockquote.animate(
                 [
                   { opacity: 0.35, transform: "translateY(0.5rem)" },
@@ -428,22 +397,21 @@ const socialPreview = Astro.site
             }
           };
 
+          bindRandomSayingButtons(Array.from(buttons), catalog, () => quote.textContent, renderSaying);
+          isInitialSaying = false;
+
           for (const button of buttons) {
-            button.hidden = false;
-            button.addEventListener("click", () => {
-              updateSaying();
-              if (button.hasAttribute("data-scroll-to-quote")) {
+            if (button.hasAttribute("data-scroll-to-quote")) {
+              button.addEventListener("click", () => {
                 blockquote.scrollIntoView({
                   behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
                   block: "center",
                 });
                 blockquote.focus({ preventScroll: true });
-              }
-            });
+              });
+            }
           }
-          updateSaying();
         }
-      }
 
       const searchInput = document.querySelector<HTMLInputElement>("[data-collection-search-input]");
       const searchCount = document.querySelector<HTMLElement>("[data-collection-search-count]");

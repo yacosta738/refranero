@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { bindRandomSayingButton } from "../src/lib/catalog.js";
+import { bindRandomSayingButton, bindRandomSayingButtons } from "../src/lib/catalog.js";
 
 const firstSaying = {
   text: "A buen entendedor, pocas palabras bastan",
@@ -42,11 +42,14 @@ test("el botón muestra otro refrán y entrega también su procedencia", () => {
   );
 
   assert.equal(button.hidden, false);
+  assert.deepEqual(displayedSayings, [secondSaying]);
+  assert.equal(currentText, secondSaying.text);
+
   clickHandlers[0]?.(new Event("click"));
 
-  assert.equal(displayedSayings[0], secondSaying);
-  assert.equal(currentText, secondSaying.text);
-  assert.equal(displayedSayings[0]?.source_url, secondSaying.source_url);
+  assert.deepEqual(displayedSayings, [secondSaying, firstSaying]);
+  assert.equal(currentText, firstSaying.text);
+  assert.equal(displayedSayings[1]?.source_url, firstSaying.source_url);
 });
 
 test("el botón permanece oculto cuando el catálogo está vacío", () => {
@@ -60,4 +63,36 @@ test("el botón permanece oculto cuando el catálogo está vacío", () => {
   bindRandomSayingButton(button, [], () => null, () => undefined);
 
   assert.equal(button.hidden, true);
+});
+
+test("varios botones comparten un sorteo inicial y cambian de refrán al activarse", () => {
+  const clickHandlers = /** @type {Array<Array<(event: Event) => void>>} */ ([[], []]);
+  const buttons = clickHandlers.map((handlers) => ({
+    hidden: true,
+    /** @param {"click"} type @param {(event: Event) => void} handler */
+    addEventListener(type, handler) {
+      assert.equal(type, "click");
+      handlers.push(handler);
+    },
+  }));
+  let currentText = firstSaying.text;
+  const displayedSayings = /** @type {typeof firstSaying[]} */ ([]);
+
+  bindRandomSayingButtons(
+    buttons,
+    [firstSaying, secondSaying],
+    () => currentText,
+    (saying) => {
+      displayedSayings.push(saying);
+      currentText = saying.text;
+    },
+    () => 0,
+  );
+
+  assert.deepEqual(buttons.map(({ hidden }) => hidden), [false, false]);
+  assert.deepEqual(displayedSayings, [secondSaying]);
+  clickHandlers[1][0]?.(new Event("click"));
+
+  assert.deepEqual(displayedSayings, [secondSaying, firstSaying]);
+  assert.equal(currentText, firstSaying.text);
 });
