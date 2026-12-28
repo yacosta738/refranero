@@ -65,6 +65,19 @@ export function sourceLabel(source) {
 }
 
 /**
+ * Peso del sorteo aleatorio por entrada según la fuente. El núcleo usual
+ * (semilla, Wiktionary, Cervantes Virtual, Wikiquote, Wikcionario) pesa 8
+ * y las colecciones históricas voluminosas (Sbarbi y las que vengan en la
+ * Fase 3) pesan 1: con 7.829 entradas usuales y 20.247 de Sbarbi, el
+ * aleatorio cae en el núcleo ~76 % de las veces en vez del 28 % uniforme,
+ * sin esconder el resto de la colección ni de la búsqueda.
+ * @param {string} source @returns {number}
+ */
+export function randomWeight(source) {
+  return source === "sbarbi" ? 1 : 8;
+}
+
+/**
  * @param {readonly Saying[]} entries
  * @param {string | null} currentText
  * @param {() => number} [random=Math.random]
@@ -75,8 +88,59 @@ export function chooseRandom(entries, currentText, random = Math.random) {
 
   const alternatives = entries.filter((entry) => entry.text !== currentText);
   const pool = alternatives.length > 0 ? alternatives : entries;
-  const index = Math.min(pool.length - 1, Math.floor(random() * pool.length));
-  return pool[index] ?? null;
+  const totalWeight = pool.reduce((sum, entry) => sum + randomWeight(entry.source), 0);
+  let ticket = random() * totalWeight;
+  for (const entry of pool) {
+    ticket -= randomWeight(entry.source);
+    if (ticket < 0) return entry;
+  }
+  return pool[pool.length - 1] ?? null;
+}
+
+/**
+ * Segmentos contiguos por fuente del catálogo combinado, en orden. El
+ * manifiesto de trozos los publica para poder sortear sin descargar todo
+ * el catálogo: se elige segmento ponderado y luego posición dentro de él.
+ * @param {readonly Saying[]} entries
+ * @returns {{ source: string, start: number, count: number }[]}
+ */
+export function catalogSegments(entries) {
+  /** @type {{ source: string, start: number, count: number }[]} */
+  const segments = [];
+  entries.forEach((entry, index) => {
+    const last = segments[segments.length - 1];
+    if (last && last.source === entry.source) {
+      last.count += 1;
+    } else {
+      segments.push({ source: entry.source, start: index, count: 1 });
+    }
+  });
+  return segments;
+}
+
+/**
+ * Sortea una posición del catálogo ponderando por fuente, solo con los
+ * segmentos del manifiesto (sin tener las entradas cargadas).
+ * @param {readonly { source: string, start: number, count: number }[]} segments
+ * @param {() => number} [random=Math.random]
+ * @returns {number} Posición global sorteada, o -1 si no hay segmentos.
+ */
+export function pickWeightedIndex(segments, random = Math.random) {
+  const totalWeight = segments.reduce(
+    (sum, segment) => sum + segment.count * randomWeight(segment.source),
+    0,
+  );
+  if (totalWeight === 0) return -1;
+
+  let ticket = random() * totalWeight;
+  for (const segment of segments) {
+    ticket -= segment.count * randomWeight(segment.source);
+    if (ticket < 0) {
+      return segment.start + Math.min(segment.count - 1, Math.floor(random() * segment.count));
+    }
+  }
+  const last = segments[segments.length - 1];
+  return last.start + last.count - 1;
 }
 
 /**
@@ -108,11 +172,24 @@ export function normalizeSearchText(value) {
     .trim();
 }
 
+/**
+ * Texto de búsqueda normalizado por entrada, cacheado: normalizar las
+ * 28.076 entradas en cada tecla costaba ~150-225 ms; con la caché, filtrar
+ * baja a unos pocos ms. La caché vive lo que vivan los objetos entrada.
+ * @type {WeakMap<Saying, string>}
+ */
+const searchTextCache = new WeakMap();
+
 /** @param {Saying} saying @returns {string} */
 export function sayingSearchText(saying) {
-  return normalizeSearchText(
-    [saying.text, saying.collection, saying.section, saying.meaning].filter(Boolean).join(" "),
-  );
+  let cached = searchTextCache.get(saying);
+  if (cached === undefined) {
+    cached = normalizeSearchText(
+      [saying.text, saying.collection, saying.section, saying.meaning].filter(Boolean).join(" "),
+    );
+    searchTextCache.set(saying, cached);
+  }
+  return cached;
 }
 
 /** @param {number} value @returns {string} */
@@ -135,6 +212,46 @@ export function filterSayings(entries, query) {
     const haystack = sayingSearchText(entry);
     return terms.every((term) => haystack.includes(term));
   });
+}
+
+/**
+ * Como filterSayings pero devuelve posiciones globales: con el catálogo
+ * troceado, la búsqueda trabaja sobre índices y solo se descargan los
+ * trozos que contienen las entradas visibles.
+ * @param {readonly Saying[]} entries @param {string} query @returns {number[]}
+ */
+export function filterSayingIndices(entries, query) {
+  const terms = normalizeSearchText(query).split(" ").filter(Boolean);
+  /** @type {number[]} */
+  const indices = [];
+  entries.forEach((entry, index) => {
+    if (terms.length === 0 || terms.every((term) => sayingSearchText(entry).includes(term))) {
+      indices.push(index);
+    }
+  });
+  return indices;
+}
+
+/** Entradas por trozo del catálogo servido como JSON estático. */
+export const CATALOG_CHUNK_SIZE = 1000;
+
+/**
+ * Plan de trozos del catálogo: posiciones [start, start+count) por trozo.
+ * @param {number} total @param {number} [chunkSize]
+ * @returns {{ index: number, start: number, count: number }[]}
+ */
+export function planCatalogChunks(total, chunkSize = CATALOG_CHUNK_SIZE) {
+  /** @type {{ index: number, start: number, count: number }[]} */
+  const chunks = [];
+  for (let start = 0, index = 0; start < total; start += chunkSize, index += 1) {
+    chunks.push({ index, start, count: Math.min(chunkSize, total - start) });
+  }
+  return chunks;
+}
+
+/** @param {number} position @param {number} [chunkSize] @returns {number} */
+export function chunkIndexFor(position, chunkSize = CATALOG_CHUNK_SIZE) {
+  return Math.floor(position / chunkSize);
 }
 
 /**

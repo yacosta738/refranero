@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { COLLECTION_PAGE_SIZE, chooseRandom, combineCatalogs, filterSayings, filterSpanishRefranes, formatCount, normalizeSearchText, paginateSayings, parseCatalog, sayingSearchText, sourceLabel } from "../src/lib/catalog.js";
+import { CATALOG_CHUNK_SIZE, COLLECTION_PAGE_SIZE, catalogSegments, chooseRandom, chunkIndexFor, combineCatalogs, filterSayingIndices, filterSayings, filterSpanishRefranes, formatCount, normalizeSearchText, paginateSayings, parseCatalog, pickWeightedIndex, planCatalogChunks, randomWeight, sayingSearchText, sourceLabel } from "../src/lib/catalog.js";
 import cervantesvirtual from "../../data/cervantesvirtual.json" with { type: "json" };
 import sbarbi1 from "../../data/sbarbi-1.json" with { type: "json" };
 import sbarbi2 from "../../data/sbarbi-2.json" with { type: "json" };
@@ -55,7 +55,7 @@ test("la colección web combina la semilla, Wiktionary, Cervantes Virtual, Wikiq
     catalog.length,
     expectedSeed.length + wiktionary.length + cervantesvirtual.length + wikiquote.length + wikcionario.length + sbarbi.length,
   );
-  assert.equal(catalog.length, 28076);
+  assert.equal(catalog.length, 28145);
   assert.deepEqual(catalog.slice(-sbarbi.length), sbarbi);
 });
 
@@ -71,7 +71,7 @@ test("los catálogos de Wikiquote y Wikcionario conservan entradas únicas y sus
 });
 
 test("el catálogo de Sbarbi conserva sus entradas únicas, glosas y enlaces al escaneo", () => {
-  assert.equal(sbarbi.length, 20247);
+  assert.equal(sbarbi.length, 20316);
   assert.equal(new Set(sbarbi.map((entry) => entry.text)).size, sbarbi.length);
   assert.ok(sbarbi.every((entry) => entry.source === "sbarbi"));
   assert.ok(
@@ -79,7 +79,7 @@ test("el catálogo de Sbarbi conserva sus entradas únicas, glosas y enlaces al 
       /^https:\/\/archive\.org\/details\/diccionarioderef0[12]sbaruoft\/page\/n\d+\/mode\/1up$/.test(entry.source_url),
     ),
   );
-  assert.equal(sbarbi.filter((entry) => entry.meaning).length, 17609);
+  assert.equal(sbarbi.filter((entry) => entry.meaning).length, 17676);
   assert.ok(sbarbi.every((entry) => entry.collection === "Diccionario de refranes (Sbarbi, 1922)"));
 });
 
@@ -182,4 +182,50 @@ test("la colección se muestra por tandas y sabe si queda más", () => {
   assert.equal(all.visible.length, catalog.length);
   assert.equal(all.remaining, 0);
   assert.equal(all.hasMore, false);
+});
+
+test("el sorteo pondera el núcleo usual sobre las colecciones históricas", () => {
+  const usual = { ...spanish, text: "Usual", source: "wikiquote" };
+  const historico = { ...spanish, text: "Histórico", source: "sbarbi" };
+  assert.equal(randomWeight("wikiquote"), 8);
+  assert.equal(randomWeight("sbarbi"), 1);
+  // Con pesos 8 y 1, un boleto al 50 % cae en el usual; al 95 %, en Sbarbi.
+  assert.equal(chooseRandom([usual, historico], null, () => 0.5), usual);
+  assert.equal(chooseRandom([usual, historico], null, () => 0.95), historico);
+});
+
+test("los segmentos por fuente y el sorteo por manifiesto respetan la ponderación", () => {
+  const catalog = [
+    { ...spanish, source: "wikiquote" },
+    { ...spanish, source: "wikiquote" },
+    { ...spanish, source: "sbarbi" },
+  ];
+  const segments = catalogSegments(catalog);
+  assert.deepEqual(segments, [
+    { source: "wikiquote", start: 0, count: 2 },
+    { source: "sbarbi", start: 2, count: 1 },
+  ]);
+  // Peso total 2*8+1=17: boleto bajo cae en Wikiquote, alto en Sbarbi.
+  assert.ok(pickWeightedIndex(segments, () => 0) < 2);
+  assert.equal(pickWeightedIndex(segments, () => 0.99), 2);
+  assert.equal(pickWeightedIndex([], () => 0), -1);
+});
+
+test("el plan de trozos cubre el catálogo sin huecos", () => {
+  const chunks = planCatalogChunks(28145);
+  assert.equal(chunks.length, Math.ceil(28145 / CATALOG_CHUNK_SIZE));
+  assert.equal(chunks.reduce((sum, chunk) => sum + chunk.count, 0), 28145);
+  assert.equal(chunks[0].start, 0);
+  assert.equal(chunkIndexFor(0), 0);
+  assert.equal(chunkIndexFor(CATALOG_CHUNK_SIZE), 1);
+  assert.equal(chunkIndexFor(28144), chunks.length - 1);
+  assert.deepEqual(planCatalogChunks(0), []);
+});
+
+test("la búsqueda por índices coincide con la búsqueda por entradas", () => {
+  const catalog = combineCatalogs(seed, wiktionary, cervantesvirtual, wikiquote, wikcionario, sbarbi);
+  for (const query of ["corazon contento", "perro", "zzzqqq"]) {
+    const byIndex = filterSayingIndices(catalog, query).map((index) => catalog[index]);
+    assert.deepEqual(byIndex, filterSayings(catalog, query));
+  }
 });

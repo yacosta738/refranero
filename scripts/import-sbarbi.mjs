@@ -52,7 +52,7 @@ const HEADING_SPLIT = /^([A-ZÁÉÍÓÚÑÜ][A-ZÁÉÍÓÚÑÜ \-]{0,34}?)\.?\s*
 const GLOSS_STARTER =
   /^(Dícese|Dicese|Dase a entender|Da a entender|Indica|Denota|Expresa|Manifiesta|Advierte|Aplícase|Aplicase|Se aplica|Se dice|Reprende|Enseña|Moteja|Alude|Pondera|Aconseja|Censúrase|Refiérese|Se refiere|Quiere decir|Significa|Modo de|Frase|Locución|Expresión|Especie de|Tratándose|Úsase|Usase|Equivale|Entiéndese|Llámase)/i;
 const INLINE_GLOSS =
-  /\.\s+(Dícese|Dicese|Dase a entender|Da a entender|Indica|Denota|Expresa|Manifiesta|Advierte|Aplícase|Se aplica|Se dice|Reprende|Enseña|Moteja|Alude|Pondera|Aconseja|Censúrase|Refiérese|Se refiere|Quiere decir|Significa|Modo de|Frase proverbial|Locución|Expresión|Especie de|Tratándose|Úsase|Equivale a|Entiéndese|Llámase)\b/;
+  /([.!?])\s+(Dícese|Dicese|Dase a entender|Da a entender|Indica|Denota|Expresa|Manifiesta|Advierte|Aplícase|Se aplica|Se dice|Reprende|Enseña|Moteja|Alude|Pondera|Aconseja|Censúrase|Refiérese|Se refiere|Quiere decir|Significa|Modo de|Frase proverbial|Locución|Expresión|Especie de|Tratándose|Úsase|Equivale a|Entiéndese|Llámase)\b/;
 const CROSS_REFERENCE = /\s*[—–-]\s*([VY]\.|Véase|Vease)\s+[\s\S]*$/;
 
 // Correcciones OCR conservadoras y frecuentes en estos escaneos: la «y»
@@ -87,11 +87,14 @@ const OCR_FIXES = [
   [/¡ara\b/g, "para"],
   [/,+/g, ","],
   // Marcador de apéndice («*») y signos de apertura mal leídos al inicio.
+  // Las reglas interrogativas van antes que las exclamativas genéricas:
+  // si no, «iQué tal?» cae en la de «¡» y la de «¿» nunca llega a verla.
   [/^[-*]\s*/, ""],
   [/^[cflr]-\s*(?=[A-ZÁÉÍÓÚÑÜ])/, "¿"],
+  [/^[fij]\s+(?=Qué|Quién|Cuándo|Cómo|Dónde|Cuál|Cuánto)/, "¿"],
+  [/^[ij](?=Qué|Quién|Cuándo|Cómo|Dónde|Cuál|Cuánto)/, "¿"],
   [/^[fij]\s+(?=[A-ZÁÉÍÓÚÑÜ])/, "¡"],
   [/^[ij](?=[A-ZÁÉÍÓÚÑÜ])/, "¡"],
-  [/^i(?=Qué|Quién|Cuándo|Cómo|Dónde)/, "¿"],
   [/^[ait]SV\b/, "Si"],
   [/\biV[abo]\b/g, "No"],
   [/^iW/, "Ni "],
@@ -203,8 +206,24 @@ function fitColumnBase(lines) {
  * @param {number} pageWidth
  * @returns {{ band: number, text: string, leaf: number, volume: string }[]}
  */
+// Encabezado corriente («APÉNDICE», «HISTORIA» sin punto: los encabezados
+// reales de palabra clave llevan punto) o folio suelto («— 454 —») en la
+// franja superior. Si entran en el ajuste de sangrías, una sola línea con
+// x0 anómalo desplaza la rejilla de toda la columna y las entradas se
+// fusionan en la glosa anterior.
+const RUNNING_HEAD = /^[A-ZÁÉÍÓÚÑÜ]+(?: [A-ZÁÉÍÓÚÑÜ]+)?$/;
+const FOLIO = /^[—–-]?\s*\d{1,4}\s*[—–-]?$/;
+const FOOTNOTE_MARKER = /^\(\d+\)\s/;
+const FOOTNOTE_MIN_Y = 2800;
+
 export function classifyPageLines(pageLines, pageWidth) {
-  const body = pageLines.filter((line) => line.y >= HEADER_MAX_Y);
+  const body = pageLines.filter((line) => {
+    if (line.y < HEADER_MAX_Y) return false;
+    if (line.y < 260 && (RUNNING_HEAD.test(line.text.trim()) || FOLIO.test(line.text.trim()))) {
+      return false;
+    }
+    return true;
+  });
   const sides = [[], []];
   for (const line of body) {
     sides[(line.x0 + line.x1) / 2 < pageWidth / 2 ? 0 : 1].push(line);
@@ -213,8 +232,22 @@ export function classifyPageLines(pageLines, pageWidth) {
   for (const sideLines of sides) {
     if (sideLines.length < 3) continue;
     sideLines.sort((left, right) => left.y - right.y);
-    const base = fitColumnBase(sideLines);
-    for (const line of sideLines) {
+    // Bloque de nota al pie al final de la columna: el marcador «(1)» y
+    // sus continuaciones (y mayor, x0 cercano) no son entradas.
+    let footnoteX = null;
+    const kept = sideLines.filter((line) => {
+      if (line.y > FOOTNOTE_MIN_Y && FOOTNOTE_MARKER.test(line.text.trim())) {
+        footnoteX = line.x0;
+        return false;
+      }
+      if (footnoteX !== null && line.y > FOOTNOTE_MIN_Y && Math.abs(line.x0 - footnoteX) <= 80) {
+        return false;
+      }
+      return true;
+    });
+    if (kept.length < 3) continue;
+    const base = fitColumnBase(kept);
+    for (const line of kept) {
       classified.push({ band: bandOf(line.x0, base), text: line.text, leaf: line.leaf, volume: line.volume });
     }
   }
@@ -270,15 +303,15 @@ export function extractRawEntries(lines) {
         continue;
       }
     }
-    if (line.band === 0) {
-      const heading = text.match(HEADING_SPLIT);
-      if (heading) {
-        keyword = heading[1].trim().replace(/[\s.-]+$/, "");
-        start(line, heading[2]);
-      } else {
-        start(line, text);
-      }
-    } else if (line.band === 1) {
+    // Un encabezado de palabra clave legible abre entrada y actualiza la
+    // sección en cualquier banda: la rejilla a veces lo clasifica en la
+    // banda 1 (o peor) y antes quedaba enterrado en la glosa anterior con
+    // la sección heredada equivocada.
+    const heading = text.match(HEADING_SPLIT);
+    if (heading) {
+      keyword = heading[1].trim().replace(/[\s.-]+$/, "");
+      start(line, heading[2]);
+    } else if (line.band === 0 || line.band === 1) {
       start(line, text);
     } else if (current) {
       if (line.band === 3) current.mode = "gloss";
@@ -323,7 +356,7 @@ function sectionLabel(keyword) {
  * no fiables. Devuelve null si la entrada no debe entrar en el catálogo.
  * @param {{ keyword: string | null, text: string, meaning: string, leaf: number, volume: string }} raw
  * @param {Record<string, number>} stats
- * @returns {object | null}
+ * @returns {{ text: string, category: string, language: string, source: string, source_url: string, collection: string, section?: string, meaning?: string } | null}
  */
 export function cleanEntry(raw, stats) {
   let text = cleanOcrText(raw.text);
@@ -344,27 +377,36 @@ export function cleanEntry(raw, stats) {
     meaning = "";
     stats.crossReferenceGlosses += 1;
   }
-  // Glosa pegada al refrán cuando la sangría no la separó.
-  if (!meaning) {
-    const inline = text.match(INLINE_GLOSS);
-    if (inline) {
-      meaning = text.slice(inline.index + 2).trim();
-      text = text.slice(0, inline.index + 1).trim();
-      stats.inlineGlossesSplit += 1;
-    }
-  }
   // Glosa que empieza en minúscula: fragmento de una glosa cuyo inicio se
   // perdió o quedó pegado a otra entrada; se conserva el refrán sin glosa.
+  // Va antes de la separación en línea: si la glosa era un fragmento, el
+  // texto fusionado aún puede separarse en refrán y glosa de verdad.
   if (/^[a-záéíóúñü]/.test(meaning)) {
     meaning = "";
     stats.fragmentGlossesDropped += 1;
   }
+  // Glosa pegada al refrán cuando la sangría no la separó.
+  if (!meaning) {
+    const inline = text.match(INLINE_GLOSS);
+    if (inline) {
+      meaning = text.slice(inline.index + inline[0].length - inline[2].length).trim();
+      text = text.slice(0, inline.index + 1).trim();
+      stats.inlineGlossesSplit += 1;
+    }
+  }
   meaning = meaning
+    // Título de la parte siguiente («APÉNDICE») pegado al final de la glosa.
+    .replace(/\s+APÉNDICE\.?$/, "")
     .replace(/[£$#@\\|<>^~`_={}■]/g, "")
     .replace(/\s+/g, " ")
     .trim()
     .replace(/\s*[-—–]+\.?$/, "");
 
+  // Nota al pie que sobrevivió al filtro por coordenadas: nunca es refrán.
+  if (/^\(\d+\)\s/.test(text)) {
+    stats.droppedShort += 1;
+    return null;
+  }
   // Fragmento de glosa clasificado como refrán: empieza en minúscula y
   // no trae glosa propia.
   if (/^[a-záéíóúñü]/.test(text) && !meaning) {
