@@ -7,7 +7,7 @@ const WIKIQUOTE_API = "https://es.wikiquote.org/w/api.php";
 const WIKCIONARIO_API = "https://es.wiktionary.org/w/api.php";
 const WIKIQUOTE_OUTPUT = fileURLToPath(new URL("../data/wikiquote.json", import.meta.url));
 const WIKCIONARIO_OUTPUT = fileURLToPath(new URL("../data/wikcionario.json", import.meta.url));
-const EXISTING_CATALOGS = ["seed.json", "wiktionary.json", "cervantesvirtual.json"];
+const EXISTING_CATALOGS = ["seed.json", "wiktionary.json", "cervantesvirtual.json", "sbarbi.json"];
 
 // Páginas de la categoría que no son colecciones de refranes en español.
 const EXCLUDED_PAGES = new Set(["Refrán", "Refranes en español", "Sancho Panza"]);

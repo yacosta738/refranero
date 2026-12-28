@@ -57,6 +57,8 @@ export function sourceLabel(source) {
       return "Wikiquote";
     case "wikcionario":
       return "Wikcionario";
+    case "sbarbi":
+      return "Sbarbi (1922)";
     default:
       return "Fuente registrada";
   }
