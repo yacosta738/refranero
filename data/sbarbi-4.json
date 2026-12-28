@@ -1,85 +1,5 @@
 [
   {
-    "text": "Más recio que una escopeta.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n299/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Recio",
-    "meaning": "Con tanta rapidez como estruendo."
-  },
-  {
-    "text": "Más revela un cuento que un tormento.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n292/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Cuento",
-    "meaning": "Para conseguir saber la verdad, es mejor valerse de las confidencias oficiosas que de la imposición material."
-  },
-  {
-    "text": "Más sabe el cuerdo en su casa que el necio en la ajena.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n293/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Cuerdo",
-    "meaning": "Vanante jocosa del refrán que dice: Más sabe el loco en su casa que el cuerdo en la ajena. (Véase.) - Por lo general, el necio, ni en su casa ni en la del vecino hace nada de provecho."
-  },
-  {
-    "text": "Más sabe un necio preguntar, que un sabio contestar.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n137/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Necio",
-    "meaning": "Los tontos, como los niños, suelen ser amigos de saberlo todo; de ahí el que siempre estén con el ¿por qué? en la boca. Algunas preguntas son tales, que no hay sabio, por mucho que lo sea, capaz de darles respuesta."
-  },
-  {
-    "text": "Más sabe una suegra que las culebras¡.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n375/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Suegra",
-    "meaning": "Generalmente se les atribuye a las tan asendereadas mamas políticas una cantidad de ciencia y mala intención que vuelve locos a los yernos."
-  },
-  {
-    "text": "Más sano que una manzana.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n342/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Sano",
-    "meaning": "Comparación frecuentemente usada para expresar la mucha salud de que goza alguna persona, o las buenas condiciones en que se halle alguna cosa, por más de que muchas manzanas suelen adolecer interiormente de un estado de deterioro que en su vista no revela. Cervantes empleó esta comparación en la primera parte del Quijote, cap. X."
-  },
-  {
-    "text": "Más se habla con la fortuna que con las personas.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n410/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Fortuna",
-    "meaning": "El que a solas traza sus planes para medrar, los resuelve más a su gusto que cuando anda consultando con unos y con otros."
-  },
-  {
-    "text": "Más se hace con una cucharada de miel que con una arroba de vinagre.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n287/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Cucharada",
-    "meaning": "Más se consigue con los buenos modos y la dulzura que con palabras y ademanes ásperos."
-  },
-  {
     "text": "Más se saca con amor que con dolor.",
     "category": "refran",
     "language": "es",
@@ -388,7 +308,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n287/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar"
+    "section": "Queja"
   },
   {
     "text": "Más vale burro vivo que doctor muerto.",
@@ -1040,7 +960,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n153/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ñanga"
+    "section": "Ñoña"
   },
   {
     "text": "Más vale onza de casco que libra de hierro.",
@@ -1466,7 +1386,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar",
+    "section": "Querer",
     "meaning": "Las buenas acciones atraen partidarios, al paso que las malas los ahuyentan."
   },
   {
@@ -1750,7 +1670,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n564/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Llamar",
+    "section": "Ll Ave",
     "meaning": "Aconseja que debemos tomar y buscar las seguridades que nos parezcan mejores para la conservación de nuestra hacienda, y no fiarnos de nada ni de nadie."
   },
   {
@@ -1857,7 +1777,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar",
+    "section": "Querer",
     "meaning": "Modo de denotar el exceso que hav de aquello que expresa el verbo o nombre calificado por el adverbio más; y y así se suele decir: Estoy más harto que quiero; nos divertimos más que queremos; estáis más ricos que queréis; son más brutos que quieren; etc."
   },
   {
@@ -2433,6 +2353,16 @@
     "meaning": "La persona que tiene por lema la honradez no suele ser la que más medra."
   },
   {
+    "text": "Medio mundo trata de engañar al otromedio.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n123/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Mundo",
+    "meaning": "Expresa el carácter, en general, de la Humanidad."
+  },
+  {
     "text": "Medir a boca de costal.",
     "category": "refran",
     "language": "es",
@@ -2599,6 +2529,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Pedro",
     "meaning": "Suele emplearse irónicamente en el sentido que expresa el refrán Tan bueno es Pedro como su compañero."
+  },
+  {
+    "text": "Mejor es precaver lo venidero, que disputar sobre lo pasado.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n439/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Venidero",
+    "meaning": "Como quiera que lo pasado ya no tiene remedio, no vale la pena preocuparse por ello: en cambio, sí debe uno prevenirse contra lo que puede ocurrir mañana."
   },
   {
     "text": "Mejor es que venga la Justicia, que no la Parroquia.",
@@ -4309,6 +4249,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Berza",
     "meaning": "Traer a cuento cosas inconexas; hacer un baturrillo."
+  },
+  {
+    "text": "Mi agüelo es mi pariente, de ciento y otros veinte.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n489/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Apéndice: Agüelo",
+    "meaning": "Dícese para dar a entender el lejano parentesco que une a alguno con otra persona."
   },
   {
     "text": "Mi alma, ¿quiere usted que le toque las palmas?",
@@ -6038,7 +5988,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n238/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego",
+    "section": "Cielo",
     "meaning": "Hacer con suma diligencia toda clase de gestiones para conseguir alguna cosa. — Empléase también el verbo remover con igual significado."
   },
   {
@@ -6618,7 +6568,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n257/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Compás",
+    "section": "Componedor",
     "meaning": "Denota que en las cosas de ingenio y gusto no conviene que intervengan muchas personas, por causa de la diversidad u oposición de pareceres."
   },
   {
@@ -7711,7 +7661,7 @@
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n439/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Veneno",
-    "meaning": "Manera chistosa de dar a entender que una persona es torpe o inhábil. VENIDERO — 434 — Poco veneno tío mata. — V. Tanto es poco como fiada, que ni aprovecha ni daña. VENERA. — Empeñar la venera. No omitir gasto ni sacrificio alguno con tal de lograr el objeto que uno se propone. No se le caerá la venera. Reprende al que rehusa hacer una cosa por orgullo, o por creer que cede en mengua de su dignidad. VENGANZA. — La venganza es muy sabrosa. Máxima anticristiana, como dictada por el espíritu satánico, diametralmente opuesto a la práctica de la caridad y el perdón. La venganza pensada arguye crueldad y mal ánimo. El que piensa vengarse, poniendo los medios para ello, no es de corazón muy noble. No hay más honrada venganza que la que no se toma. Los corazones magnánimos perdonan siempre las ofensas recibidas. Quien a otros ofende, siempre la venganza teme. El que no tiene la conciencia tranquila, por haber obrado mal con alguno, teme siempre que quieran cobrarse el daño en igual forma. No se ejecutan bien las venganzas a sangre helada. La venganza que se toma en el momento de ser insultado, es más perdonable que la que se hace habiendo pasado algún tiempo, en que se ha estado pensando a sangre fría. VENGAR.— El que todo lo quiere vengar, presto lo quiere acabar. Advierte que no se deben tomar las resoluciones atropelladamente, por salir cuanto antes del asunto de que se trate. Si de alguno te quieres vengar, has de callar. El mejor modo de dejar confundido a uno es remitirse al silencio, en ocasión en que se podría descubrir sus faltas. VENIDERO. - Mejor es precaver lo venidero, que disputar sobre lo pasado. Como quiera que lo pasado ya no tiene remedio, no vale la pena preocu- — 435 — parse por ello: en cambio, sí debe uno prevenirse contra lo que puede ocurrir mañana."
+    "meaning": "Manera chistosa de dar a entender que una persona es torpe o inhábil."
   },
   {
     "text": "N071 es juego donde hotne non ríe.",
@@ -8610,7 +8560,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n490/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Apéndice: Agua",
+    "section": "Apéndice: Aire",
     "meaning": "El primero puede ocasionar una pulmonía, y del segundo no hay que fiarse, pues la reconciliación suele ser falsa."
   },
   {
@@ -8870,7 +8820,7 @@
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n461/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Hambre",
-    "meaning": "En ocasiones pide la prudencia que HAMBRIENTO 438 — se contenga uno y aguante sus necesi dades o deseos. Pasar hambre por esperar hartura. Aconseja la perseverancia en aguardar, cuando al fin se ha de hallar el condigno consuelo. — V. Hambre que espera hartura, no es hambre. Perecer, o rabiar, de hambre. — V. Morir, o morirse, de hambre. Quien hambre tiene, con pan sueña. El que está obsesionado con una idea, en todas partes cree yérsela representada. — V. Quien bueyes ha perdido, cencerros se le antojan. Quien tiene hambre, de pan habla, o trata. — V. Quien hambre tiene, con pan sueña. Si quieres cedo engordar, come con hambre y bebe a vagar. Enseña que para nutrirse bien es necesario comer sólo cuando hay apetito, y beber despacio. Sitiar a uno por hambre. Valerse de la ocasión de que esté en necesidad o apuro, para obligarle a convenir en lo que se desea. Tener tnás hambre que un abogado, o que un ladrófi. — V. Tener más hambre que un maestro de escuela. Tener más hambre que un maestro de escuela. Hallándose antiguamente tan mal retribuida la enseñanza primaria, no es extraño que fuese el desdichado que a ella se dedicaba el prototipo de la necesidad. Hoy ya han cambiado las cosas, para honra de la cultura de España. Tengo hambre. — Pues muérdete un codo, y beberás sangre. Contestación que se suele dar, generalmente a los niños, cuando sabemos que piden pan por gula, y no por verdadera necesidad. Tengo un hambre que no veo. Modo de exagerar el apetito que se tiene. Tiene tanta hambre, que se comería el catastro vestido de limpio. Hipérbole de igual significado que la anterior."
+    "meaning": "En ocasiones pide la prudencia que se contenga uno y aguante sus necesi dades o deseos."
   },
   {
     "text": "Ni corto, o ni manco, ni perezoso.",
@@ -9109,7 +9059,7 @@
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n475/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Hijo",
-    "meaning": "Porque suelen dar mal pago. — 453 HIJUELA."
+    "meaning": "Porque suelen dar mal pago."
   },
   {
     "text": "Ni fies ni porfíes, ni prometas lo incierto por lo cierto.",
@@ -9249,7 +9199,7 @@
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n169/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Oler",
-    "meaning": "Aplícase a todo aquello que es inde- — 164 — OLOR finido, anodino, sin expresión ni carácter. ¡Qué bien huele! — Mejor sabe, o ¡Bien huele eso! —Mejor sabrá. Manera algo incorrecta de eludir el dar de lo que se está comiendo, y es objeto de la alabanza por parte de quien pretende que se le invite. OLIVAR. — Apunte usted un olivar, que ni se ha sembrado ni se sembrará. Aplícase al oír ciertas promesas que tenemos por seguro que no se han de cumplir. Estar tan mal sembrado como olivar de capellanía. Frase proverbial que se aplica a una colección de objetos que, debiendo estar colocados con simetría, se hallan desparramados sin orden ni concierto. Olivares, de tu abuelo; higueras, de tu padre, y viñas, de ti mismo. Indica que los primeros dan más rendimiento cuanto más antiguos son, menos las segundas, debiendo ser uno el que plante las últimas. OLDVO. — Olivo y aceituno, todo es uno. Se dice de los que gastan el tiempo buscando diferencias en las cosas que substancialmente no la tienen; y también se aplica a los que con impertinencia repiten una cosa, aunque con diferente nombre o diversas palabras. Quien cultiva bien el olivo le ruega que haga fruto. Denota lo muy cultivado que necesita ser el olivo para producir fruto. Olivos, para heredados, pero no comprados. Úsase en la Alcarria, con motivo del hielo general que experimentaron dichos árboles en aquella comarca el año de 1619, calamidad que se reprodujo doce años después. OLMO. — El olmo no puede dar peras. — V. Pedir peras al olmo. OLOR. — Ar tan senej antes (dos personas, o cosas, entre sí), que solamente pueden distinguirse por el olor, como las vinajeras. Dicho que el poeta Góngora aplicó a los hermanos José y Bernardo Aldrete, por ser éstos muy semejantes en todo. (Gómez Bravo, II, 563.)."
+    "meaning": "Aplícase a todo aquello que es inde- finido, anodino, sin expresión ni carácter."
   },
   {
     "text": "Ni irle ni venirle a uno nada en una cosa.",
@@ -10327,6 +10277,16 @@
     "meaning": "No hay nada más fatal y poderoso que el tiempo."
   },
   {
+    "text": "Ninguna historia es mala como sea verdadera.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n477/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Historia",
+    "meaning": "La veracidad es la dote principal de las obras históricas."
+  },
+  {
     "text": "Ninguna maravilla dura más de tres días.",
     "category": "refran",
     "language": "es",
@@ -10818,7 +10778,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n153/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ñanga"
+    "section": "Ñique"
   },
   {
     "text": "No andar con pataratas.",
@@ -11932,7 +11892,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n432/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Vaca",
+    "section": "Vado",
     "meaning": "Tornar todas las precauciones o medidas para la consecución de un asunto cualquiera."
   },
   {
@@ -13423,7 +13383,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n304/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Chamusquina",
+    "section": "Chanza",
     "meaning": "No tener ganas de sufrir bromas. — Estar de mal humor."
   },
   {
@@ -14766,7 +14726,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n238/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego"
+    "section": "Cielo"
   },
   {
     "text": "No hay clara que no sea turbia.",
@@ -15564,6 +15524,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Diferencia",
     "meaning": "La posición de las personas depende de la casualidad más que del mérito."
+  },
+  {
+    "text": "No hay más honrada venganza que la que no se toma.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n439/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Venganza",
+    "meaning": "Los corazones magnánimos perdonan siempre las ofensas recibidas."
   },
   {
     "text": "No hay más infeliz estado que el que de otro no es envidiado.",
@@ -19330,6 +19300,16 @@
     "meaning": "No necesitar repetir las cosas para que, las personas listas, las comprendan o las ejecuten en el momento."
   },
   {
+    "text": "No se ejecutan bien las venganzas a sangre helada.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n439/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Venganza",
+    "meaning": "La venganza que se toma en el momento de ser insultado, es más perdonable que la que se hace habiendo pasado algún tiempo, en que se ha estado pensando a sangre fría."
+  },
+  {
     "text": "No se entiende eso conmigo.",
     "category": "refran",
     "language": "es",
@@ -19475,6 +19455,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Alabanza",
     "meaning": "Denota que la persona de quien se trata experimentará al cabo el debido castigo o pagará lo que debe."
+  },
+  {
+    "text": "No se le caerá la venera.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n439/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Venera",
+    "meaning": "Reprende al que rehusa hacer una cosa por orgullo, o por creer que cede en mengua de su dignidad."
   },
   {
     "text": "No se liacen pucheros sin tapaderas.",
@@ -21000,7 +20990,7 @@
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n237/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Ciego",
-    "meaning": "Ser extremadamente pobre. CIELO 214 — Si el ciego al ciego adiestra, en la hoya dan entrambos. — V. Si un ciego guia a otro ciego, ambos dan en el hoyo, etc. Si quieres que cante el ciego, dale la paga primero. Dícese de las personas que mandan trabajar sin remunerar el trabajo, y después se quejan si no son servidas como desearan. Si un ciego guía a otro ciego, ambos dan eti el hoyo, o ambos caen en el abismo. Refrán bíblico con el que se advierte, aparte de su sentido recto, que cuando una persona imprudente o indocta es aconsejada o dirigida por otra tal en el manejo de un negocio, el resultado de éste tiene que ser lamentable. Soñaba el ciego que veía, y soñaba lo que quería, o y era lo que deseaba, o y era las ganas que tenía. Denota la facilidad con que algunos se lisonjean de conseguir lo que quieren. Ya veremos, dijo el ciego, y nunca vio. Expresión que se emplea cuando la persona de quien esperamos algo ofrece hacerlo con la frase veremos, suponiendo nosotros que es una evasiva, pues no ha de hacer nada en nuestro favor. En el reino de los ciegos, el que tiene un ojo es rey. — V. En tierra de ciegos, el tuerto es rey. En tierra de ciegos, el tuerto es rey. Denota que con poco que se sepa, basta para sobresalir entre los ignorantes."
+    "meaning": "Ser extremadamente pobre."
   },
   {
     "text": "No tener padre ni madre, ni perro, o ni perrito, que le ladre.",
@@ -21472,7 +21462,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n490/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Apéndice: Agua",
+    "section": "Apéndice: Aire",
     "meaning": "Contestación al refrán ya indicado, Hasta el aire quiere correspondencia (yéase), para expresar lo poco dispuesta que está la interesada a otorgar lo que se le pide."
   },
   {
@@ -22834,7 +22824,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n156/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación",
+    "section": "Obra",
     "meaning": "Lo que uno quiere que llegue a tener efecto, procure ocultarlo de aquel que se lo pueda impedir."
   },
   {
@@ -22844,7 +22834,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n156/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación",
+    "section": "Obra",
     "meaning": "Da a entender que lo que está al cargo de muchos, no se perfecciona porque todos echan fuera de sí el trabajo."
   },
   {
@@ -22854,7 +22844,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n156/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación",
+    "section": "Obra",
     "meaning": "Además de su sentido recto (según el texto de la Doctrina cristiana), tiene el metafórico de darle una lección a uno."
   },
   {
@@ -22864,7 +22854,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n156/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación"
+    "section": "Obra"
   },
   {
     "text": "Obra hecha, dinero, o venta, espera.",
@@ -22873,7 +22863,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n156/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación",
+    "section": "Obra",
     "meaning": "Donde se trabaja, se asegura la utilidad y el provecho. Y también: El que trabaja, gusta de que no se tarde en aprontársele el importe o remuneración del servicio que ha prestado."
   },
   {
@@ -22883,7 +22873,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n156/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación",
+    "section": "Obra",
     "meaning": "Manifiesta que, ejecutada una obra, suele quedar la precisión de hacer otra."
   },
   {
@@ -22932,7 +22922,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n157/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación"
+    "section": "Obra"
   },
   {
     "text": "Obras son amores.",
@@ -22941,7 +22931,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n157/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación"
+    "section": "Obra"
   },
   {
     "text": "Obreros a no ver, dineros a perder.",
@@ -23358,7 +23348,7 @@
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n303/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Chamusquina",
-    "meaning": "Frase empleada cuando se teme que un asunto acabe mal, como una disputa acalorada, etc. — Aplícase también a los discursos, palabras u obras con tendencias heterodoxas. CHANA. — Para lo que es Chana, buena es Juana.— V. Para quien es padre, bástale madre. CHANADA. — Jugarle a uno una chanada. Hacerle una jugarreta; chasquearle, irrogarle a sabiendas algún perjuicio. CHANCLETA. — Ser un chancleta. Dícese de la persona poco hábil en la ejecución de una cosa. CHANCLO. —Desde que te vi con los chanclos de palo, dije para mi: ¡Malo, malo, malo! Da a entender que augura uno mal de alguna persona o cosa, fundado en los antecedentes desfavorables que tiene a la vista. CHANCHO. — Chancho limpio nunca engorda. El que procede recta y honradamente en la administración de caudales, no se enriquece. Quedar uno como un chancho. Comportarse de una manera baja y ruin. Hacer callar a un chancho a azotes. Poner medios inoportunos para conseguir un fin, como ocurre con el cerdo, que mientras más le pegan, másgrita. CHANZA. — En chanza o en veras, con tu amo no partas peras. Encarece el respeto que debe tenerse a los superiores, aunque éstos, por bondad, parezca que dan ciertas confianzas. Entre chanza y broma. — V. Burla burlando, o Entre burla y juego, o En tonode BROMA. Chanzas, cuantas quieras; pero no llegar a las alforjas, que se desmigaja el pan. — V. No hay amigo ni hermano si no hay dinero de mano."
+    "meaning": "Frase empleada cuando se teme que un asunto acabe mal, como una disputa acalorada, etc. — Aplícase también a los discursos, palabras u obras con tendencias heterodoxas."
   },
   {
     "text": "Oler a chotuno.",
@@ -23439,6 +23429,26 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Guisado",
     "meaning": "Prever lo que va a suceder."
+  },
+  {
+    "text": "Olivares, de tu abuelo; higueras, de tu padre, y viñas, de ti mismo.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n169/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Olivar",
+    "meaning": "Indica que los primeros dan más rendimiento cuanto más antiguos son, menos las segundas, debiendo ser uno el que plante las últimas."
+  },
+  {
+    "text": "Olivos, para heredados, pero no comprados.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n169/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Oldvo",
+    "meaning": "Úsase en la Alcarria, con motivo del hielo general que experimentaron dichos árboles en aquella comarca el año de 1619, calamidad que se reprodujo doce años después."
   },
   {
     "text": "Olla cabe tizones, ha menester cobertera; y la moza do hay garzones, la madre sobre ella.",
@@ -24843,7 +24853,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n238/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego",
+    "section": "Cielo",
     "meaning": "Da a entender que todo lo que se hace se sabe, aunque nos parezca que nadie ha sido testigo de la acción."
   },
   {
@@ -25192,6 +25202,15 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Dios",
     "meaning": "Expresa lo ventajosa que es en general la abundancia de las cosas buenas, especialmente si se trata del servicio de Dios."
+  },
+  {
+    "text": "Para lo que es Chana, buena es Juana.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n303/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Chana"
   },
   {
     "text": "Para lo que hemos de estar en este convento, caguémonos dentro.",
@@ -27175,7 +27194,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n422/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Gachas",
+    "section": "Gaitero",
     "meaning": "Aplícase en Aragón a los muy pesados en acabar la faena que traen entre manos. — Cuéntase que para solemnizar las fiestas de cierto lugar, llamaron a los famosos gaiteros de Lumpiaque (otro lugar distante 7 leguas de Zaragoza). Consentidos todos en que lo mejor de la fiesta había de ser el baile, aguardaron con impaciencia a que llegara la noche; se encendieron candiles y velones, se llenó la sala de gente, se prepararon las parejas, y como no empezaba la música, porque los gaiteros no acababan de templar, aburridos los circunstantes, se dispersó la reunión en medio de votos y rechiflas. Lo que no cuenta la historia es si, dado el poco sufrimiento de la gente aragonesa, arrojaron o no por la ventana a aquellos torpes tañedores."
   },
   {
@@ -28217,6 +28236,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Blanco",
     "meaning": "Omitir, no hacer mención de una cosa, en general, deliberadamente. — Agregándole la palabra noche, vale tanto como no haber dormido, no haber pegado los ojos."
+  },
+  {
+    "text": "Pasar hambre por esperar hartura.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n461/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Hambre",
+    "meaning": "Aconseja la perseverancia en aguardar, cuando al fin se ha de hallar el condigno consuelo. — V. Hambre que espera hartura, no es hambre."
   },
   {
     "text": "Pasar la plaza de primo, o de tonto.",
@@ -29295,7 +29324,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n156/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación",
+    "section": "Obra",
     "meaning": "Recomienda al escritor que no escriba de ligero, ni entregue a la publicidad un manuscrito que no haya limado pulcramente."
   },
   {
@@ -29805,6 +29834,15 @@
     "meaning": "Dícese de aquellos que conservan el recuerdo de una ofensa para vengarse en ocasión oportuna."
   },
   {
+    "text": "Perecer, o rabiar, de hambre.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n461/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Hambre"
+  },
+  {
     "text": "Perejil mal sembrado.",
     "category": "refran",
     "language": "es",
@@ -30303,6 +30341,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Pez",
     "meaning": "Dejarse engañar una persona, cayendo incautamente en algún ardid o trampa que se prepara a este fin."
+  },
+  {
+    "text": "Picar en historia una cosa.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n477/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Historia",
+    "meaning": "Tener mayor gravedad y trascendencia de lo que podía imaginarse o al pronto parecía."
   },
   {
     "text": "Picar la retaguardia.",
@@ -31011,6 +31059,15 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Vasija",
     "meaning": "La primera no puede aprovecharse para ningún uso, y la segunda ha perdido todo el mérito que tiene la virginidad en la mujer."
+  },
+  {
+    "text": "Poco veneno tío mata.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n439/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Veneno"
   },
   {
     "text": "Poco y en paz, tmicho se me haz.",
@@ -34951,7 +35008,7 @@
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n172/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Cabeza",
-    "meaning": "Por su dictamen, sin consultar ni tomar consejo de nadie, CABEZA."
+    "meaning": "Por su dictamen, sin consultar ni tomar consejo de nadie,."
   },
   {
     "text": "Por su mal crió Dios, o le nacieron, alas a la hormiga.",
@@ -35567,6 +35624,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Fe",
     "meaning": "Dar asenso a lo que otro dice."
+  },
+  {
+    "text": "presto lo quiere acabar.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n439/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Vengar",
+    "meaning": "Advierte que no se deben tomar las resoluciones atropelladamente, por salir cuanto antes del asunto de que se trate."
   },
   {
     "text": "Presumir de tacón, y pisar con el contrafuerte.",
@@ -37670,7 +37737,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n238/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego",
+    "section": "Cielo",
     "meaning": "Pretender alcanzar algún imposible, o una cosa cualquiera, sin contar con méritos para ello."
   },
   {
@@ -37908,6 +37975,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Tijera",
     "meaning": "Bastante torpemente glosó Clemencín este pasaje del Quijote (parte II, cap. XXXVII), por ignorar que se trataba de un refrán. Dice Doña Rodríguez: «Bien se me alcanza y se me trasluce la ventaja que hace una dueña doncella a una dueña viuda; y quien a nosotros trasquiló, las tijeras le quedaron en la mano.* Lo cual equivale a decir en esta ocasión: Quien a nosotras nos quitó la virginidad, podrá quitársela igualmente a otras. A lo cual repone Sancho: «Con todo eso, hay tanto que trasquilar en las dueñas, según mi barbero, cuanto será mejor no menear el arroz, aunque se pegue. ¿Quién será el guapo que se jacte de haber traducido semejante pasaje a ninguna lengua?"
+  },
+  {
+    "text": "Quien a otros ofende, siempre la venganza teme.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n439/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Venganza",
+    "meaning": "El que no tiene la conciencia tranquila, por haber obrado mal con alguno, teme siempre que quieran cobrarse el daño en igual forma."
   },
   {
     "text": "Quien a solas se aconseja, a solas se remesa, o se desaconseja.",
@@ -38378,7 +38455,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar",
+    "section": "Querer",
     "meaning": "El cariño y la amistad facilita al que lo profesa medios de complacer y dar gusto."
   },
   {
@@ -38823,6 +38900,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Cocer",
     "meaning": "Denota que en todos los cargos y oficios se tienen que padecer ciertas incomodidades que son inevitables."
+  },
+  {
+    "text": "Quien cultiva bien el olivo le ruega que haga fruto.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n169/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Oldvo",
+    "meaning": "Denota lo muy cultivado que necesita ser el olivo para producir fruto."
   },
   {
     "text": "Quien da a tiempo un buen consejo, da mucho más que si diera dinero.",
@@ -39345,6 +39432,15 @@
     "meaning": "Reprende la libertad en hablar sin reflexión, y enseña que las palabras han de ser medidas para que no originen respuestas sensibles o injuriosas.— Véase No digas lo que quieras, y no oirás lo que no quieras."
   },
   {
+    "text": "Quien dice lo que sabe, da lo que tiene y hace lo que puede, no está obligado a más. A nadie se le puede exigir más de lo que sus fuerzas le permitan hacer.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n155/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Obligar"
+  },
+  {
     "text": "Quien dice lo que siente, se expone a sentir lo que dice.",
     "category": "refran",
     "language": "es",
@@ -39458,7 +39554,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n491/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Apéndice: Amistad",
+    "section": "Apéndice: Amor",
     "meaning": "Sátira contra los que miran a la mujer sólo como fin ideal, sin atreverse a propasarse en lo más mínimo."
   },
   {
@@ -39985,5 +40081,45 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Mandado",
     "meaning": "Enseña que se debe remunerar al que trabaja."
+  },
+  {
+    "text": "Quien haga aplicaciones, con su pan se le coma.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n201/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Pan",
+    "meaning": "Manera de expresar que lo que se' satiriza o dice no va contra determinada persona, sino contra la generalidad, dejando a salvo que, si alguno se cree aludido, no culpe al autor de la alusión.. Es el final de la conocidísima fábula de Iriarte, El elefante y otros animales: cY pues no vituperan señaladas personas, quien haga aplicaciones, con su pan se lo coma.»."
+  },
+  {
+    "text": "Quien hambre tiene, con pan sueña.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n461/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Hambre",
+    "meaning": "El que está obsesionado con una idea, en todas partes cree yérsela representada. — V. Quien bueyes ha perdido, cencerros se le antojan."
+  },
+  {
+    "text": "Quien hiere la campana se expone a oír el sonido.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n191/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Campana",
+    "meaning": "El que está cerca de algo molesto tiene que sufrir las consecuencias de ello. — V. El que al cielo escupe, en la cara le cae."
+  },
+  {
+    "text": "Quien hizo el casamiento, hizo el apartamiento.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n223/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Casamiento",
+    "meaning": "Teoría de los que creen que la posesión conyugal enfría el amor."
   }
 ]
