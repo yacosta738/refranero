@@ -11,8 +11,7 @@ if (sayings.length === 0) {
   throw new Error("No hay refranes españoles con fuente HTTPS en los catálogos estáticos");
 }
 
-// Solo la primera tanda va en el HTML: el catálogo completo se sirve como
-// JSON aparte (catalog.json) y se carga diferido en el cliente.
+// Solo la primera tanda va en el HTML; el catálogo completo se carga por fragmentos.
 const initialSayings = sayings.slice(0, COLLECTION_PAGE_SIZE);
 
 const initialSaying = chooseRandom(sayings, null);
@@ -153,7 +152,13 @@ const socialPreview = Astro.site
       </div>
     </header>
 
-    <main id="contenido" tabindex="-1" data-refranero data-catalog-url={`${import.meta.env.BASE_URL}catalog.json`}>
+    <main
+      id="contenido"
+      tabindex="-1"
+      data-refranero
+      data-catalog-manifest-url={`${import.meta.env.BASE_URL}catalog/manifest.json`}
+      data-fallback-catalog={JSON.stringify(initialSayings)}
+    >
       <section id="top" class="quote-hero" data-enter aria-labelledby="hero-h">
         <div class="wrap quote-stage">
           <div class="quote-feature">
@@ -349,7 +354,19 @@ const socialPreview = Astro.site
     <script type="module" src={`${import.meta.env.BASE_URL}assets/motion/motion.js`}></script>
 
     <script>
-      import { COLLECTION_PAGE_SIZE, bindRandomSayingButtons, filterSayings, formatCount, paginateSayings, parseCatalog, sourceLabel } from "../lib/catalog.js";
+      import {
+        COLLECTION_PAGE_SIZE,
+        bindRandomSayingButtons,
+        chunkIndexFor,
+        chooseRandomWithFallback,
+        filterSayingIndices,
+        formatCount,
+        paginateSayings,
+        parseCatalog,
+        pickWeightedIndex,
+        sayingSearchText,
+        sourceLabel,
+      } from "../lib/catalog.js";
 
       const root = document.querySelector<HTMLElement>("[data-refranero]");
       const quote = root?.querySelector<HTMLElement>("[data-quote]");
@@ -359,161 +376,364 @@ const socialPreview = Astro.site
       const quoteCollection = root?.querySelector<HTMLElement>("[data-quote-collection]");
       const buttons = document.querySelectorAll<HTMLButtonElement>("[data-next]");
 
-      // El catálogo completo llega como JSON aparte con carga diferida; la
-      // primera tanda y el refrán inicial ya vienen en el HTML.
-      const catalogUrl = root?.dataset.catalogUrl;
-      const catalogPromise = catalogUrl
-        ? fetch(catalogUrl)
+      // El catálogo viaja troceado (catalog/manifest.json + chunk-N.json):
+      // al entrar solo se descarga el manifiesto (cientos de bytes). El
+      // aleatorio y cada tanda piden su trozo; la búsqueda descarga todos
+      // los trozos en paralelo la primera vez y luego filtra con el texto
+      // normalizado cacheado, sin renormalizar en cada tecla.
+      type Saying = ReturnType<typeof parseCatalog>[number];
+      type Manifest = {
+        total: number;
+        chunkSize: number;
+        chunks: number;
+        segments: { source: string; start: number; count: number }[];
+      };
+
+      const fallbackCatalog = (() => {
+        try {
+          return parseCatalog(JSON.parse(root?.dataset.fallbackCatalog ?? "null"));
+        } catch {
+          return [];
+        }
+      })();
+      let hasRenderedRandom = false;
+      const showSaying = (saying: Saying) => {
+        if (!quote || !blockquote || !source) return;
+        quote.textContent = saying.text;
+        if (quoteMeaning) {
+          quoteMeaning.textContent = saying.meaning ?? "";
+          quoteMeaning.hidden = !saying.meaning;
+        }
+        if (quoteCollection) {
+          quoteCollection.textContent = [saying.collection, saying.section].filter(Boolean).join(" · ");
+          quoteCollection.hidden = !saying.collection;
+        }
+        blockquote.setAttribute("cite", saying.source_url);
+        source.href = saying.source_url;
+        source.textContent = `Consultar ${sourceLabel(saying.source)}`;
+
+        if (hasRenderedRandom && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+          blockquote.animate(
+            [
+              { opacity: 0.35, transform: "translateY(0.5rem)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+          );
+        }
+        hasRenderedRandom = true;
+      };
+      const showFallbackSaying = () => {
+        const fallback = chooseRandomWithFallback([], fallbackCatalog, quote?.textContent ?? null);
+        if (fallback) showSaying(fallback);
+      };
+
+      const manifestUrl = root?.dataset.catalogManifestUrl;
+      const chunkUrl = (index: number) =>
+        manifestUrl ? manifestUrl.replace(/manifest\.json$/, `chunk-${index}.json`) : null;
+
+      const manifestPromise: Promise<Manifest | null> = manifestUrl
+        ? fetch(manifestUrl)
             .then((response) => (response.ok ? response.json() : null))
-            .then((serialized) => parseCatalog(serialized))
-            .catch(() => [])
-        : Promise.resolve([]);
+            .catch(() => null)
+        : Promise.resolve(null);
 
-      catalogPromise.then((catalog) => {
-        if (root && quote && blockquote && source && buttons.length > 0 && catalog.length > 0) {
-          let isInitialSaying = true;
-          const renderSaying = (saying: (typeof catalog)[number]) => {
-            quote.textContent = saying.text;
-            if (quoteMeaning) {
-              quoteMeaning.textContent = saying.meaning ?? "";
-              quoteMeaning.hidden = !saying.meaning;
-            }
-            if (quoteCollection) {
-              quoteCollection.textContent = [saying.collection, saying.section].filter(Boolean).join(" · ");
-              quoteCollection.hidden = !saying.collection;
-            }
-            blockquote.setAttribute("cite", saying.source_url);
-            source.href = saying.source_url;
-            source.textContent = `Consultar ${sourceLabel(saying.source)}`;
+      const chunkCache = new Map<number, Promise<Saying[]>>();
+      const entryCache = new Map<number, Saying>();
+      let fullCatalog: Saying[] | null = null;
+      let fullCatalogPromise: Promise<Saying[]> | null = null;
 
-            if (!isInitialSaying && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-              blockquote.animate(
-                [
-                  { opacity: 0.35, transform: "translateY(0.5rem)" },
-                  { opacity: 1, transform: "translateY(0)" },
-                ],
-                { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-              );
+      const loadChunk = (index: number): Promise<Saying[]> => {
+        let pending = chunkCache.get(index);
+        if (!pending) {
+          const url = chunkUrl(index);
+          pending = url
+            ? fetch(url).then((response) => {
+                if (!response.ok) throw new Error(`chunk ${index}: HTTP ${response.status}`);
+                return response.json();
+              }).then((serialized) => parseCatalog(serialized))
+            : Promise.reject(new Error("sin manifiesto de catálogo"));
+          // Un fallo no se cachea: la siguiente petición reintenta en vez
+          // de tratar el trozo como vacío para siempre.
+          pending.catch(() => {
+            if (chunkCache.get(index) === pending) chunkCache.delete(index);
+          });
+          chunkCache.set(index, pending);
+        }
+        return pending;
+      };
+
+      const loadEntry = async (manifest: Manifest, position: number): Promise<Saying | null> => {
+        const cached = entryCache.get(position);
+        if (cached) return cached;
+        const chunkIndex = chunkIndexFor(position, manifest.chunkSize);
+        const chunk = await loadChunk(chunkIndex).catch(() => null);
+        if (!chunk) return null;
+        chunk.forEach((entry, offset) => {
+          entryCache.set(chunkIndex * manifest.chunkSize + offset, entry);
+        });
+        return entryCache.get(position) ?? null;
+      };
+
+      const loadFullCatalog = (manifest: Manifest): Promise<Saying[]> => {
+        if (fullCatalog) return Promise.resolve(fullCatalog);
+        if (!fullCatalogPromise) {
+          fullCatalogPromise = (async () => {
+            const chunks: Saying[][] = new Array(manifest.chunks);
+            let next = 0;
+            const workers = Array.from({ length: Math.min(6, manifest.chunks) }, async () => {
+              while (next < manifest.chunks) {
+                const index = next;
+                next += 1;
+                chunks[index] = await loadChunk(index);
+              }
+            });
+            await Promise.all(workers);
+            // Solo se confirma el catálogo completo si cada trozo trae
+            // exactamente las entradas de su tramo: un trozo corto
+            // desplazaría las posiciones globales que devuelve la
+            // búsqueda y loadEntry pintaría refranes ajenos.
+            const complete = chunks.every(
+              (chunk, index) =>
+                chunk.length ===
+                Math.min(manifest.chunkSize, manifest.total - index * manifest.chunkSize),
+            );
+            if (!complete) throw new Error("catálogo incompleto");
+            fullCatalog = chunks.flat();
+            // Precalienta la caché de texto normalizado una sola vez.
+            for (const entry of fullCatalog) sayingSearchText(entry);
+            return fullCatalog;
+          })();
+          // Si la descarga falla, no se cachea la promesa: la próxima
+          // búsqueda reintenta en vez de heredar el fallo.
+          fullCatalogPromise.catch(() => {
+            fullCatalogPromise = null;
+          });
+        }
+        return fullCatalogPromise;
+      };
+
+      manifestPromise.then((manifest) => {
+        if (!manifest || manifest.total === 0 || !Array.isArray(manifest.segments) || manifest.segments.length === 0) {
+          if (quote && buttons.length > 0 && fallbackCatalog.length > 0) {
+            bindRandomSayingButtons(Array.from(buttons), fallbackCatalog, () => quote.textContent, showSaying);
+            for (const button of buttons) {
+              if (button.hasAttribute("data-scroll-to-quote")) {
+                button.addEventListener("click", () => {
+                  blockquote?.scrollIntoView({
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                    block: "center",
+                  });
+                  blockquote?.focus({ preventScroll: true });
+                });
+              }
+            }
+          }
+          return;
+        }
+
+        if (root && quote && blockquote && source && buttons.length > 0) {
+          const updateSaying = async () => {
+            // Sorteo ponderado por fuente desde el manifiesto; solo se
+            // descarga el trozo que contiene la posición sorteada.
+            for (let attempt = 0; attempt < 4; attempt += 1) {
+              const position = pickWeightedIndex(manifest.segments);
+              if (position < 0) {
+                showFallbackSaying();
+                return;
+              }
+              const next = await loadEntry(manifest, position);
+              if (!next) {
+                showFallbackSaying();
+                return;
+              }
+              if (next && next.text !== quote.textContent) {
+                showSaying(next);
+                return;
+              }
+              if (next && attempt === 3) showSaying(next);
             }
           };
 
-          bindRandomSayingButtons(Array.from(buttons), catalog, () => quote.textContent, renderSaying);
-          isInitialSaying = false;
-
           for (const button of buttons) {
-            if (button.hasAttribute("data-scroll-to-quote")) {
-              button.addEventListener("click", () => {
+            button.hidden = false;
+            button.addEventListener("click", () => {
+              void updateSaying();
+              if (button.hasAttribute("data-scroll-to-quote")) {
                 blockquote.scrollIntoView({
                   behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
                   block: "center",
                 });
                 blockquote.focus({ preventScroll: true });
-              });
+              }
+            });
+          }
+          // Sorteo por visita: el refrán prerenderizado es fijo en el
+          // build estático; sin esto, cada visita vería el mismo hasta
+          // hacer clic o hasta el siguiente despliegue.
+          void updateSaying();
+        }
+
+        const searchInput = document.querySelector<HTMLInputElement>("[data-collection-search-input]");
+        const searchCount = document.querySelector<HTMLElement>("[data-collection-search-count]");
+        const searchEmpty = document.querySelector<HTMLElement>("[data-collection-empty]");
+        const sayingList = document.querySelector<HTMLUListElement>("[data-saying-list]");
+        const moreButton = document.querySelector<HTMLButtonElement>("[data-collection-more]");
+        const moreHint = document.querySelector<HTMLElement>("[data-collection-more-hint]");
+        const clearButtons = document.querySelectorAll<HTMLButtonElement>("[data-collection-search-clear]");
+
+        if (searchInput && searchCount && searchEmpty && sayingList && moreButton) {
+          const total = manifest.total;
+          // Posiciones que coinciden: null = colección entera en orden.
+          let matches: number[] | null = null;
+          let shown = COLLECTION_PAGE_SIZE;
+          let renderToken = 0;
+
+          const renderSaying = (saying: Saying) => {
+            const item = document.createElement("li");
+            item.className = "saying-list__item";
+            item.tabIndex = -1;
+
+            const body = document.createElement("div");
+            body.className = "saying-list__body";
+
+            const text = document.createElement("p");
+            text.textContent = saying.text;
+            body.append(text);
+
+            if (saying.meaning) {
+              const meaning = document.createElement("p");
+              meaning.className = "saying-list__meaning";
+              meaning.textContent = saying.meaning;
+              body.append(meaning);
             }
-          }
-        }
 
-      const searchInput = document.querySelector<HTMLInputElement>("[data-collection-search-input]");
-      const searchCount = document.querySelector<HTMLElement>("[data-collection-search-count]");
-      const searchEmpty = document.querySelector<HTMLElement>("[data-collection-empty]");
-      const sayingList = document.querySelector<HTMLUListElement>("[data-saying-list]");
-      const moreButton = document.querySelector<HTMLButtonElement>("[data-collection-more]");
-      const moreHint = document.querySelector<HTMLElement>("[data-collection-more-hint]");
-      const clearButtons = document.querySelectorAll<HTMLButtonElement>("[data-collection-search-clear]");
+            if (saying.collection) {
+              const meta = document.createElement("p");
+              meta.className = "saying-list__meta";
+              meta.textContent = [saying.collection, saying.section].filter(Boolean).join(" · ");
+              body.append(meta);
+            }
 
-      if (searchInput && searchCount && searchEmpty && sayingList && moreButton && catalog.length > 0) {
-        const total = catalog.length;
-        let matches = catalog;
-        let shown = COLLECTION_PAGE_SIZE;
+            const link = document.createElement("a");
+            link.className = "link";
+            link.href = saying.source_url;
+            link.setAttribute("aria-label", `Consultar ${sourceLabel(saying.source)} sobre «${saying.text}»`);
+            link.textContent = `Consultar ${sourceLabel(saying.source)}`;
 
-        const renderSaying = (saying: (typeof catalog)[number]) => {
-          const item = document.createElement("li");
-          item.className = "saying-list__item";
-          item.tabIndex = -1;
+            item.append(body, link);
+            return item;
+          };
 
-          const body = document.createElement("div");
-          body.className = "saying-list__body";
+          const renderCollection = async () => {
+            const token = ++renderToken;
+            const matchCount = matches === null ? total : matches.length;
+            const visiblePositions =
+              matches === null
+                ? Array.from({ length: Math.min(shown, total) }, (_, index) => index)
+                : matches.slice(0, shown);
+            const entries = await Promise.all(
+              visiblePositions.map((position) => loadEntry(manifest, position)),
+            );
+            if (token !== renderToken) return;
+            const visible = entries.filter((entry): entry is Saying => entry !== null);
+            if (visible.length < visiblePositions.length && sayingList.children.length > 0) {
+              // Descarga incompleta: se conserva lo ya mostrado (p. ej. la
+              // primera tanda renderizada en servidor) en vez de vaciar la
+              // lista, y se avisa de que se puede reintentar.
+              searchCount.textContent =
+                "No se pudo cargar toda la colección; inténtalo de nuevo.";
+              return;
+            }
+            const page = paginateSayings(
+              Array.from({ length: matchCount }),
+              shown,
+            );
+            sayingList.replaceChildren(...visible.map(renderSaying));
+            searchCount.textContent =
+              matches === null
+                ? `Mostrando ${formatCount(visible.length)} de ${formatCount(total)} refranes`
+                : `${formatCount(matchCount)} de ${formatCount(total)} refranes · mostrando ${formatCount(visible.length)}`;
+            searchEmpty.hidden = matchCount !== 0;
+            moreButton.hidden = !page.hasMore;
+            if (moreHint) {
+              moreHint.textContent = page.hasMore
+                ? `Quedan ${formatCount(page.remaining)} por mostrar`
+                : matchCount > COLLECTION_PAGE_SIZE
+                  ? "Ya estás viendo todos los refranes que coinciden."
+                  : "";
+            }
+            for (const button of clearButtons) {
+              if (button.closest("[data-collection-search]")) {
+                button.hidden = searchInput.value.trim().length === 0;
+              }
+            }
+          };
 
-          const text = document.createElement("p");
-          text.textContent = saying.text;
-          body.append(text);
+          const applySearch = async () => {
+            const query = searchInput.value.trim();
+            shown = COLLECTION_PAGE_SIZE;
+            if (query.length === 0) {
+              matches = null;
+              await renderCollection();
+              return;
+            }
+            // Invalida cualquier render de colección pendiente: si termina
+            // después de esta búsqueda no debe sobrescribir su resultado
+            // ni el aviso de error de descarga.
+            renderToken += 1;
+            if (!fullCatalog) {
+              searchCount.textContent = "Cargando la colección para buscar…";
+            }
+            let catalog: Saying[];
+            try {
+              catalog = await loadFullCatalog(manifest);
+            } catch {
+              // Descarga incompleta: se avisa y la próxima tecla
+              // reintenta; nunca se busca sobre un catálogo compactado.
+              if (searchInput.value.trim() === query) {
+                searchCount.textContent =
+                  "No se pudo descargar la colección completa para buscar; inténtalo de nuevo.";
+              }
+              return;
+            }
+            // Si el usuario siguió escribiendo mientras cargaba, manda la
+            // última consulta, no esta.
+            if (searchInput.value.trim() !== query) return;
+            matches = filterSayingIndices(catalog, query);
+            await renderCollection();
+          };
 
-          if (saying.meaning) {
-            const meaning = document.createElement("p");
-            meaning.className = "saying-list__meaning";
-            meaning.textContent = saying.meaning;
-            body.append(meaning);
-          }
-
-          if (saying.collection) {
-            const meta = document.createElement("p");
-            meta.className = "saying-list__meta";
-            meta.textContent = [saying.collection, saying.section].filter(Boolean).join(" · ");
-            body.append(meta);
-          }
-
-          const link = document.createElement("a");
-          link.className = "link";
-          link.href = saying.source_url;
-          link.setAttribute("aria-label", `Consultar ${sourceLabel(saying.source)} sobre «${saying.text}»`);
-          link.textContent = `Consultar ${sourceLabel(saying.source)}`;
-
-          item.append(body, link);
-          return item;
-        };
-
-        const renderCollection = () => {
-          const page = paginateSayings(matches, shown);
-          sayingList.replaceChildren(...page.visible.map(renderSaying));
-          searchCount.textContent =
-            matches.length === total
-              ? `Mostrando ${formatCount(page.visible.length)} de ${formatCount(total)} refranes`
-              : `${formatCount(matches.length)} de ${formatCount(total)} refranes · mostrando ${formatCount(page.visible.length)}`;
-          searchEmpty.hidden = matches.length !== 0;
-          moreButton.hidden = !page.hasMore;
-          if (moreHint) {
-            moreHint.textContent = page.hasMore
-              ? `Quedan ${formatCount(page.remaining)} por mostrar`
-              : matches.length > COLLECTION_PAGE_SIZE
-                ? "Ya estás viendo todos los refranes que coinciden."
-                : "";
-          }
+          searchInput.addEventListener("input", () => {
+            void applySearch();
+          });
+          document
+            .querySelector("[data-collection-search]")
+            ?.addEventListener("submit", (event) => event.preventDefault());
           for (const button of clearButtons) {
-            if (button.closest("[data-collection-search]")) button.hidden = searchInput.value.trim().length === 0;
+            button.addEventListener("click", () => {
+              searchInput.value = "";
+              void applySearch();
+              searchInput.focus();
+            });
           }
-        };
-
-        const applySearch = () => {
-          matches = filterSayings(catalog, searchInput.value);
-          shown = COLLECTION_PAGE_SIZE;
-          renderCollection();
-        };
-
-        searchInput.addEventListener("input", applySearch);
-        document.querySelector("[data-collection-search]")?.addEventListener("submit", (event) => event.preventDefault());
-        for (const button of clearButtons) {
-          button.addEventListener("click", () => {
-            searchInput.value = "";
-            applySearch();
-            searchInput.focus();
+          moreButton.addEventListener("click", () => {
+            const firstNew = shown;
+            shown += COLLECTION_PAGE_SIZE;
+            void renderCollection().then(() => {
+              const firstNewItem = sayingList.children[firstNew];
+              if (firstNewItem instanceof HTMLElement) {
+                firstNewItem.focus({ preventScroll: true });
+              }
+              firstNewItem?.scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                block: "center",
+              });
+            });
           });
+
+          void renderCollection();
         }
-        moreButton.addEventListener("click", () => {
-          const firstNew = shown;
-          shown += COLLECTION_PAGE_SIZE;
-          renderCollection();
-          const firstNewItem = sayingList.children[firstNew];
-          if (firstNewItem instanceof HTMLElement) {
-            firstNewItem.focus({ preventScroll: true });
-          }
-          firstNewItem?.scrollIntoView({
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-            block: "center",
-          });
-        });
-
-        renderCollection();
-      }
       });
 
       const localizePauseControl = (control: HTMLButtonElement) => {
