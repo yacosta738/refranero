@@ -92,9 +92,9 @@ const OCR_FIXES = [
   // las reglas interrogativas exigen «?» de cierre (con lookahead al
   // resto de la cadena) y van antes que las exclamativas genéricas.
   [/^[-*]\s*/, ""],
-  [/^[cflr]-\s*(?=[A-ZÁÉÍÓÚÑÜ][^.!?…]*\?)/, "¿"],
+  [/^[cflr]-\s*(?=[A-ZÁÉÍÓÚÑÜ](?:[^.!?…]|\.{2,})*\?)/, "¿"],
   [/^[fij]\s+(?=Qué|Quién|Cuándo|Cómo|Dónde|Cuál|Cuánto)/, "¿"],
-  [/^[ij](?=(?:Qué|Quién|Cuándo|Cómo|Dónde|Cuál|Cuánto)[^.!?…]*\?)/, "¿"],
+  [/^[ij](?=(?:Qué|Quién|Cuándo|Cómo|Dónde|Cuál|Cuánto)(?:[^.!?…]|\.{2,})*\?)/, "¿"],
   [/^[fij]\s+(?=[A-ZÁÉÍÓÚÑÜ])/, "¡"],
   [/^[ij](?=[A-ZÁÉÍÓÚÑÜ])/, "¡"],
   [/^[ait]SV\b/, "Si"],

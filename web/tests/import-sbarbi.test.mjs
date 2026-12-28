@@ -30,6 +30,11 @@ test("la apertura interrogativa mal leída se corrige a ¿ y no a ¡", () => {
   // manda el signo de cierre.
   assert.equal(cleanEntry(raw("iQué buen manjar!"), stats())?.text, "¡Qué buen manjar!");
   assert.equal(cleanEntry(raw("jQué buen manjar!"), stats())?.text, "¡Qué buen manjar!");
+  // Los puntos suspensivos internos no rompen la interrogación.
+  assert.equal(
+    cleanEntry(raw("c- Qué..., ni qué rábano frito?"), stats())?.text,
+    "¿Qué..., ni qué rábano frito?",
+  );
 });
 
 test("la glosa pegada tras punto se separa aunque no empiece con verbo de glosa", () => {
