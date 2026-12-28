@@ -19,3 +19,9 @@
 
 ## Agent instructions
 - Root `AGENTS.md` and other tool entrypoints are generated symlinks to this tracked file by AgentSync. Edit `.agents/AGENTS.md`, not the generated links.
+
+## Pull requests
+- Escribe los títulos y las descripciones de los PR en inglés.
+- Para cambios visuales, incluye capturas reales de antes y después en el PR, con el mismo viewport y condiciones. Sigue la skill `pr-creator`; si no se pueden obtener o adjuntar, declara la limitación y no inventes evidencia.
+- Para otros tipos de cambios, selecciona evidencia proporcional al cambio según la skill `pr-creator`.
+- Sigue la guía de `https://github.com/yacosta738/agent-harness/blob/main/skills/github/pr-creator/SKILL.md` para plantilla, evaluación de revisión y presentación de evidencia.
