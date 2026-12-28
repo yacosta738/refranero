@@ -4094,16 +4094,6 @@
     "meaning": "Aplícase cuando, al estar hablando de un asunto cualquiera, interviene otra persona con un despropósito que no tiene nada que ver con lo que se decía o era objeto de la conversación."
   },
   {
-    "text": "¿Qué..., ni qué rábano frito?",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n292/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ráb Ano",
-    "meaning": "Expresa que aquello con que nos arguyen, no es, ni por pienso, lo que debe ser. El pueblo bajo da a entender lo mismo, con su fraseología soez, en términos que a nosotros nos está vedado el recoger aquí."
-  },
-  {
     "text": "¿Que' le va el culo al pulso?",
     "category": "refran",
     "language": "es",
@@ -4200,6 +4190,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Salud",
     "meaning": "Da a entender que el interesado es quien suele ver más claro, por lo que le importa, que los que le aconsejan."
+  },
+  {
+    "text": "¿Quién te enriqueció?",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n374/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Enriquecer",
+    "meaning": "Quien te gobernó. Los buenos administradores suelen aumentar los bienes que se les confían."
   },
   {
     "text": "¿Quien te trasquiló, que las orejas te dejó?",
@@ -8716,13 +8716,14 @@
     "meaning": "Fórmula de consolación para el que ha sufrido una contrariedad o desgracia."
   },
   {
-    "text": "A los alentados favorece la fortuna. — V '. Quien no se aventura no pasa la mar.",
+    "text": "A los alentados favorece la fortuna. — V '.",
     "category": "refran",
     "language": "es",
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n53/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Alentado"
+    "section": "Alentado",
+    "meaning": "Quien no se aventura no pasa la mar."
   },
   {
     "text": "A los amos y a los enemigos, comellos y roellos.",
@@ -12261,14 +12262,14 @@
     "meaning": "Manera de disculpar el que no haya lo que se pide."
   },
   {
-    "text": "Acabóse la obra. Da a entender la terminación de una cosa, no sólo material sino moral.",
+    "text": "Acabóse la obra.",
     "category": "refran",
     "language": "es",
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n155/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Obra",
-    "meaning": "El que tu obra corrige, te ilustra y no te aflige; mas si a tu persona zurra, te aflige y se deslustra. Consejo dado a los críticos, a quienes enseña quejuzguen las obras, pero que no desciendan al terreno personal, por ser impropio de personas de buena educación: una cosa es la creación artística o literaria y otra la vida privada del que la produce. Es obra de misericordia perdonar las injurias. Empléase para aplacar al que está muy enojado contra el que le ha ofendido."
+    "meaning": "Da a entender la terminación de una cosa, no sólo material sino moral. El que tu obra corrige, te ilustra y no te aflige; mas si a tu persona zurra, te aflige y se deslustra. Consejo dado a los críticos, a quienes enseña quejuzguen las obras, pero que no desciendan al terreno personal, por ser impropio de personas de buena educación: una cosa es la creación artística o literaria y otra la vida privada del que la produce. Es obra de misericordia perdonar las injurias. Empléase para aplacar al que está muy enojado contra el que le ha ofendido."
   },
   {
     "text": "Acabóse... la misa de doce.",
@@ -28199,6 +28200,16 @@
     "meaning": "Locución familiar con que se da a entender que alguna cosa no es tan despreciable como se piensa, y que por lo tanto se halla muy lejos de deber ser comparada con la borra, hez o sedidimento que forman algunos líquidos, en el fondo."
   },
   {
+    "text": "c- Qué..., ni qué rábano frito?",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n292/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Ráb Ano",
+    "meaning": "Expresa que aquello con que nos arguyen, no es, ni por pienso, lo que debe ser. El pueblo bajo da a entender lo mismo, con su fraseología soez, en términos que a nosotros nos está vedado el recoger aquí."
+  },
+  {
     "text": "Caballo que alcanza, revienta o pasa.",
     "category": "refran",
     "language": "es",
@@ -32558,16 +32569,6 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Apéndice: Chancho",
     "meaning": "Aplícase a la persona que, habiendo cometido una villanía, quiere, para disculparse, culpar de ella a otros. — Es refrán chileno."
-  },
-  {
-    "text": "Chancho limpio nunca engorda. El que procede recta y honradamente en la administración de caudales, no se enriquece.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n303/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Chancho",
-    "meaning": "Quedar uno como un chancho. Comportarse de una manera baja y ruin. Hacer callar a un chancho a azotes. Poner medios inoportunos para conseguir un fin, como ocurre con el cerdo, que mientras más le pegan, másgrita."
   },
   {
     "text": "Chancho, chancho, que no da manteca.",

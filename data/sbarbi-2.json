@@ -23031,6 +23031,16 @@
     "meaning": "Aparte de significar que los frailes recogen de todo, pero con preferencia de lo mejor, indica que el que solicita una cosa determinada, acepta otra cualquiera siendo de más calidad, aunque no la haya pedido."
   },
   {
+    "text": "El fraile que no la pega a la entrada, la pega a la salida.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n412/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Fraile",
+    "meaning": "Dícese también: El fraile y la muía, cuando no pega?i la coz a la entrada, la pegan a la salida. Indica que no debe uno fiarse mucho de unos ni de otras."
+  },
+  {
     "text": "El frío sabe a quien se arrima.",
     "category": "refran",
     "language": "es",
@@ -28756,13 +28766,14 @@
     "section": "Carreta"
   },
   {
-    "text": "El que quiere cal, tiene que cocerla. V. El que algo quiere, algo le cuesta.",
+    "text": "El que quiere cal, tiene que cocerla. V.",
     "category": "refran",
     "language": "es",
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n180/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Cal"
+    "section": "Cal",
+    "meaning": "El que algo quiere, algo le cuesta."
   },
   {
     "text": "El que quiere honrar a María, no pregunta por su día.",
@@ -32385,14 +32396,14 @@
     "meaning": "Denota que en el reino de Castilla el hijo sigue la nobleza de su padre, aunque sea plebeya la madre."
   },
   {
-    "text": "En chanza o en veras, con tu amo no partas peras. Encarece el respeto que debe tenerse a los superiores, aunque éstos, por bondad, parezca que dan ciertas confianzas.",
+    "text": "En chanza o en veras, con tu amo no partas peras.",
     "category": "refran",
     "language": "es",
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n303/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Chanza",
-    "meaning": "Entre chanza y broma. — V. Burla burlando, o Entre burla y juego, o En tonode BROMA. Chanzas, cuantas quieras; pero no llegar a las alforjas, que se desmigaja el pan. — V. No hay amigo ni hermano si no hay dinero de mano."
+    "meaning": "Encarece el respeto que debe tenerse a los superiores, aunque éstos, por bondad, parezca que dan ciertas confianzas. Entre chanza y broma. — V. Burla burlando, o Entre burla y juego, o En tonode BROMA. Chanzas, cuantas quieras; pero no llegar a las alforjas, que se desmigaja el pan. — V. No hay amigo ni hermano si no hay dinero de mano."
   },
   {
     "text": "En chica casa gran hombre cabe.",
@@ -40044,15 +40055,5 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Jubón",
     "meaning": "Dícese burlescamente de aquel que se jacta de poseer alguna cosa que no le puede servir por no tenerla a mano; o de tener algún pariente acomodado que, por residir lejos o por cualquier otra causa, no se acuerda de él."
-  },
-  {
-    "text": "Eso es lo mismo que ladrar a la luna.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n561/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Luna",
-    "meaning": "Dícese del que amenaza a aquel a quien no puede ofender, como sucede con los perros que, ofendidos por la claridad de ese astro, se desatan en ladridos contra él al ver la impotencia en que se encuentran de morderle. — Dice un proverbio latino a este propósito: Quo plus lucet luna, magis latrat molossus."
   }
 ]
