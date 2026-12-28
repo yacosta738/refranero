@@ -3,6 +3,8 @@ import test from "node:test";
 import { COLLECTION_PAGE_SIZE, chooseRandom, combineCatalogs, filterSayings, filterSpanishRefranes, formatCount, normalizeSearchText, paginateSayings, parseCatalog, sayingSearchText, sourceLabel } from "../src/lib/catalog.js";
 import cervantesvirtual from "../../data/cervantesvirtual.json" with { type: "json" };
 import seed from "../../data/seed.json" with { type: "json" };
+import wikcionario from "../../data/wikcionario.json" with { type: "json" };
+import wikiquote from "../../data/wikiquote.json" with { type: "json" };
 import wiktionary from "../../data/wiktionary.json" with { type: "json" };
 
 const spanish = {
@@ -38,12 +40,27 @@ test("la web incluye todas las entradas españolas de categoría refran de la se
   assert.deepEqual(filterSpanishRefranes(parseCatalog(seed)), expected);
 });
 
-test("la colección web combina la semilla, Wiktionary y Cervantes Virtual", () => {
+test("la colección web combina la semilla, Wiktionary, Cervantes Virtual, Wikiquote y Wikcionario", () => {
   const expectedSeed = seed.filter((entry) => entry.language === "es" && entry.category === "refran");
-  const catalog = combineCatalogs(seed, wiktionary, cervantesvirtual);
+  const catalog = combineCatalogs(seed, wiktionary, cervantesvirtual, wikiquote, wikcionario);
 
-  assert.equal(catalog.length, expectedSeed.length + wiktionary.length + cervantesvirtual.length);
-  assert.deepEqual(catalog.slice(-cervantesvirtual.length), cervantesvirtual);
+  assert.equal(
+    catalog.length,
+    expectedSeed.length + wiktionary.length + cervantesvirtual.length + wikiquote.length + wikcionario.length,
+  );
+  assert.equal(catalog.length, 7829);
+  assert.deepEqual(catalog.slice(-wikcionario.length), wikcionario);
+});
+
+test("los catálogos de Wikiquote y Wikcionario conservan entradas únicas y sus fuentes", () => {
+  assert.equal(wikiquote.length, 6220);
+  assert.equal(new Set(wikiquote.map((entry) => entry.text)).size, wikiquote.length);
+  assert.ok(wikiquote.every((entry) => entry.source === "wikiquote"));
+  assert.ok(wikiquote.every((entry) => entry.source_url.startsWith("https://es.wikiquote.org/wiki/")));
+  assert.equal(wikcionario.length, 181);
+  assert.equal(new Set(wikcionario.map((entry) => entry.text)).size, wikcionario.length);
+  assert.ok(wikcionario.every((entry) => entry.source === "wikcionario"));
+  assert.ok(wikcionario.every((entry) => entry.source_url.startsWith("https://es.wiktionary.org/wiki/")));
 });
 
 test("el catálogo de Cervantes Virtual conserva sus entradas únicas y sus fuentes", () => {
@@ -78,6 +95,8 @@ test("las fuentes conocidas tienen un nombre legible y la fuente desconocida con
   assert.equal(sourceLabel("cervantes_virtual"), "Cervantes Virtual");
   assert.equal(sourceLabel("cvc"), "CVC / Wayback");
   assert.equal(sourceLabel("wiktionary"), "Wiktionary");
+  assert.equal(sourceLabel("wikiquote"), "Wikiquote");
+  assert.equal(sourceLabel("wikcionario"), "Wikcionario");
   assert.equal(sourceLabel("other"), "Fuente registrada");
 });
 

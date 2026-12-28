@@ -53,6 +53,10 @@ export function sourceLabel(source) {
       return "CVC / Wayback";
     case "wiktionary":
       return "Wiktionary";
+    case "wikiquote":
+      return "Wikiquote";
+    case "wikcionario":
+      return "Wikcionario";
     default:
       return "Fuente registrada";
   }

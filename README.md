@@ -106,7 +106,7 @@ cargo run -- stats
 
 ## Aplicación web
 
-La web estática se ejecuta con Astro y combina los refranes españoles de categoría `refran` de `data/seed.json`, la instantánea de Wiktionary en `data/wiktionary.json` y las colecciones de la Biblioteca Virtual Miguel de Cervantes en `data/cervantesvirtual.json` (1.174 refranes de cinco colecciones, recopilados el 27 de diciembre de 2026; atribución en [`data/cervantesvirtual-attribution.md`](data/cervantesvirtual-attribution.md)). No lee la base de datos SQLite de cada instalación del CLI; los cambios a los datos aparecen después de reconstruir el sitio. `data/wiktionary.json` contiene 247 títulos de la categoría de refranes españoles de Wiktionary, obtenidos mediante la API de MediaWiki el 27 de diciembre de 2026. Para actualizar la instantánea, ejecuta `node scripts/import-wiktionary.mjs` desde la raíz; el sitio no consulta la red durante el build. La atribución y la licencia de esos datos están documentadas en [`data/wiktionary-attribution.md`](data/wiktionary-attribution.md). Desde la raíz del repo, instala las dependencias con `pnpm install`.
+La web estática se ejecuta con Astro y combina los refranes españoles de categoría `refran` de `data/seed.json`, la instantánea de Wiktionary en `data/wiktionary.json`, las colecciones de la Biblioteca Virtual Miguel de Cervantes en `data/cervantesvirtual.json` (1.174 refranes de cinco colecciones, recopilados el 27 de diciembre de 2026; atribución en [`data/cervantesvirtual-attribution.md`](data/cervantesvirtual-attribution.md)) y los catálogos de Wikiquote y Wikcionario en `data/wikiquote.json` y `data/wikcionario.json` (6.220 + 181 refranes netos nuevos, importados el 28 de diciembre de 2026 con deduplicación contra el resto del catálogo; atribución en [`data/wikiquote-attribution.md`](data/wikiquote-attribution.md)). El catálogo completo (7.829 refranes) se sirve como JSON estático aparte en `catalog.json` con carga diferida, en vez de embebido en el HTML. No lee la base de datos SQLite de cada instalación del CLI; los cambios a los datos aparecen después de reconstruir el sitio. `data/wiktionary.json` contiene 247 títulos de la categoría de refranes españoles de Wiktionary, obtenidos mediante la API de MediaWiki el 27 de diciembre de 2026. Para actualizar la instantánea, ejecuta `node scripts/import-wiktionary.mjs` desde la raíz; la de Wikiquote/Wikcionario se regenera con `node scripts/import-wikiquote.mjs`; el sitio no consulta la red durante el build. La atribución y la licencia de esos datos están documentadas en [`data/wiktionary-attribution.md`](data/wiktionary-attribution.md). Desde la raíz del repo, instala las dependencias con `pnpm install`.
 
 ```sh
 just web-dev
@@ -678,16 +678,18 @@ to Docker Hub and GHCR. The publish steps are drawn in the
 - [Wayback Machine availability API](https://archive.org/wayback/available)
 - [Wiktionary — Spanish proverbs](https://en.wiktionary.org/wiki/Category:Spanish_proverbs) — 247 article titles captured on 2026-12-27 through the MediaWiki API. Each record links to its original article for attribution.
 - [Wiktionary copyright policy](https://en.wiktionary.org/wiki/Wiktionary:Copyrights) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- [Wikiquote — Categoría:Refranes en español](https://es.wikiquote.org/wiki/Categor%C3%ADa:Refranes_en_espa%C3%B1ol) and [Wikcionario — Categoría:ES:Refranes](https://es.wiktionary.org/wiki/Categor%C3%ADa:ES:Refranes) — 6.220 + 181 net new proverbs captured on 2026-12-28 through the MediaWiki API, deduplicated against the rest of the catalog. Each record links to its original page for attribution.
 
 The source code is MIT licensed. That license does **not** cover third-party
 page content or compilations. The Biblioteca Virtual Miguel de Cervantes's
 terms distinguish personal storage from redistribution and claim protection
 of its databases. Historical availability on archive.org does not remove the
 original copyright or database rights. **Do not distribute data from a source
-without the rightsholder's authorization.** The separate `data/wiktionary.json`
-collection is shared under CC BY-SA 4.0; its records contain the article titles
+without the rightsholder's authorization.** The separate `data/wiktionary.json`, `data/wikiquote.json` and
+`data/wikcionario.json` collections are shared under CC BY-SA 4.0; its records contain the article titles
 and links, without definitions or other page content. Its distinct licensing is
-documented in [`data/wiktionary-attribution.md`](data/wiktionary-attribution.md).
+documented in [`data/wiktionary-attribution.md`](data/wiktionary-attribution.md)
+and [`data/wikiquote-attribution.md`](data/wikiquote-attribution.md).
 Other imported data may have different rights and is not covered by the MIT
 software license or Wiktionary's license. Users are responsible for ensuring
 that their private imports comply with applicable terms.

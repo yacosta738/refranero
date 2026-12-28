@@ -1,21 +1,17 @@
 ---
-import cervantesvirtual from "../../../data/cervantesvirtual.json";
-import seed from "../../../data/seed.json";
-import wiktionary from "../../../data/wiktionary.json";
-import { COLLECTION_PAGE_SIZE, chooseRandom, combineCatalogs, formatCount, sourceLabel } from "../lib/catalog.js";
+import { COLLECTION_PAGE_SIZE, chooseRandom, formatCount, sourceLabel } from "../lib/catalog.js";
+import { sayings } from "../lib/catalog-data.js";
 import "@fontsource-variable/reddit-sans";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
 import "../styles/site.css";
 
-const sayings = combineCatalogs(seed, wiktionary, cervantesvirtual);
-
 if (sayings.length === 0) {
   throw new Error("No hay refranes españoles con fuente HTTPS en los catálogos estáticos");
 }
 
-// Solo la primera tanda va en el HTML: el resto se pinta desde el catálogo
-// JSON ya presente en la página cuando el lector busca o pide «Mostrar más».
+// Solo la primera tanda va en el HTML: el catálogo completo se sirve como
+// JSON aparte (catalog.json) y se carga diferido en el cliente.
 const initialSayings = sayings.slice(0, COLLECTION_PAGE_SIZE);
 
 const initialSaying = chooseRandom(sayings, null);
@@ -156,7 +152,7 @@ const socialPreview = Astro.site
       </div>
     </header>
 
-    <main id="contenido" tabindex="-1" data-refranero data-catalog={JSON.stringify(sayings)}>
+    <main id="contenido" tabindex="-1" data-refranero data-catalog-url={`${import.meta.env.BASE_URL}catalog.json`}>
       <section id="top" class="hero hero--centred section--hero bg-topglow" style="--h: 1; --hm: 1" data-enter aria-labelledby="hero-h">
         <div class="wrap">
           <div class="hero__text">
@@ -363,7 +359,7 @@ const socialPreview = Astro.site
     <footer class="site-footer">
       <div class="wrap site-footer__wrap">
         <p>
-          Fuentes: Cervantes Virtual, CVC / Wayback Machine y Wiktionary (<a class="link" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
+          Fuentes: Cervantes Virtual, CVC / Wayback Machine, Wiktionary, Wikiquote y Wikcionario (<a class="link" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).
         </p>
         <a class="link" href="#top">Volver al refranero</a>
       </div>
@@ -385,16 +381,17 @@ const socialPreview = Astro.site
       const quoteCollection = root?.querySelector<HTMLElement>("[data-quote-collection]");
       const buttons = document.querySelectorAll<HTMLButtonElement>("[data-next]");
 
-      let serialized: unknown;
+      // El catálogo completo llega como JSON aparte con carga diferida; la
+      // primera tanda y el refrán inicial ya vienen en el HTML.
+      const catalogUrl = root?.dataset.catalogUrl;
+      const catalogPromise = catalogUrl
+        ? fetch(catalogUrl)
+            .then((response) => (response.ok ? response.json() : null))
+            .then((serialized) => parseCatalog(serialized))
+            .catch(() => [])
+        : Promise.resolve([]);
 
-      try {
-        serialized = JSON.parse(root?.dataset.catalog ?? "null");
-      } catch {
-        serialized = null;
-      }
-
-      const catalog = parseCatalog(serialized);
-
+      catalogPromise.then((catalog) => {
       if (root && quote && blockquote && source && sourceLabels && buttons.length > 0) {
         if (catalog.length > 0) {
           const updateSaying = () => {
@@ -547,6 +544,7 @@ const socialPreview = Astro.site
 
         renderCollection();
       }
+      });
 
       const localizePauseControl = (control: HTMLButtonElement) => {
         const label = control.getAttribute("aria-label");
