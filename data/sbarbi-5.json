@@ -1,35 +1,5 @@
 [
   {
-    "text": "Quien haga aplicaciones, con su pan se le coma.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n201/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Pan",
-    "meaning": "Manera de expresar que lo que se' satiriza o dice no va contra determinada persona, sino contra la generalidad, dejando a salvo que, si alguno se cree aludido, no culpe al autor de la alusión.. Es el final de la conocidísima fábula de Iriarte, El elefante y otros animales: cY pues no vituperan señaladas personas, quien haga aplicaciones, con su pan se lo coma.»."
-  },
-  {
-    "text": "Quien hiere la campana se expone a oír el sonido.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n191/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Campana",
-    "meaning": "El que está cerca de algo molesto tiene que sufrir las consecuencias de ello. — V. El que al cielo escupe, en la cara le cae."
-  },
-  {
-    "text": "Quien hizo el casamiento, hizo el apartamiento.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n223/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Casamiento",
-    "meaning": "Teoría de los que creen que la posesión conyugal enfría el amor."
-  },
-  {
     "text": "Quien hizo, hará.",
     "category": "refran",
     "language": "es",
@@ -124,7 +94,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar",
+    "section": "Querer",
     "meaning": "La demasiada ambición suele ser causa de que todo se pierda, aun lo que se pudiera conseguir. — V. La codicia rompe el saco."
   },
   {
@@ -1175,7 +1145,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar",
+    "section": "Querer",
     "meaning": "No se deben dejar pasar las oportunidades en servir a los demás cuando hay posibilidad de hacerlo."
   },
   {
@@ -2122,7 +2092,7 @@
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n506/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Apéndice: Fiador",
-    "meaning": "Recomienda que no se responda por nadie, pues la mayor parte de las veces le cueste a uno el dinero. I FIJO. — Eso es tan fijo, o tan cierto, como me llamo N Especie de juramento con que pone por testigo su nombre el que lo toma en boca, para aseverar lo que dice."
+    "meaning": "Recomienda que no se responda por nadie, pues la mayor parte de las veces le cueste a uno el dinero."
   },
   {
     "text": "Quien salud no goza ni dinero tiene, a cuerno quemado huele.",
@@ -2308,7 +2278,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n287/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar"
+    "section": "Quemar"
   },
   {
     "text": "Quien se quiera salvar, venga a oír a Salazar.",
@@ -2327,7 +2297,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n238/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego",
+    "section": "Cielo",
     "meaning": "Los que más alto ascienden están más próximos a caer."
   },
   {
@@ -2786,6 +2756,15 @@
     "meaning": "Exhorta a huir de los pleitos, especialmente a quien tiene de qué comer. Úsase mucho entre gallegos y asturianos."
   },
   {
+    "text": "Quien tiene hambre, de pan habla, o trata.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n461/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Hambre"
+  },
+  {
     "text": "Quien tiene hijas para casar, tome vedijas para hilar.",
     "category": "refran",
     "language": "es",
@@ -2832,7 +2811,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n564/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Llamar",
+    "section": "Ll Ave",
     "meaning": "El que no depende de nadie, no necesita aguantar molestias de ningún género, ni pedir permiso para obrar como le dé la gana."
   },
   {
@@ -3679,7 +3658,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar",
+    "section": "Querer",
     "meaning": "Moteja a las personas indecisas en tomar una resolución."
   },
   {
@@ -4326,13 +4305,14 @@
     "meaning": "Hallarse muy desesperado y fuera de quicio."
   },
   {
-    "text": "Reniego de bacín de oro que escupe sangre. Da a entender lo nada apetecibles.",
+    "text": "Reniego de bacín de oro que escupe sangre.",
     "category": "refran",
     "language": "es",
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n107/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Bacalao"
+    "section": "Bacín",
+    "meaning": "Da a entender lo nada apetecibles."
   },
   {
     "text": "Reniego de bestia que en invierno tiene siesta.",
@@ -5014,7 +4994,7 @@
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n317/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Romería",
-    "meaning": "A veces se toman por pretexto las devociones para divertirse grandemen."
+    "meaning": "A veces se toman por pretexto las devociones para divertirse grandemente, y aun para otras cosas, que se debieran evitar."
   },
   {
     "text": "Romero hito, o ahito, saca zatico.",
@@ -6785,7 +6765,7 @@
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n167/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Ojo",
-    "meaning": "Exagera el enojo y cólera con que 163 OJO dos o más personas riñen y altercan sobre una materia o enojo."
+    "meaning": "Exagera el enojo y cólera con que dos o más personas riñen y altercan sobre una materia o enojo."
   },
   {
     "text": "Sacarse un ojo por quebrar a otro los dos.",
@@ -8529,7 +8509,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n491/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Apéndice: Amistad"
+    "section": "Apéndice: Amor"
   },
   {
     "text": "Se acabó lo que se daba.",
@@ -9267,7 +9247,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n119/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Bártulos",
+    "section": "Basa",
     "meaning": "Sentado el principio; sentadas las premisas; esto supuesto. — Algunos substituyen la palabra basa por baza; pero semejante substitución es menos adecuada, puesto que baza es término del juego y tiene significación distinta de la conveniente a la frase antedicha."
   },
   {
@@ -9604,7 +9584,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n153/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ñanga"
+    "section": "Ñudo"
   },
   {
     "text": "Ser alegre, o ligero, o barrenado, de cascos.",
@@ -9992,6 +9972,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Bendición",
     "meaning": "Pondérase la abundancia de alguna cosa, lo mismo en bueno que en mal sentido."
+  },
+  {
+    "text": "Ser bien venido, como agua por mayo.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n489/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Apéndice: Agua",
+    "meaning": "Expresión que indica la alegría con que se acoge a una persona."
   },
   {
     "text": "Ser bien, o mal, apersonado.",
@@ -11506,7 +11496,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n153/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ñanga",
+    "section": "Ñeque",
     "meaning": "Dícese del hombre valeroso, esforzado, de pelo en pecho o de agallas. Tener mucho ñeque. Ser muy bravo."
   },
   {
@@ -11705,7 +11695,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n107/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Bacalao"
+    "section": "Báculo"
   },
   {
     "text": "Ser el Benjamín, o el Benjamín de la casa.",
@@ -13462,7 +13452,7 @@
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n173/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Cabeza",
-    "meaning": "Se dice de la persona poco firme en sus juicios e ¡deas. — i;o — CABEZA Ser un mala cabeza. Dícese de aquel que procede sin juicio ni consideración. Si os duele la cabeza, untaos las rodillas. Da a entender que no hay conexión alguna entre lo que se está tratando y aquello con que se contesta o se interrumpe la conversación. Subirse a la cabeza. Ocasionar en ella aturdimiento los vapores del vino, tabaco u otras cosas. Tener cabeza de chorlito. Calificación que se aplica a la persona de poco juicio. Tener cabeza de proceso. Dícese del que tiene demasiado desarrollada la cabeza. Tener cabeza de tarro. — V. Tener cabeza, de proceso. También se aplica a la persona necia. Tener cabeza redonda. — V. Tener cabeza de tarro, segunda acepción. Tener la cabeza a las tres, o a las tres dela tarde. — V. Estar, o vivir, en Babia. Tener la cabeza como olla de grillos. Tenerla dolorida a consecuencia de las muchas especies que en ella se revuelven, sobre todo si son inconexas. Tener la cabeza como un bombo. Frase empleada por la persona que ha estado trabajando espiritualmente por espacio de mucho tiempo, u oyendo charlas insubstanciales, etc. Tener la cabeza torcida. Frase con que se moteja a una persona de hipócrita. Tener uno en la cabeza alguna cosa. Tenerla presente con gran cuidado» a fin de que no se le vaya de la imaginación o se le olvide. Tener la cabeza a las once, o apájatos. — V. Estar, o vivir, en Babia. Tener mala cabeza. Proceder sin juicio ni consideración. Torcer la cabeza. Enfermar, decaer. — Morirse. Tornar cabeza a una cosa. Tener atención o consideración a ella. Venirle a uno a la cabeza alguna cosa. Ocurrírsele, o antojársele a alguien, alguna especie, idea, etc. Vestirse por la cabeza. Ser una persona del sexo femenino. — Por extensión, pertenecer una persona al estado eclesiástico, en atención a vestir traje talar."
+    "meaning": "Se dice de la persona poco firme en sus juicios e ¡deas. — i;o — Ser un mala cabeza. Dícese de aquel que procede sin juicio ni consideración. Si os duele la cabeza, untaos las rodillas. Da a entender que no hay conexión alguna entre lo que se está tratando y aquello con que se contesta o se interrumpe la conversación. Subirse a la cabeza. Ocasionar en ella aturdimiento los vapores del vino, tabaco u otras cosas. Tener cabeza de chorlito. Calificación que se aplica a la persona de poco juicio. Tener cabeza de proceso. Dícese del que tiene demasiado desarrollada la cabeza. Tener cabeza de tarro. — V. Tener cabeza, de proceso. También se aplica a la persona necia. Tener cabeza redonda. — V. Tener cabeza de tarro, segunda acepción. Tener la cabeza a las tres, o a las tres dela tarde. — V. Estar, o vivir, en Babia. Tener la cabeza como olla de grillos. Tenerla dolorida a consecuencia de las muchas especies que en ella se revuelven, sobre todo si son inconexas. Tener la cabeza como un bombo. Frase empleada por la persona que ha estado trabajando espiritualmente por espacio de mucho tiempo, u oyendo charlas insubstanciales, etc. Tener la cabeza torcida. Frase con que se moteja a una persona de hipócrita. Tener uno en la cabeza alguna cosa. Tenerla presente con gran cuidado» a fin de que no se le vaya de la imaginación o se le olvide. Tener la cabeza a las once, o apájatos. — V. Estar, o vivir, en Babia. Tener mala cabeza. Proceder sin juicio ni consideración. Torcer la cabeza. Enfermar, decaer. — Morirse. Tornar cabeza a una cosa. Tener atención o consideración a ella. Venirle a uno a la cabeza alguna cosa. Ocurrírsele, o antojársele a alguien, alguna especie, idea, etc. Vestirse por la cabeza. Ser una persona del sexo femenino. — Por extensión, pertenecer una persona al estado eclesiástico, en atención a vestir traje talar."
   },
   {
     "text": "Ser plato de segunda mesa.",
@@ -14482,6 +14472,16 @@
     "meaning": "Persona tonta, insubstancial, de poco respeto y a veces hasta despreciable."
   },
   {
+    "text": "Ser un chancleta.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n303/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Chancleta",
+    "meaning": "Dícese de la persona poco hábil en la ejecución de una cosa."
+  },
+  {
     "text": "Ser un chisgarabís.",
     "category": "refran",
     "language": "es",
@@ -15264,7 +15264,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n153/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ñanga"
+    "section": "Ñiquiñaque"
   },
   {
     "text": "Ser un oráculo, o como un oráculo.",
@@ -16343,7 +16343,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n156/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación",
+    "section": "Obra",
     "meaning": "Dícese de cualquier cosa que cuesta mucho trabajo y tiempo, o que es grande, perfecta y acabada en su línea."
   },
   {
@@ -17947,7 +17947,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n143/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Bodegón",
+    "section": "Bodoque",
     "meaning": "Aplícase a la persona de cortos alcances, y regularmente de aspecto rústico."
   },
   {
@@ -18744,7 +18744,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar",
+    "section": "Querer",
     "meaning": "Indica que el afecto de algunas personas suele ser a veces perjudicial."
   },
   {
@@ -19004,7 +19004,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar",
+    "section": "Querer",
     "meaning": "Demuestra que no es verdadero el cariño que no tiene constancia."
   },
   {
@@ -19156,6 +19156,16 @@
     "meaning": "Dícese porque las tormentas suelen ser funestas para los campos en el mes citado."
   },
   {
+    "text": "Si de alguno te quieres vengar, has de callar.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n439/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Vengar",
+    "meaning": "El mejor modo de dejar confundido a uno es remitirse al silencio, en ocasión en que se podría descubrir sus faltas."
+  },
+  {
     "text": "Si de aquí se me arroja, no faltará quien me recoja.",
     "category": "refran",
     "language": "es",
@@ -19263,6 +19273,15 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Caballo",
     "meaning": "Enseña que no podrá tener buen trato y correspondencia el que no contemporice con los afectos e inclinaciones de los demás."
+  },
+  {
+    "text": "Si el ciego al ciego adiestra, en la hoya dan entrambos.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n237/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Ciego"
   },
   {
     "text": "Si el corazón fuera de acero, no le venciera el dinero.",
@@ -20336,6 +20355,16 @@
     "meaning": "Enseña que en este mes es cuando debe sembrarse dicha hortaliza."
   },
   {
+    "text": "Si quieres cedo engordar, come con hambre y bebe a vagar.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n461/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Hambre",
+    "meaning": "Enseña que para nutrirse bien es necesario comer sólo cuando hay apetito, y beber despacio."
+  },
+  {
     "text": "Si quieres cedo engordar, come con hambre y bebe con vagar.",
     "category": "refran",
     "language": "es",
@@ -20496,6 +20525,16 @@
     "meaning": "El mudar de clima suele proporcionar alivio o remedio en la mayor parte de las enfermedades."
   },
   {
+    "text": "Si quieres que cante el ciego, dale la paga primero.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n237/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Ciego",
+    "meaning": "Dícese de las personas que mandan trabajar sin remunerar el trabajo, y después se quejan si no son servidas como desearan."
+  },
+  {
     "text": "Si quieres que cante, el dinero por delante.",
     "category": "refran",
     "language": "es",
@@ -20618,7 +20657,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar",
+    "section": "Querer",
     "meaning": "Enseña que nadie hace tan bien ciertas cosas, como el mismo que las ha menester."
   },
   {
@@ -20815,7 +20854,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar",
+    "section": "Querer",
     "meaning": "Refrán que persuade a los mozos a usar de las precauciones y prácticas de los viejos en los medios de conservar la vida."
   },
   {
@@ -21243,6 +21282,16 @@
     "meaning": "Manera de manifestar el gran ascendiente de la mujer sobre el hombre, pues, por lo regular, consigue el que prevalezca su capricho en aquello que se propone."
   },
   {
+    "text": "Si un ciego guía a otro ciego, ambos dan eti el hoyo, o ambos caen en el abismo.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n237/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Ciego",
+    "meaning": "Refrán bíblico con el que se advierte, aparte de su sentido recto, que cuando una persona imprudente o indocta es aconsejada o dirigida por otra tal en el manejo de un negocio, el resultado de éste tiene que ser lamentable."
+  },
+  {
     "text": "Si una vez llega a querer, la más firme es la mujer.",
     "category": "refran",
     "language": "es",
@@ -21416,7 +21465,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n157/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación",
+    "section": "Obra",
     "meaning": "El que obra bien, siempre halla la recompensa."
   },
   {
@@ -21496,7 +21545,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n422/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Gachas"
+    "section": "Gaitero"
   },
   {
     "text": "Siempre el raso y la mujer, o se aprensa- o se acuchilla.",
@@ -21545,7 +21594,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n238/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego",
+    "section": "Cielo",
     "meaning": "Aquello que se pide con justicia, no suele dejar de alcanzarse."
   },
   {
@@ -22218,7 +22267,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n238/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego",
+    "section": "Cielo",
     "meaning": "Dícese del que posee bienes de fortuna cuya procedencia se hace sospechosa."
   },
   {
@@ -22330,6 +22379,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Marido",
     "meaning": "Al marido se le debe tratar con todo comedimiento, evitándole toda clase de disgustos porque pueda enojarse."
+  },
+  {
+    "text": "Sitiar a uno por hambre.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n461/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Hambre",
+    "meaning": "Valerse de la ocasión de que esté en necesidad o apuro, para obligarle a convenir en lo que se desea."
   },
   {
     "text": "So el sol no es cosa nueva.",
@@ -23214,6 +23273,16 @@
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n408/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Flauta"
+  },
+  {
+    "text": "Soñaba el ciego que veía, y soñaba lo que quería, o y era lo que deseaba, o y era las ganas que tenía.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n237/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Ciego",
+    "meaning": "Denota la facilidad con que algunos se lisonjean de conseguir lo que quieren."
   },
   {
     "text": "Sopa en vino no emborracha, pero agacha, o arrima a las paredes.",
@@ -24390,7 +24459,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n157/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Obligación",
+    "section": "Obra",
     "meaning": "Nuestra satisfacción o disgusto depende del trato que se nos da."
   },
   {
@@ -24909,7 +24978,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar"
+    "section": "Querer"
   },
   {
     "text": "Tanto tiene que ver, eso con esto, como con el emperador de la China.",
@@ -27178,9 +27247,10 @@
     "category": "refran",
     "language": "es",
     "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n16/mode/1up",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n461/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Maestro"
+    "section": "Hambre",
+    "meaning": "Hallándose antiguamente tan mal retribuida la enseñanza primaria, no es extraño que fuese el desdichado que a ella se dedicaba el prototipo de la necesidad. Hoy ya han cambiado las cosas, para honra de la cultura de España."
   },
   {
     "text": "Tener más intención que un caballo.",
@@ -27219,7 +27289,7 @@
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n168/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Ojo",
-    "meaning": "Dícese de las personas que son muy vigilantes. La comparación proviene de la Mitología, según la cual, era Argos hermano de Osiris, por el que fué encargado de gobernar su reino cuando marchó a conquistar la India, y gobernó con tal vigilancia que se dijo tenía cien ojos, de los cuales cerraba cincuenta cuando dormía, en tanto que los otros cincuenta quedaban abiertos. Juno, celosa de lo, hija del rey de Ar- OJO gos, la puso bajo la custodia de este celoso guardián; Mercurio, compadecido de ella, llego a dormir a Argos con los dulces sonidos de su flauta, aprovechándose de su sueño para cortarle la cabeza. Juno le quitó los cien ojos que colocó en la cola de su ave favorita, el pavo real."
+    "meaning": "Dícese de las personas que son muy vigilantes. La comparación proviene de la Mitología, según la cual, era Argos hermano de Osiris, por el que fué encargado de gobernar su reino cuando marchó a conquistar la India, y gobernó con tal vigilancia que se dijo tenía cien ojos, de los cuales cerraba cincuenta cuando dormía, en tanto que los otros cincuenta quedaban abiertos. Juno, celosa de lo, hija del rey de Argos, la puso bajo la custodia de este celoso guardián; Mercurio, compadecido de ella, llego a dormir a Argos con los dulces sonidos de su flauta, aprovechándose de su sueño para cortarle la cabeza. Juno le quitó los cien ojos que colocó en la cola de su ave favorita, el pavo real."
   },
   {
     "text": "Tener más orgullo que don Rodrigo en la horca.",
@@ -27476,7 +27546,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n153/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ñanga",
+    "section": "Ñaña",
     "meaning": "Aplícase al que hace muchos melindres, tiene muchas faltas o alifafes."
   },
   {
@@ -28000,6 +28070,15 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Punta",
     "meaning": "Ser aficionado a una cosa, o ser sospechoso de algo."
+  },
+  {
+    "text": "Tener tnás hambre que un abogado, o que un ladrófi.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n461/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Hambre"
   },
   {
     "text": "Tener tres pares de tacones.",
@@ -29284,6 +29363,16 @@
     "meaning": "Contestación burlesca que se suele dar a los muchachos glotones que piden de comer por vicio y no por necesidad."
   },
   {
+    "text": "Tengo hambre. — Pues muérdete un codo, y beberás sangre.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n461/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Hambre",
+    "meaning": "Contestación que se suele dar, generalmente a los niños, cuando sabemos que piden pan por gula, y no por verdadera necesidad."
+  },
+  {
     "text": "Tengo un escardillo que me dice lo que has hecho.",
     "category": "refran",
     "language": "es",
@@ -29291,6 +29380,16 @@
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n380/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Escardillo"
+  },
+  {
+    "text": "Tengo un hambre que no veo.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n461/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Hambre",
+    "meaning": "Modo de exagerar el apetito que se tiene."
   },
   {
     "text": "Teniendo cerco la luna y estrellas dentro, agua o viento.",
@@ -29309,7 +29408,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n432/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Vaca",
+    "section": "Vado",
     "meaning": "Estudiar las ventajas o desventajas de un negocio antes de decidirse a su acometimiento."
   },
   {
@@ -29576,6 +29675,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Mujer",
     "meaning": "Dícese irónicamente contra aquellos que, en vez de subsanar la falta cometida, la agravan incurriendo en otra mayor."
+  },
+  {
+    "text": "Tiene tanta hambre, que se comería el catastro vestido de limpio.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n461/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Hambre",
+    "meaning": "Hipérbole de igual significado que la anterior."
   },
   {
     "text": "Tiene tres caras el me'dico: de hombre, de ángel y de diablo.",
@@ -31949,7 +32058,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n238/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego"
+    "section": "Cielo"
   },
   {
     "text": "Tomar el cielo cotí las manos.",
@@ -31958,7 +32067,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n238/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego",
+    "section": "Cielo",
     "meaning": "Recibir gran enfado o enojo por alguna cosa, manifestándolo con demostraciones ruidosas."
   },
   {
@@ -33900,7 +34009,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n288/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar",
+    "section": "Querer",
     "meaning": "Cuando una persona hace alguna cosa por su gusto contra la voluntad de los demás, debe aguantar las consecuencias, sin echar la culpa a nadie, a tenor de lo que canta aquella coplilla que dice: Tú te metiste fraile mostén: tú lo quisiste, tú te lo ten."
   },
   {
@@ -34020,6 +34129,15 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Agravio",
     "meaning": "Denota que debe ponerse remedio o castigarse la primera falta, con el objeto de evitar que se cometa la segunda."
+  },
+  {
+    "text": "Un agua de mayo y tres de abril, valen más que los bueyes y el carril; una de abril y dos de mayo, valen más que los bueyes y el carro.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n489/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Apéndice: Agua"
   },
   {
     "text": "Un amor saca a otro.",
@@ -36197,7 +36315,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n289/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Quedar",
+    "section": "Querer",
     "meaning": "Denota que se deja a cada cual la libertad de acción; sin entremeternos en lo que haga o deje de hacer."
   },
   {
@@ -36543,7 +36661,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n239/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego"
+    "section": "Cielo"
   },
   {
     "text": "Venir a las puñadas.",
@@ -36997,7 +37115,7 @@
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n168/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Ojo",
-    "meaning": "Llamar fuertemente la atención por OLE sus vivos colores o por otras calidades o circunstancias semejantes."
+    "meaning": "Llamar fuertemente la atención por sus vivos colores o por otras calidades o circunstancias semejantes."
   },
   {
     "text": "Venirse el cielo abajo.",
@@ -37006,7 +37124,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n239/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego",
+    "section": "Cielo",
     "meaning": "Producirse un alboroto o ruido extraordinario."
   },
   {
@@ -37085,7 +37203,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n239/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego",
+    "section": "Cielo",
     "meaning": "Presentarse ocasión o coyuntura favorable para salir de un apuro o conseguir lo que se deseaba."
   },
   {
@@ -37183,7 +37301,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n239/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego",
+    "section": "Cielo",
     "meaning": "Tener poco conocimiento del mundo, a causa de haberse criado con mucho recogimiento. — Dícese también: No haber visto el mundo más que por un agujero."
   },
   {
@@ -37472,7 +37590,7 @@
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n472/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Hija",
-    "meaning": "Pronostica la infelicidad y malos sucesos a los padres que permiten que su mujer e hijas gasten con exceso a su estado en galas y en visitas, pues les faltarán medios para cultivar su hacienda, por lo que vendrán a parar en la pobreza y ruina de la casa. HIJO."
+    "meaning": "Pronostica la infelicidad y malos sucesos a los padres que permiten que su mujer e hijas gasten con exceso a su estado en galas y en visitas, pues les faltarán medios para cultivar su hacienda, por lo que vendrán a parar en la pobreza y ruina de la casa."
   },
   {
     "text": "Vezo malo tarde es dejado.",
@@ -38209,7 +38327,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n239/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Ciego",
+    "section": "Cielo",
     "meaning": "Separarse del cuerpo el alma bienaventurada."
   },
   {
@@ -38397,7 +38515,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n431/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Vaca"
+    "section": "Vacío"
   },
   {
     "text": "Volver en blanco lo negro.",
@@ -38791,7 +38909,7 @@
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n491/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Apéndice: Amistad",
+    "section": "Apéndice: Amor",
     "meaning": "Dícese de aquel suceso o empresa que aparenta empezar bien y termina infaustamente."
   },
   {
@@ -39374,6 +39492,16 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Presentar",
     "meaning": "Pregunta que hizo la señora de una casa a un desconocido que se tomó la libertad de presentarle en su tertulia a varios amigos de él. Úsase jocosamente para dar a entender que no se tiene gran confianza en la responsabilidad que alguno asume a favor de otro; con cuyo motivo se dice igualmente: Y a usted, ¿quién le fía? (Véase.)."
+  },
+  {
+    "text": "Ya veremos, dijo el ciego, y nunca vio.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n237/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Ciego",
+    "meaning": "Expresión que se emplea cuando la persona de quien esperamos algo ofrece hacerlo con la frase veremos, suponiendo nosotros que es una evasiva, pues no ha de hacer nada en nuestro favor."
   },
   {
     "text": "Ya voy, que me estoy peinando.",
