@@ -1,5 +1,15 @@
 [
   {
+    "text": "Más se hace con una cucharada de miel que con una arroba de vinagre.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n287/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Cucharada",
+    "meaning": "Más se consigue con los buenos modos y la dulzura que con palabras y ademanes ásperos."
+  },
+  {
     "text": "Más se saca con amor que con dolor.",
     "category": "refran",
     "language": "es",
@@ -40111,15 +40121,5 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Campana",
     "meaning": "El que está cerca de algo molesto tiene que sufrir las consecuencias de ello. — V. El que al cielo escupe, en la cara le cae."
-  },
-  {
-    "text": "Quien hizo el casamiento, hizo el apartamiento.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n223/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Casamiento",
-    "meaning": "Teoría de los que creen que la posesión conyugal enfría el amor."
   }
 ]

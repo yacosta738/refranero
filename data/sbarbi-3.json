@@ -1,5 +1,15 @@
 [
   {
+    "text": "Eso es lo mismo que ladrar a la luna.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n561/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Luna",
+    "meaning": "Dícese del que amenaza a aquel a quien no puede ofender, como sucede con los perros que, ofendidos por la claridad de ese astro, se desatan en ladridos contra él al ver la impotencia en que se encuentran de morderle. — Dice un proverbio latino a este propósito: Quo plus lucet luna, magis latrat molossus."
+  },
+  {
     "text": "Eso es lo mismo que llover sobre mojado.",
     "category": "refran",
     "language": "es",
@@ -21930,13 +21940,14 @@
     "meaning": "Indica el tiempo, ya húmedo, ya seco, en que respectivamente debe hacerse la siembra de estos dos cereales."
   },
   {
-    "text": "La cera que va delante es la que alumbra. V. El que da primero, da dos veces.",
+    "text": "La cera que va delante es la que alumbra. V.",
     "category": "refran",
     "language": "es",
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n234/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Cera"
+    "section": "Cera",
+    "meaning": "El que da primero, da dos veces."
   },
   {
     "text": "La citóla es por demás cuando el molinero es sordo.",
@@ -36959,13 +36970,14 @@
     "section": "Hierro"
   },
   {
-    "text": "Los que mucho peregrinan, rara vez se santifican- V '. Quien muchas romerías anda, tarde o nunca se santifica.",
+    "text": "Los que mucho peregrinan, rara vez se santifican- V '.",
     "category": "refran",
     "language": "es",
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef02sbaruoft/page/n233/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Peregrinar"
+    "section": "Peregrinar",
+    "meaning": "Quien muchas romerías anda, tarde o nunca se santifica."
   },
   {
     "text": "Los que no tietien mujer, muchos ojos han tnenester.",
@@ -40174,15 +40186,5 @@
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
     "section": "Fortuna",
     "meaning": "El que a solas traza sus planes para medrar, los resuelve más a su gusto que cuando anda consultando con unos y con otros."
-  },
-  {
-    "text": "Más se hace con una cucharada de miel que con una arroba de vinagre.",
-    "category": "refran",
-    "language": "es",
-    "source": "sbarbi",
-    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n287/mode/1up",
-    "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Cucharada",
-    "meaning": "Más se consigue con los buenos modos y la dulzura que con palabras y ademanes ásperos."
   }
 ]
