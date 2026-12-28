@@ -55,7 +55,7 @@ test("la colección web combina la semilla, Wiktionary, Cervantes Virtual, Wikiq
     catalog.length,
     expectedSeed.length + wiktionary.length + cervantesvirtual.length + wikiquote.length + wikcionario.length + sbarbi.length,
   );
-  assert.equal(catalog.length, 28145);
+  assert.equal(catalog.length, 28146);
   assert.deepEqual(catalog.slice(-sbarbi.length), sbarbi);
 });
 
@@ -71,7 +71,7 @@ test("los catálogos de Wikiquote y Wikcionario conservan entradas únicas y sus
 });
 
 test("el catálogo de Sbarbi conserva sus entradas únicas, glosas y enlaces al escaneo", () => {
-  assert.equal(sbarbi.length, 20316);
+  assert.equal(sbarbi.length, 20317);
   assert.equal(new Set(sbarbi.map((entry) => entry.text)).size, sbarbi.length);
   assert.ok(sbarbi.every((entry) => entry.source === "sbarbi"));
   assert.ok(
@@ -79,7 +79,7 @@ test("el catálogo de Sbarbi conserva sus entradas únicas, glosas y enlaces al 
       /^https:\/\/archive\.org\/details\/diccionarioderef0[12]sbaruoft\/page\/n\d+\/mode\/1up$/.test(entry.source_url),
     ),
   );
-  assert.equal(sbarbi.filter((entry) => entry.meaning).length, 17676);
+  assert.equal(sbarbi.filter((entry) => entry.meaning).length, 17682);
   assert.ok(sbarbi.every((entry) => entry.collection === "Diccionario de refranes (Sbarbi, 1922)"));
 });
 
@@ -212,9 +212,9 @@ test("los segmentos por fuente y el sorteo por manifiesto respetan la ponderaci�
 });
 
 test("el plan de trozos cubre el catálogo sin huecos", () => {
-  const chunks = planCatalogChunks(28145);
-  assert.equal(chunks.length, Math.ceil(28145 / CATALOG_CHUNK_SIZE));
-  assert.equal(chunks.reduce((sum, chunk) => sum + chunk.count, 0), 28145);
+  const chunks = planCatalogChunks(28146);
+  assert.equal(chunks.length, Math.ceil(28146 / CATALOG_CHUNK_SIZE));
+  assert.equal(chunks.reduce((sum, chunk) => sum + chunk.count, 0), 28146);
   assert.equal(chunks[0].start, 0);
   assert.equal(chunkIndexFor(0), 0);
   assert.equal(chunkIndexFor(CATALOG_CHUNK_SIZE), 1);

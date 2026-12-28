@@ -426,11 +426,16 @@ const socialPreview = Astro.site
         if (!pending) {
           const url = chunkUrl(index);
           pending = url
-            ? fetch(url)
-                .then((response) => (response.ok ? response.json() : null))
-                .then((serialized) => parseCatalog(serialized))
-                .catch(() => [])
-            : Promise.resolve([]);
+            ? fetch(url).then((response) => {
+                if (!response.ok) throw new Error(`chunk ${index}: HTTP ${response.status}`);
+                return response.json();
+              }).then((serialized) => parseCatalog(serialized))
+            : Promise.reject(new Error("sin manifiesto de catálogo"));
+          // Un fallo no se cachea: la siguiente petición reintenta en vez
+          // de tratar el trozo como vacío para siempre.
+          pending.catch(() => {
+            if (chunkCache.get(index) === pending) chunkCache.delete(index);
+          });
           chunkCache.set(index, pending);
         }
         return pending;
@@ -440,7 +445,8 @@ const socialPreview = Astro.site
         const cached = entryCache.get(position);
         if (cached) return cached;
         const chunkIndex = chunkIndexFor(position, manifest.chunkSize);
-        const chunk = await loadChunk(chunkIndex);
+        const chunk = await loadChunk(chunkIndex).catch(() => null);
+        if (!chunk) return null;
         chunk.forEach((entry, offset) => {
           entryCache.set(chunkIndex * manifest.chunkSize + offset, entry);
         });
@@ -461,11 +467,26 @@ const socialPreview = Astro.site
               }
             });
             await Promise.all(workers);
+            // Solo se confirma el catálogo completo si cada trozo trae
+            // exactamente las entradas de su tramo: un trozo corto
+            // desplazaría las posiciones globales que devuelve la
+            // búsqueda y loadEntry pintaría refranes ajenos.
+            const complete = chunks.every(
+              (chunk, index) =>
+                chunk.length ===
+                Math.min(manifest.chunkSize, manifest.total - index * manifest.chunkSize),
+            );
+            if (!complete) throw new Error("catálogo incompleto");
             fullCatalog = chunks.flat();
             // Precalienta la caché de texto normalizado una sola vez.
             for (const entry of fullCatalog) sayingSearchText(entry);
             return fullCatalog;
           })();
+          // Si la descarga falla, no se cachea la promesa: la próxima
+          // búsqueda reintenta en vez de heredar el fallo.
+          fullCatalogPromise.catch(() => {
+            fullCatalogPromise = null;
+          });
         }
         return fullCatalogPromise;
       };
@@ -529,6 +550,10 @@ const socialPreview = Astro.site
               }
             });
           }
+          // Sorteo por visita: el refrán prerenderizado es fijo en el
+          // build estático; sin esto, cada visita vería el mismo hasta
+          // hacer clic o hasta el siguiente despliegue.
+          void updateSaying();
         }
 
         const searchInput = document.querySelector<HTMLInputElement>("[data-collection-search-input]");
@@ -630,7 +655,18 @@ const socialPreview = Astro.site
             if (!fullCatalog) {
               searchCount.textContent = "Cargando la colección para buscar…";
             }
-            const catalog = await loadFullCatalog(manifest);
+            let catalog: Saying[];
+            try {
+              catalog = await loadFullCatalog(manifest);
+            } catch {
+              // Descarga incompleta: se avisa y la próxima tecla
+              // reintenta; nunca se busca sobre un catálogo compactado.
+              if (searchInput.value.trim() === query) {
+                searchCount.textContent =
+                  "No se pudo descargar la colección completa para buscar; inténtalo de nuevo.";
+              }
+              return;
+            }
             // Si el usuario siguió escribiendo mientras cargaba, manda la
             // última consulta, no esta.
             if (searchInput.value.trim() !== query) return;

@@ -52,7 +52,7 @@ const HEADING_SPLIT = /^([A-ZÁÉÍÓÚÑÜ][A-ZÁÉÍÓÚÑÜ \-]{0,34}?)\.?\s*
 const GLOSS_STARTER =
   /^(Dícese|Dicese|Dase a entender|Da a entender|Indica|Denota|Expresa|Manifiesta|Advierte|Aplícase|Aplicase|Se aplica|Se dice|Reprende|Enseña|Moteja|Alude|Pondera|Aconseja|Censúrase|Refiérese|Se refiere|Quiere decir|Significa|Modo de|Frase|Locución|Expresión|Especie de|Tratándose|Úsase|Usase|Equivale|Entiéndese|Llámase)/i;
 const INLINE_GLOSS =
-  /([.!?])\s+(Dícese|Dicese|Dase a entender|Da a entender|Indica|Denota|Expresa|Manifiesta|Advierte|Aplícase|Se aplica|Se dice|Reprende|Enseña|Moteja|Alude|Pondera|Aconseja|Censúrase|Refiérese|Se refiere|Quiere decir|Significa|Modo de|Frase proverbial|Locución|Expresión|Especie de|Tratándose|Úsase|Equivale a|Entiéndese|Llámase)\b/;
+  /([.!?])\s+(Dícese|Dicese|Dase a entender|Da a entender|Indica|Denota|Expresa|Manifiesta|Advierte|Aplícase|Se aplica|Se dice|Reprende|Enseña|Moteja|Alude|Pondera|Aconseja|Censúrase|Refiérese|Se refiere|Quiere decir|Significa|Modo de|Frase proverbial|Locución|Expresión|Especie de|Tratándose|Úsase|Equivale a|Entiéndese|Llámase|Encarece|El que|La que|Los que|Las que|Quien)\b/;
 const CROSS_REFERENCE = /\s*[—–-]\s*([VY]\.|Véase|Vease)\s+[\s\S]*$/;
 
 // Correcciones OCR conservadoras y frecuentes en estos escaneos: la «y»
@@ -87,12 +87,14 @@ const OCR_FIXES = [
   [/¡ara\b/g, "para"],
   [/,+/g, ","],
   // Marcador de apéndice («*») y signos de apertura mal leídos al inicio.
-  // Las reglas interrogativas van antes que las exclamativas genéricas:
-  // si no, «iQué tal?» cae en la de «¡» y la de «¿» nunca llega a verla.
+  // El signo de cierre manda: «iQué tal?» es interrogación y «iQué buen
+  // manjar!» exclamación, aunque el OCR leyera igual la apertura. Por eso
+  // las reglas interrogativas exigen «?» de cierre (con lookahead al
+  // resto de la cadena) y van antes que las exclamativas genéricas.
   [/^[-*]\s*/, ""],
-  [/^[cflr]-\s*(?=[A-ZÁÉÍÓÚÑÜ])/, "¿"],
+  [/^[cflr]-\s*(?=[A-ZÁÉÍÓÚÑÜ][^.!?…]*\?)/, "¿"],
   [/^[fij]\s+(?=Qué|Quién|Cuándo|Cómo|Dónde|Cuál|Cuánto)/, "¿"],
-  [/^[ij](?=Qué|Quién|Cuándo|Cómo|Dónde|Cuál|Cuánto)/, "¿"],
+  [/^[ij](?=(?:Qué|Quién|Cuándo|Cómo|Dónde|Cuál|Cuánto)[^.!?…]*\?)/, "¿"],
   [/^[fij]\s+(?=[A-ZÁÉÍÓÚÑÜ])/, "¡"],
   [/^[ij](?=[A-ZÁÉÍÓÚÑÜ])/, "¡"],
   [/^[ait]SV\b/, "Si"],
@@ -245,7 +247,11 @@ export function classifyPageLines(pageLines, pageWidth) {
       }
       return true;
     });
-    if (kept.length < 3) continue;
+    // Sin segundo mínimo: una columna escasa (dos líneas de cuerpo y el
+    // marcador de nota) ya pasó el mínimo de tres antes del filtro, y
+    // descartar lo que queda perdería entradas reales. fitColumnBase
+    // procesa una o dos líneas sin problema.
+    if (kept.length === 0) continue;
     const base = fitColumnBase(kept);
     for (const line of kept) {
       classified.push({ band: bandOf(line.x0, base), text: line.text, leaf: line.leaf, volume: line.volume });
@@ -385,14 +391,16 @@ export function cleanEntry(raw, stats) {
     meaning = "";
     stats.fragmentGlossesDropped += 1;
   }
-  // Glosa pegada al refrán cuando la sangría no la separó.
-  if (!meaning) {
-    const inline = text.match(INLINE_GLOSS);
-    if (inline) {
-      meaning = text.slice(inline.index + inline[0].length - inline[2].length).trim();
-      text = text.slice(0, inline.index + 1).trim();
-      stats.inlineGlossesSplit += 1;
-    }
+  // Glosa pegada al refrán cuando la sangría no la separó. Corre aunque
+  // ya haya glosa: en los registros fusionados la glosa presente es de
+  // las entradas siguientes y la propia va pegada al texto; la separada
+  // se antepone para que la definición propia quede primera.
+  const inline = text.match(INLINE_GLOSS);
+  if (inline) {
+    const separated = text.slice(inline.index + inline[0].length - inline[2].length).trim();
+    text = text.slice(0, inline.index + 1).trim();
+    meaning = meaning ? `${separated} ${meaning}` : separated;
+    stats.inlineGlossesSplit += 1;
   }
   meaning = meaning
     // Título de la parte siguiente («APÉNDICE») pegado al final de la glosa.
