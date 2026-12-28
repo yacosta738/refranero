@@ -1,5 +1,15 @@
 [
   {
+    "text": "Quien hizo el casamiento, hizo el apartamiento.",
+    "category": "refran",
+    "language": "es",
+    "source": "sbarbi",
+    "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n223/mode/1up",
+    "collection": "Diccionario de refranes (Sbarbi, 1922)",
+    "section": "Casamiento",
+    "meaning": "Teoría de los que creen que la posesión conyugal enfría el amor."
+  },
+  {
     "text": "Quien hizo, hará.",
     "category": "refran",
     "language": "es",
@@ -23892,13 +23902,14 @@
     "meaning": "El andar mucho visitando personajes, atrayéndose benevolencias y protección, junto con la buena suerte de la persona, hace que se llegue a los más altos puestos."
   },
   {
-    "text": "Suele el capitán con sus soldados hacer, con dos odios, quince.— • V '. Quien manda, manda, y cartuchera en el canon.",
+    "text": "Suele el capitán con sus soldados hacer, con dos odios, quince.— • V '.",
     "category": "refran",
     "language": "es",
     "source": "sbarbi",
     "source_url": "https://archive.org/details/diccionarioderef01sbaruoft/page/n202/mode/1up",
     "collection": "Diccionario de refranes (Sbarbi, 1922)",
-    "section": "Capitán"
+    "section": "Capitán",
+    "meaning": "Quien manda, manda, y cartuchera en el canon."
   },
   {
     "text": "Suele ofender un mosquito más de lo que puede favorecer un águila.",
