@@ -1,5 +1,55 @@
 # Changelog
 
+## [0.8.0](https://github.com/yacosta738/refranero/compare/v0.7.2...v0.8.0) (2026-12-29)
+
+
+### Features
+
+* **data:** add Cervantes Virtual proverb collections ([#75](https://github.com/yacosta738/refranero/issues/75)) ([8bd4b7a](https://github.com/yacosta738/refranero/commit/8bd4b7ac9c56a00dbea20e7d862de512dfb9928f))
+* **data:** add Sbarbi dictionary of proverbs (1922) ([#83](https://github.com/yacosta738/refranero/issues/83)) ([0d73e31](https://github.com/yacosta738/refranero/commit/0d73e31a50a2d1a608a38077bcb00b39342f630a))
+* **data:** add Wikiquote and Wikcionario proverb catalogs ([#82](https://github.com/yacosta738/refranero/issues/82)) ([1df7a13](https://github.com/yacosta738/refranero/commit/1df7a13755ff73edd1025d82363217d7b17c30d7))
+* enable Cargo min-publish-age dependency cooldowns ([#58](https://github.com/yacosta738/refranero/issues/58)) ([6180f69](https://github.com/yacosta738/refranero/commit/6180f697f9f7dd5b8a84839ea27943ea773f8d01))
+* **web:** add instant search, glosses and es-ES counts ([#77](https://github.com/yacosta738/refranero/issues/77)) ([80b0e3c](https://github.com/yacosta738/refranero/commit/80b0e3c33c123b961d4bc084d1037d78550766ba))
+* **web:** add random proverb page ([#76](https://github.com/yacosta738/refranero/issues/76)) ([cc29ba8](https://github.com/yacosta738/refranero/commit/cc29ba89691c2e5790ec210c261e3acab7f97667))
+* **web:** add Wiktionary proverb catalog ([#74](https://github.com/yacosta738/refranero/issues/74)) ([84dc73e](https://github.com/yacosta738/refranero/commit/84dc73e4cbf25fb1e3ef955a828d1e25e00eb968))
+* **web:** añade sitio estático de refranes ([#67](https://github.com/yacosta738/refranero/issues/67)) ([3135fda](https://github.com/yacosta738/refranero/commit/3135fdaeb4646837171937f47fe3084448107207))
+* **web:** render the collection in batches of 24 with show more ([#78](https://github.com/yacosta738/refranero/issues/78)) ([99d288f](https://github.com/yacosta738/refranero/commit/99d288f822436f0a01300ea5a93b7bec98fed82a))
+
+
+### Bug Fixes
+
+* **deps:** update rust dependencies (non-major) ([#55](https://github.com/yacosta738/refranero/issues/55)) ([9ac25bf](https://github.com/yacosta738/refranero/commit/9ac25bfa9fad77d3024933cbeb3f3bf5e65f3452))
+* **web:** choose a fresh proverb on page load ([#85](https://github.com/yacosta738/refranero/issues/85)) ([9eae4f1](https://github.com/yacosta738/refranero/commit/9eae4f1485338d063cf30e0306113d5beb688c4a))
+* **web:** pin TypeScript to 6.x for astro check ([#79](https://github.com/yacosta738/refranero/issues/79)) ([406fdeb](https://github.com/yacosta738/refranero/commit/406fdeb4508b93449a70550dff5e0724a5ab1013))
+* **web:** prevent collection section overlap ([#80](https://github.com/yacosta738/refranero/issues/80)) ([a210c8f](https://github.com/yacosta738/refranero/commit/a210c8f7adfb1187aa5cd4db56ee02d29b5d4800))
+* **web:** quality pass — chunked catalog, cached search, weighted random, Sbarbi importer fixes ([#84](https://github.com/yacosta738/refranero/issues/84)) ([c3b4414](https://github.com/yacosta738/refranero/commit/c3b44144afc04817ceba12759714b57599d0d75c))
+
+
+### Documentation
+
+* document pull request evidence requirements ([#81](https://github.com/yacosta738/refranero/issues/81)) ([4f523a3](https://github.com/yacosta738/refranero/commit/4f523a3b0f6924b2176f339a2919a6bfc042334b))
+
+
+### Continuous Integration
+
+* consolidate native runners and publish prebuilt packages on Linux ([#86](https://github.com/yacosta738/refranero/issues/86)) ([0fdbaee](https://github.com/yacosta738/refranero/commit/0fdbaeed6983fde1c26e588088e38b33b27ad5b2))
+* **pages:** deploy web app to GitHub Pages ([#71](https://github.com/yacosta738/refranero/issues/71)) ([5531c2f](https://github.com/yacosta738/refranero/commit/5531c2f325a5fefcff5f78b80d12410d976fa6d2))
+
+
+### Chores
+
+* **deps:** update actions/create-github-app-token action to v3.4.0 ([#61](https://github.com/yacosta738/refranero/issues/61)) ([eb32d89](https://github.com/yacosta738/refranero/commit/eb32d89e7e12c293c01c0fca16dff4b60ffe46f5))
+* **deps:** update actions/create-github-app-token action to v3.5.0 ([#69](https://github.com/yacosta738/refranero/issues/69)) ([3e5ec84](https://github.com/yacosta738/refranero/commit/3e5ec84f8ced220643d15ae8c4da1d1bd343c704))
+* **deps:** update actions/setup-node action to v7.2.0 ([#63](https://github.com/yacosta738/refranero/issues/63)) ([dc10df9](https://github.com/yacosta738/refranero/commit/dc10df9fb9bb704bb8e8f3f859050bde1b5febad))
+* **deps:** update actions/setup-node action to v7.2.0 ([#73](https://github.com/yacosta738/refranero/issues/73)) ([ec907f3](https://github.com/yacosta738/refranero/commit/ec907f36c659194008c992cc4bd5e9a5267e48f7))
+* **deps:** update dependency markdownlint-cli2 to v0.24.1 ([#56](https://github.com/yacosta738/refranero/issues/56)) ([f600f6f](https://github.com/yacosta738/refranero/commit/f600f6f3228e63febbe298f914dae142baf70ef9))
+* **deps:** update dependency typescript to v7 ([#70](https://github.com/yacosta738/refranero/issues/70)) ([68dd36d](https://github.com/yacosta738/refranero/commit/68dd36d6378d33b11e7cd792e4a0ba4ff0b5b3e6))
+* **deps:** update dtolnay/rust-toolchain digest to d915a31 ([#66](https://github.com/yacosta738/refranero/issues/66)) ([a40225d](https://github.com/yacosta738/refranero/commit/a40225deb2392ddc4213797271946ec2f2c172f0))
+* **deps:** update fontsource monorepo to v6 ([#72](https://github.com/yacosta738/refranero/issues/72)) ([4ab9005](https://github.com/yacosta738/refranero/commit/4ab9005533f93e1ac502da80d87901e1cded1ae1))
+* **deps:** update googleapis/release-please-action action to v5.0.4 ([#65](https://github.com/yacosta738/refranero/issues/65)) ([1fa5bf0](https://github.com/yacosta738/refranero/commit/1fa5bf01bceed6cc1d77f406677e757536b781ca))
+* **deps:** update npm dependencies (non-major) ([#60](https://github.com/yacosta738/refranero/issues/60)) ([614bf77](https://github.com/yacosta738/refranero/commit/614bf772e88166255aa307185a8544c63e2ad9b1))
+* **renovate:** label dependency dashboard ([#64](https://github.com/yacosta738/refranero/issues/64)) ([8f4e7b0](https://github.com/yacosta738/refranero/commit/8f4e7b00c23b2714dbd28252c76993b4870e2e3a))
+
 ## [0.7.2](https://github.com/yacosta738/refranero/compare/v0.7.1...v0.7.2) (2026-11-06)
 
 
