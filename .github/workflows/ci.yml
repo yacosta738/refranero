@@ -1,15 +1,14 @@
 name: CI
 on:
   push:
+    branches: [main]
   pull_request:
 permissions:
   contents: read
 jobs:
   rust:
-    strategy:
-      matrix:
-        os: [ubuntu-latest, macos-15-intel, windows-latest]
-    runs-on: ${{ matrix.os }}
+    name: rust (ubuntu-latest)
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
@@ -68,6 +67,7 @@ jobs:
           - target: aarch64-pc-windows-msvc
             os: windows-11-arm
             package: win32-arm64
+    needs: rust
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -75,11 +75,29 @@ jobs:
         with:
           toolchain: stable
           targets: ${{ matrix.target }}
+          components: ${{ (matrix.package == 'darwin-x64' || matrix.package == 'win32-x64') && 'clippy' || '' }}
+      # Keep the existing native OS checks on the same runner that builds the package.
+      # Clippy also checks cfg-gated code unavailable to the Linux target.
+      - name: Check native OS code
+        if: matrix.package == 'darwin-x64' || matrix.package == 'win32-x64'
+        run: cargo clippy --all-targets --target ${{ matrix.target }} -- -D warnings
+      - name: Test native OS code
+        if: matrix.package == 'darwin-x64' || matrix.package == 'win32-x64'
+        run: cargo test --all-targets --target ${{ matrix.target }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
       - name: Build native target
         run: cargo build --release --target ${{ matrix.target }}
+      - name: Smoke-test native binary
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          binary="target/$TARGET/release/refranero"
+          if [[ "$RUNNER_OS" == Windows ]]; then binary+=".exe"; fi
+          "$binary" --version
+          "$binary" --help
       - name: Read wrapper version
         id: version
         shell: bash
@@ -96,3 +114,19 @@ jobs:
       - name: Verify platform package
         shell: bash
         run: cd npm/dist/${{ matrix.package }} && npm pack --dry-run
+
+  # Keep the existing protected status contexts. These jobs cannot pass unless
+  # the native package matrix (including native Clippy and tests) succeeds.
+  native-rust-status:
+    name: rust (${{ matrix.os }})
+    needs: native-packages
+    if: ${{ always() }}
+    strategy:
+      matrix:
+        os: [macos-15-intel, windows-latest]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require successful native validation
+        env:
+          NATIVE_RESULT: ${{ needs.native-packages.result }}
+        run: test "$NATIVE_RESULT" = success

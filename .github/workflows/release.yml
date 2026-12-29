@@ -251,20 +251,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Linux and macOS binaries were built and uploaded by build-release-assets.
+          # Package assembly and publishing do not execute the downloaded binary.
           - target: x86_64-unknown-linux-gnu
-            os: ubuntu-22.04
+            os: ubuntu-latest
             package: linux-x64
             prebuilt: true
           - target: aarch64-unknown-linux-gnu
-            os: ubuntu-24.04-arm
+            os: ubuntu-latest
             package: linux-arm64
             prebuilt: true
           - target: x86_64-apple-darwin
-            os: macos-15-intel
+            os: ubuntu-latest
             package: darwin-x64
             prebuilt: true
           - target: aarch64-apple-darwin
-            os: macos-latest
+            os: ubuntu-latest
             package: darwin-arm64
             prebuilt: true
           - target: x86_64-pc-windows-msvc
